@@ -1,0 +1,96 @@
+import { ChevronLeft, ChevronRight, PawPrint, Plus } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { ErrorState } from '@/components/shared/ErrorState';
+import { PageHeader } from '@/components/shared/PageHeader';
+import { getApiError } from '@/services/http/errors';
+import { toast } from 'sonner';
+import { useDeletePet, usePets } from '../hooks/usePets';
+import { PetTable } from '../components/PetTable';
+
+const PETS_PER_PAGE = 15;
+
+/** Paginated pet list with Next/Previous navigation. */
+export function PetsPage() {
+  const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const { data, isPending, error, refetch } = usePets({ page, perPage: PETS_PER_PAGE });
+  const deletePet = useDeletePet();
+
+  const pets = data?.data ?? [];
+  const lastPage = Math.max(data?.meta?.last_page ?? 1, 1);
+
+  const handleDelete = (id: number) => {
+    deletePet.mutate(id, {
+      onSuccess: () => toast.success('Pet deleted'),
+      onError: (deleteError) => toast.error(getApiError(deleteError).message),
+    });
+  };
+
+  let content: ReactNode;
+
+  if (isPending) {
+    content = <PetTable pets={[]} loading />;
+  } else if (error) {
+    content = <ErrorState message={getApiError(error).message} onRetry={() => void refetch()} />;
+  } else if (pets.length === 0) {
+    content = (
+      <EmptyState
+        icon={PawPrint}
+        title="No pets yet"
+        description="Register your first pet to start tracking its medical records."
+      >
+        <Button onClick={() => navigate('/pets/new')}>
+          <Plus />
+          New pet
+        </Button>
+      </EmptyState>
+    );
+  } else {
+    content = (
+      <>
+        <PetTable pets={pets} onDelete={handleDelete} />
+        <div className="flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">
+            Page {page} of {lastPage}
+          </p>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page <= 1}
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
+            >
+              <ChevronLeft />
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page >= lastPage}
+              onClick={() => setPage((current) => current + 1)}
+            >
+              Next
+              <ChevronRight />
+            </Button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-6">
+      <PageHeader title="Pets" description="Manage the patients of your clinic.">
+        <Button onClick={() => navigate('/pets/new')}>
+          <Plus />
+          New pet
+        </Button>
+      </PageHeader>
+      {content}
+    </div>
+  );
+}

@@ -1,0 +1,9 @@
+/*
+ * White-label brand variables.
+ * ThemeProvider sobreescribe estas variables en document.documentElement
+ * desde whitelabelConfig + el objeto clinic del login.
+ */
+:root {
+  --primary-color: #2c7a4b;
+  --secondary-color: #f59e0b;
+}

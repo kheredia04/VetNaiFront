@@ -1,0 +1,60 @@
+import { useMutation } from '@tanstack/react-query';
+import { LOGIN_PATH } from '@/config/app.config';
+import { useTenantStore } from '@/stores/tenantStore';
+import type { ApiEnvelope } from '@/types/api.types';
+import { login, logout } from '../api/authApi';
+import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
+import type { LoginRequest, LoginResponseData } from '../types/auth.types';
+
+/**
+ * Auth session read model backed by the persisted auth store.
+ */
+export function useAuth() {
+  const user = useAuthStore((state) => state.user);
+  const clinic = useAuthStore((state) => state.clinic);
+  const isAuthenticated = useAuthStore(selectIsAuthenticated);
+
+  return { user, clinic, isAuthenticated };
+}
+
+/**
+ * Login mutation: on success it persists the session (authStore) and the
+ * clinic used by the white-label brand (tenantStore), then returns the
+ * login response envelope.
+ */
+export function useLogin() {
+  const setSession = useAuthStore((state) => state.setSession);
+  const setCurrentClinic = useTenantStore((state) => state.setCurrentClinic);
+
+  return useMutation<ApiEnvelope<LoginResponseData>, unknown, LoginRequest>({
+    mutationFn: login,
+    onSuccess: (loginResponse) => {
+      if (!loginResponse.data) {
+        return;
+      }
+      setSession(loginResponse.data);
+      setCurrentClinic(loginResponse.data.clinic);
+    },
+  });
+}
+
+/**
+ * Logout mutation: always clears the local session, even when the backend
+ * call fails, and always navigates to the login page.
+ */
+export function useLogout() {
+  const clearSession = useAuthStore((state) => state.clearSession);
+
+  return useMutation<void, unknown, void>({
+    mutationFn: async () => {
+      try {
+        await logout();
+      } finally {
+        clearSession();
+      }
+    },
+    onSettled: () => {
+      window.location.assign(LOGIN_PATH);
+    },
+  });
+}

@@ -1,0 +1,43 @@
+import { Navigate, type RouteObject } from 'react-router-dom';
+import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
+import { ClientCreatePage } from '@/features/clients/pages/ClientCreatePage';
+import { ClientDetailPage } from '@/features/clients/pages/ClientDetailPage';
+import { ClientsPage } from '@/features/clients/pages/ClientsPage';
+import { PetCreatePage } from '@/features/pets/pages/PetCreatePage';
+import { PetDetailPage } from '@/features/pets/pages/PetDetailPage';
+import { PetsPage } from '@/features/pets/pages/PetsPage';
+import { DashboardLayout } from '@/layouts/DashboardLayout';
+import { GuestRoute } from './guards/GuestRoute';
+import { ProtectedRoute } from './guards/ProtectedRoute';
+
+export const routes: RouteObject[] = [
+  {
+    path: '/login',
+    element: <GuestRoute />,
+    children: [{ index: true, element: <LoginPage /> }],
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        element: <DashboardLayout />,
+        children: [
+          {
+            path: '/',
+            index: true,
+            element: <Navigate to="/dashboard" replace />,
+          },
+          { path: '/dashboard', element: <DashboardPage /> },
+          { path: '/clients', element: <ClientsPage /> },
+          { path: '/clients/new', element: <ClientCreatePage /> },
+          { path: '/clients/:id', element: <ClientDetailPage /> },
+          { path: '/pets', element: <PetsPage /> },
+          { path: '/pets/new', element: <PetCreatePage /> },
+          { path: '/pets/:id', element: <PetDetailPage /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <div>Not Found - 404</div> },
+];

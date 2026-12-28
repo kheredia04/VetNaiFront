@@ -13,6 +13,9 @@ import { ClinicsPage } from '@/features/clinics/pages/ClinicsPage';
 import { OwnerCreatePage } from '@/features/owners/pages/OwnerCreatePage';
 import { OwnerDetailPage } from '@/features/owners/pages/OwnerDetailPage';
 import { OwnersPage } from '@/features/owners/pages/OwnersPage';
+import { AppointmentCreatePage } from '@/features/appointments/pages/AppointmentCreatePage';
+import { AppointmentDetailPage } from '@/features/appointments/pages/AppointmentDetailPage';
+import { AppointmentsPage } from '@/features/appointments/pages/AppointmentsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -47,6 +50,9 @@ export const routes: RouteObject[] = [
           { path: '/owners', element: <OwnersPage /> },
           { path: '/owners/new', element: <OwnerCreatePage /> },
           { path: '/owners/:id', element: <OwnerDetailPage /> },
+          { path: '/appointments', element: <AppointmentsPage /> },
+          { path: '/appointments/new', element: <AppointmentCreatePage /> },
+          { path: '/appointments/:id', element: <AppointmentDetailPage /> },
         ],
       },
     ],

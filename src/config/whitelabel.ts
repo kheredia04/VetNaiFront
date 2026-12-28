@@ -17,7 +17,7 @@ export type TenantBrand = z.infer<typeof tenantBrandSchema>;
 export const whitelabelConfig = {
   default: {
     name: 'PashuVet',
-    logo: '/assets/images/logo-vetnai.svg',
+    logo: '/assets/images/pashuvet-icon.svg',
     primaryColor: '#0EA5E9',
     secondaryColor: '#F59E0B',
     welcomeText: 'Welcome to PashuVet',

@@ -1,6 +1,7 @@
 import { Briefcase, Building2, LayoutDashboard, Menu, Moon, PawPrint, Sun, Users } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useBrand } from '@/app/providers/ThemeProvider';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -66,9 +67,10 @@ export function DashboardLayout() {
           sidebarOpen && 'translate-x-0',
         )}
       >
-        <div className="flex items-center gap-2 px-2">
-          <img src={brand.logo} alt={`${brand.name} logo`} className="size-7" />
-          <span className="text-lg font-semibold tracking-tight">{brand.name}</span>
+        {/* Product identity: always the PashuVet lockup; the clinic
+         * context (clinicName) lives in the header. */}
+        <div className="px-2">
+          <BrandLogo iconClassName="size-8" />
         </div>
 
         <nav className="flex flex-col gap-1">

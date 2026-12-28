@@ -17,4 +17,8 @@ describe('PashuVet brand defaults', () => {
     expect(whitelabelConfig.default.primaryColor).toBe('#0EA5E9');
     expect(whitelabelConfig.default.secondaryColor).toBe('#F59E0B');
   });
+
+  it('points at the PashuVet brand mark asset', () => {
+    expect(whitelabelConfig.default.logo).toBe('/assets/images/pashuvet-icon.svg');
+  });
 });

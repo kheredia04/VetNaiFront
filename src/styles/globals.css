@@ -81,6 +81,10 @@
   /* Brand fonts declared in variables.css; utilities resolve to them. */
   --font-sans: var(--font-ui);
   --font-heading: var(--font-brand);
+  /* Brand colors declared in variables.css; text-brand, bg-brand, etc. */
+  --color-brand: var(--brand-primary);
+  --color-brand-deep: var(--brand-primary-deep);
+  --color-brand-accent: var(--brand-accent);
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     'Courier New', monospace;

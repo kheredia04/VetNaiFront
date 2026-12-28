@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useBrand } from '@/app/providers/ThemeProvider';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import { Card, CardContent } from '@/components/ui/card';
 
 /**
@@ -17,12 +18,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       />
       <Card className="relative w-full max-w-sm">
         <CardContent className="flex flex-col items-center gap-6 pt-8 text-center">
-          <img src={brand.logo} alt={`${brand.name} logo`} className="size-14" />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-primary">
-              {brand.name}
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">{brand.welcomeText}</p>
+          <div className="flex flex-col items-center gap-2">
+            <BrandLogo name={brand.name} iconClassName="size-14" textClassName="text-2xl" />
+            <p className="text-sm text-muted-foreground">{brand.welcomeText}</p>
           </div>
           {children}
         </CardContent>

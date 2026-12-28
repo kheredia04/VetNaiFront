@@ -29,7 +29,7 @@ S10 — wiring: every new module is reachable: routes added as children of the `
 ## Tasks
 
 - T1 · S1 · clinics · route: inline · done · commit: (see git log, "feat: add clinics module")
-- T2 · S2 · owners · route: inline · pending
+- T2 · S2 · owners · route: inline · done · commit: "feat: add owners module with list, create and detail pages"
 - T3 · S3 · appointments · route: inline · pending
 - T4 · S4 · medical-records · route: inline · pending
 - T5 · S5 · vaccinations · route: inline · pending
@@ -46,3 +46,4 @@ L3 (2026-12-28) scope answer: user selected "Plataforma primero" — build clini
 L4 (2026-12-28) assumption: order after platform = appointments → medical-records → vaccinations → grooming → schedules → slots → notifications (orchestrator-proposed, not objected).
 L5 (2026-12-28) evidence: architecture mapped by read-only explorer — pets feature is the reference anatomy; NAV_ITEMS hardcoded in DashboardLayout.tsx:18; RoleRoute exists but unused; back exposes NO specialty catalog endpoint; all API routes registered explicitly in bootstrap/app.php.
 L6 (2026-12-28) T1 GREEN: clinics module committed. 16 tests pass (5 new clinicSchema tests), oxlint clean (pre-existing warnings only), `npm run build` OK. Owners list endpoint (`GET /owner`) was wired minimally in `src/features/owners/` (api+hook+types) because the clinic create form requires the owner select; full owners CRUD lands in T2.
+L7 (2026-12-28) T2 GREEN: owners module committed. 21 tests pass (5 new ownerSchema tests), lint exit 0, build exit 0. Backend OwnerRequest only allows name/email/phone (document_id is read-only via API).

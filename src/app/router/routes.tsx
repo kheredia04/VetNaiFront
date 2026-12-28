@@ -10,6 +10,9 @@ import { PetsPage } from '@/features/pets/pages/PetsPage';
 import { ClinicCreatePage } from '@/features/clinics/pages/ClinicCreatePage';
 import { ClinicDetailPage } from '@/features/clinics/pages/ClinicDetailPage';
 import { ClinicsPage } from '@/features/clinics/pages/ClinicsPage';
+import { OwnerCreatePage } from '@/features/owners/pages/OwnerCreatePage';
+import { OwnerDetailPage } from '@/features/owners/pages/OwnerDetailPage';
+import { OwnersPage } from '@/features/owners/pages/OwnersPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -41,6 +44,9 @@ export const routes: RouteObject[] = [
           { path: '/clinics', element: <ClinicsPage /> },
           { path: '/clinics/new', element: <ClinicCreatePage /> },
           { path: '/clinics/:id', element: <ClinicDetailPage /> },
+          { path: '/owners', element: <OwnersPage /> },
+          { path: '/owners/new', element: <OwnerCreatePage /> },
+          { path: '/owners/:id', element: <OwnerDetailPage /> },
         ],
       },
     ],

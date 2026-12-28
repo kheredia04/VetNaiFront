@@ -1,13 +1,22 @@
 import { httpClient } from '@/services/http/client';
 import type { ApiEnvelope } from '@/types/api.types';
+import type { OwnerFormValues } from '../schemas/owner.schema';
 import type { Owner } from '../types/owner.types';
 
 /**
- * Clinic owner endpoints. Only the list is wired so far: the clinic
- * create form needs the owner select. The full CRUD lands with the
- * owners module task (T2).
+ * Clinic owner (business owner) endpoints. Every method resolves with
+ * the backend envelope; callers pick the `data` payload.
  */
 export const ownersApi = {
   /** GET /owner -> { data: Owner[] } (showAll, no pagination). */
   list: () => httpClient.get<ApiEnvelope<Owner[]>>('/owner'),
+  /** GET /owner/{id} -> { data: Owner }. */
+  find: (id: number) => httpClient.get<ApiEnvelope<Owner>>(`/owner/${id}`),
+  /** POST /owner -> { data: Owner, message } (201). */
+  create: (payload: OwnerFormValues) => httpClient.post<ApiEnvelope<Owner>>('/owner', payload),
+  /** PUT /owner/{id} -> { data: Owner }. */
+  update: (id: number, payload: OwnerFormValues) =>
+    httpClient.put<ApiEnvelope<Owner>>(`/owner/${id}`, payload),
+  /** DELETE /owner/{id} -> { message }. */
+  remove: (id: number) => httpClient.delete<ApiEnvelope<never>>(`/owner/${id}`),
 };

@@ -1,0 +1,48 @@
+# Front: build the 9 missing feature modules
+
+Objective: build in the VetNAI React front every backend module that has no UI yet, platform modules first (user decision), then the clinical ones.
+Branch: `feat/front-missing-modules` (base: `main` @ 50c90fa). Delivery: local-only repo, no PRs; one work-unit commit per task; ~400 authored lines advisory per task.
+Test runner: `npm run test:run` (vitest), lint `npm run lint` (oxlint), typecheck `npm run build` (tsc -b).
+
+## Specs
+
+S1 — clinics module: front feature `src/features/clinics` consuming the verified backend routes `GET /api/v1/clinics`, `POST /api/v1/clinics`, `GET /api/v1/clinics/{id}`, `PUT /api/v1/clinics/{id}`, `DELETE /api/v1/clinics/{id}`. Paginated list page, create page, detail/edit page, zod schema with colocated `.schema.test.ts`, api/hooks/types following the `src/features/pets` anatomy. Acceptance: `npm run test:run`, `npm run lint`, `npm run build` all green.
+
+S2 — owner module (clinic owner): front feature `src/features/owners` consuming `GET /api/v1/owner`, `POST /api/v1/owner`, `GET /api/v1/owner/{id}`, `PUT /api/v1/owner/{id}`, `DELETE /api/v1/owner/{id}`. Same anatomy and acceptance criteria as S1.
+
+S3 — appointments module: front feature `src/features/appointments` consuming the 11 verified routes in `routes/api/v1/appointments.php`: list, `upcoming`, `clinic`, `by-date`, `show`, `availability/{clinic_specialty}`, `store`, `update`, `PATCH {id}/cancel`, `PATCH {id}/complete`, `destroy`. Pages: list with upcoming/by-date filters, create, detail with cancel/complete actions. ASSUMPTION: no specialty catalog endpoint exists in the back (verified gap), so the create form derives `clinic_specialty` from available data and flags the gap if a picker is impossible.
+
+S4 — medical-records module: front feature `src/features/medical-records` consuming `GET /api/v1/medical-record/{id}/pets`, `POST /api/v1/medical-record/{id}/pets`, `GET/PUT/DELETE /api/v1/medical-record/{id}` (resource is scoped per pet). Pages: records list for a pet, create record, edit/delete.
+
+S5 — vaccinations module: front feature `src/features/vaccinations` consuming `GET /api/v1/vaccination/{id}/pet`, `POST /api/v1/vaccination/{id}/pet`, `GET/PUT/DELETE /api/v1/vaccination/{id}` (scoped per pet). Pages: vaccination list for a pet, create, edit/delete.
+
+S6 — grooming module: front feature `src/features/grooming` consuming `GET/POST /api/v1/grooming-service/pets/{petId}`, `GET/PUT/DELETE /api/v1/grooming-service/{serviceId}/pets/{petId}`, `GET /api/v1/grooming-service/{id}/pet`. Pages: services list for a pet, create, edit/delete.
+
+S7 — schedules module: front feature `src/features/schedules` consuming the CRUD `GET/POST/GET {id}/PUT/DELETE /api/v1/schedules`. Same anatomy and acceptance criteria as S1.
+
+S8 — slots module: front feature `src/features/slots` consuming the CRUD `GET/POST/GET {id}/PUT/DELETE /api/v1/slots`. Same anatomy and acceptance criteria as S1.
+
+S9 — notifications module: front feature `src/features/notifications` consuming `GET /api/v1/notifications` and `PATCH /api/v1/notifications/{id}/read`. Pages: notification list with mark-as-read action.
+
+S10 — wiring: every new module is reachable: routes added as children of the `DashboardLayout` block in `src/app/router/routes.tsx`, and one entry appended to `NAV_ITEMS` in `src/layouts/DashboardLayout.tsx` (hardcoded array) with a lucide icon. Public strings of new UI code in English (artifact language contract).
+
+## Tasks
+
+- T1 · S1 · clinics · route: inline · done · commit: (see git log, "feat: add clinics module")
+- T2 · S2 · owners · route: inline · pending
+- T3 · S3 · appointments · route: inline · pending
+- T4 · S4 · medical-records · route: inline · pending
+- T5 · S5 · vaccinations · route: inline · pending
+- T6 · S6 · grooming · route: inline · pending
+- T7 · S7 · schedules · route: inline · pending
+- T8 · S8 · slots · route: inline · pending
+- T9 · S9 · notifications · route: inline · pending
+
+## Log
+
+L1 (2026-12-28) user: "vale que modulos estan en el bck y en el front no se han construido?"
+L2 (2026-12-28) user: "Si quiero arrancar con todos"
+L3 (2026-12-28) scope answer: user selected "Plataforma primero" — build clinics and owner first, then the clinical modules.
+L4 (2026-12-28) assumption: order after platform = appointments → medical-records → vaccinations → grooming → schedules → slots → notifications (orchestrator-proposed, not objected).
+L5 (2026-12-28) evidence: architecture mapped by read-only explorer — pets feature is the reference anatomy; NAV_ITEMS hardcoded in DashboardLayout.tsx:18; RoleRoute exists but unused; back exposes NO specialty catalog endpoint; all API routes registered explicitly in bootstrap/app.php.
+L6 (2026-12-28) T1 GREEN: clinics module committed. 16 tests pass (5 new clinicSchema tests), oxlint clean (pre-existing warnings only), `npm run build` OK. Owners list endpoint (`GET /owner`) was wired minimally in `src/features/owners/` (api+hook+types) because the clinic create form requires the owner select; full owners CRUD lands in T2.

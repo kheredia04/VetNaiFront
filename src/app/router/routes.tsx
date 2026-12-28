@@ -7,6 +7,9 @@ import { ClientsPage } from '@/features/clients/pages/ClientsPage';
 import { PetCreatePage } from '@/features/pets/pages/PetCreatePage';
 import { PetDetailPage } from '@/features/pets/pages/PetDetailPage';
 import { PetsPage } from '@/features/pets/pages/PetsPage';
+import { ClinicCreatePage } from '@/features/clinics/pages/ClinicCreatePage';
+import { ClinicDetailPage } from '@/features/clinics/pages/ClinicDetailPage';
+import { ClinicsPage } from '@/features/clinics/pages/ClinicsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -35,6 +38,9 @@ export const routes: RouteObject[] = [
           { path: '/pets', element: <PetsPage /> },
           { path: '/pets/new', element: <PetCreatePage /> },
           { path: '/pets/:id', element: <PetDetailPage /> },
+          { path: '/clinics', element: <ClinicsPage /> },
+          { path: '/clinics/new', element: <ClinicCreatePage /> },
+          { path: '/clinics/:id', element: <ClinicDetailPage /> },
         ],
       },
     ],

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Menu, Moon, PawPrint, Sun, Users } from 'lucide-react';
+import { Building2, LayoutDashboard, Menu, Moon, PawPrint, Sun, Users } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useBrand } from '@/app/providers/ThemeProvider';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/clients', label: 'Clients', icon: Users },
   { to: '/pets', label: 'Pets', icon: PawPrint },
+  { to: '/clinics', label: 'Clinics', icon: Building2 },
 ] as const;
 
 function getInitials(name: string): string {

@@ -16,11 +16,11 @@ export type TenantBrand = z.infer<typeof tenantBrandSchema>;
  */
 export const whitelabelConfig = {
   default: {
-    name: 'VetNAI',
+    name: 'PashuVet',
     logo: '/assets/images/logo-vetnai.svg',
-    primaryColor: '#2C7A4B',
+    primaryColor: '#0EA5E9',
     secondaryColor: '#F59E0B',
-    welcomeText: 'Welcome to VetNAI',
+    welcomeText: 'Welcome to PashuVet',
   },
   petCarePlus: {
     name: 'PetCare Plus',

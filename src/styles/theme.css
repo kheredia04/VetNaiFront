@@ -3,9 +3,17 @@
  */
 @layer base {
   html {
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings and important titles use the brand face (Plus Jakarta Sans). */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-brand);
   }
 
   body {

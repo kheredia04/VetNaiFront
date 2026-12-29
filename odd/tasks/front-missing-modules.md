@@ -32,7 +32,7 @@ S10 — wiring: every new module is reachable: routes added as children of the `
 - T2 · S2 · owners · route: inline · done · commit: "feat: add owners module with list, create and detail pages"
 - T3 · S3 · appointments · route: inline · done · commit: "fix: read paginator last_page from the payload root" + "feat: add appointments module with filters, availability and cancel actions"
 - T4 · S4 · medical-records · route: inline · done · commit: "feat: add medical-records module"
-- T5 · S5 · vaccinations · route: inline · pending
+- T5 · S5 · vaccinations · route: inline · done · commit: "feat: add vaccinations module"
 - T6 · S6 · grooming · route: inline · pending
 - T7 · S7 · schedules · route: inline · pending
 - T8 · S8 · slots · route: inline · pending

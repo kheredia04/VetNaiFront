@@ -139,7 +139,7 @@ function Hero({ name }: { name: string }) {
   const navigate = useNavigate();
 
   return (
-    <section className="relative h-[124px] sm:h-[136px]">
+    <section className="relative mt-10 h-[124px] sm:h-[136px]">
       {/* Banner surface (clipped) so the mascots can poke above it. */}
       <div
         aria-hidden="true"

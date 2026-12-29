@@ -165,6 +165,7 @@ export function ScheduleDetailPage() {
     content = (
       <EmptyState
         icon={CalendarClock}
+        mascot="pashu-thinking"
         title="Schedule not found"
         description="This schedule may have been removed."
       />

@@ -160,6 +160,7 @@ export function SlotDetailPage() {
     content = (
       <EmptyState
         icon={Clock}
+        mascot="cat-sleeping"
         title="Slot not found"
         description="This slot may have been removed."
       />

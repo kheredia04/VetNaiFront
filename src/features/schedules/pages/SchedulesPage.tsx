@@ -50,6 +50,7 @@ export function SchedulesPage() {
     content = (
       <EmptyState
         icon={CalendarClock}
+        mascot="pashu-thinking"
         title="No schedules yet"
         description="Create the first weekly availability window for a specialty."
       >

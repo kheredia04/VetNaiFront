@@ -119,6 +119,7 @@ export function ClinicDetailPage() {
     content = (
       <EmptyState
         icon={Building2}
+        mascot="pashu-thinking"
         title="Clinic not found"
         description="This clinic may have been removed."
       />

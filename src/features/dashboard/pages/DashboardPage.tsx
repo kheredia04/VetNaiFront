@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { cn } from '@/lib/utils';
 import { getApiError } from '@/services/http/errors';
 import { useDashboardStats } from '../hooks/useDashboardStats';
@@ -216,6 +217,11 @@ export function DashboardPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
         <p className="text-sm text-muted-foreground">Overview of your clinic activity.</p>
       </div>
+      <MascotNote
+        pose="pashu-happy"
+        title="Pashu is keeping an eye on your clinic"
+        description="Appointments, patients and vaccinations at a glance."
+      />
       {content}
     </div>
   );

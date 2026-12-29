@@ -55,6 +55,7 @@ export function SlotsPage() {
     content = (
       <EmptyState
         icon={Clock}
+        mascot="cat-happy"
         title="No slots"
         description="Create a daily capacity slot for a specialty."
       >

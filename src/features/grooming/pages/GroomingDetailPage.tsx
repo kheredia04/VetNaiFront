@@ -163,6 +163,7 @@ export function GroomingDetailPage() {
     content = (
       <EmptyState
         icon={Scissors}
+        mascot="pashu-thinking"
         title="Grooming service not found"
         description="This grooming service may have been removed."
       />

@@ -31,6 +31,7 @@ import { SchedulesPage } from '@/features/schedules/pages/SchedulesPage';
 import { SlotCreatePage } from '@/features/slots/pages/SlotCreatePage';
 import { SlotDetailPage } from '@/features/slots/pages/SlotDetailPage';
 import { SlotsPage } from '@/features/slots/pages/SlotsPage';
+import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -83,6 +84,7 @@ export const routes: RouteObject[] = [
           { path: '/slots', element: <SlotsPage /> },
           { path: '/slots/new', element: <SlotCreatePage /> },
           { path: '/slots/:id', element: <SlotDetailPage /> },
+          { path: '/notifications', element: <NotificationsPage /> },
         ],
       },
     ],

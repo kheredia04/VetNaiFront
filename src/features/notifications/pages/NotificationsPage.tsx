@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
@@ -42,6 +43,7 @@ export function NotificationsPage() {
     content = (
       <EmptyState
         icon={Bell}
+        mascot="cat-sleeping"
         title="No notifications"
         description="You're all caught up. Appointment and vaccination reminders will appear here."
       />
@@ -88,6 +90,11 @@ export function NotificationsPage() {
       <PageHeader
         title="Notifications"
         description="Appointment and vaccination reminders."
+      />
+      <MascotNote
+        pose="pashu-happy"
+        title="Pashu's reminders"
+        description="Appointment and vaccination notices for you."
       />
       {content}
     </div>

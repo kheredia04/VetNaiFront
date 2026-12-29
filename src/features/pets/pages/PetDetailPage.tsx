@@ -113,7 +113,12 @@ export function PetDetailPage() {
     content = <ErrorState message={getApiError(error).message} onRetry={() => void refetch()} />;
   } else if (!pet) {
     content = (
-      <EmptyState icon={PawPrint} title="Pet not found" description="This pet may have been removed." />
+      <EmptyState
+        icon={PawPrint}
+        mascot="pashu-thinking"
+        title="Pet not found"
+        description="This pet may have been removed."
+      />
     );
   } else {
     content = <PetDetailCard pet={pet} />;

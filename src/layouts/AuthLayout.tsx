@@ -153,7 +153,17 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         </header>
 
         <div className="my-auto flex w-full justify-center py-6">
-          <div className="w-full max-w-[440px]">{children}</div>
+          <div className="w-full max-w-[440px]">
+            {/* Mascotas de bienvenida en mobile (el panel de marca está oculto) */}
+            <div className="mb-4 flex justify-center lg:hidden">
+              <img
+                src="/assets/images/pashupets.png"
+                alt="Perro y gato veterinarios PashuVet"
+                className="h-24 w-auto object-contain"
+              />
+            </div>
+            {children}
+          </div>
         </div>
 
         <footer className="text-center text-xs text-slate-400">

@@ -219,6 +219,7 @@ export function AppointmentDetailPage() {
     content = (
       <EmptyState
         icon={CalendarDays}
+        mascot="pashu-thinking"
         title="Appointment not found"
         description="This appointment may have been removed."
       />

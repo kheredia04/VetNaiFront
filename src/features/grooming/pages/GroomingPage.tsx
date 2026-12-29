@@ -51,6 +51,7 @@ export function GroomingPage() {
     content = (
       <EmptyState
         icon={Scissors}
+        mascot="pashu-thinking"
         title="Select a pet"
         description="Pick a pet to browse its grooming services."
       />
@@ -63,6 +64,7 @@ export function GroomingPage() {
     content = (
       <EmptyState
         icon={Scissors}
+        mascot="pashu-sleeping"
         title="No grooming services for this pet"
         description="Register the first grooming service of this patient."
       >

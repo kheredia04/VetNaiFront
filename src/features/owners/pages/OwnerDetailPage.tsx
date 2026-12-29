@@ -104,6 +104,7 @@ export function OwnerDetailPage() {
     content = (
       <EmptyState
         icon={Briefcase}
+        mascot="cat-sleeping"
         title="Owner not found"
         description="This owner may have been removed."
       />

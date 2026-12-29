@@ -149,6 +149,7 @@ export function VaccinationDetailPage() {
     content = (
       <EmptyState
         icon={Syringe}
+        mascot="cat-sleeping"
         title="Vaccination not found"
         description="This vaccination may have been removed."
       />

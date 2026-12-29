@@ -48,6 +48,7 @@ export function VaccinationsPage() {
     content = (
       <EmptyState
         icon={Syringe}
+        mascot="cat-happy"
         title="Select a pet"
         description="Pick a pet to browse its vaccination history."
       />
@@ -60,6 +61,7 @@ export function VaccinationsPage() {
     content = (
       <EmptyState
         icon={Syringe}
+        mascot="cat-sleeping"
         title="No vaccinations for this pet"
         description="Register the first vaccination of this patient."
       >

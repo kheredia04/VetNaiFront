@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { getApiError } from '@/services/http/errors';
 import { AppointmentTable } from '../components/AppointmentTable';
@@ -68,6 +69,7 @@ export function AppointmentsPage() {
     content = (
       <EmptyState
         icon={CalendarDays}
+        mascot="pashu-sleeping"
         title={filter === 'by-date' ? 'No appointments on this date' : 'No appointments yet'}
         description={
           filter === 'by-date'
@@ -146,6 +148,14 @@ export function AppointmentsPage() {
           />
         )}
       </div>
+
+      {filter === 'upcoming' && (
+        <MascotNote
+          pose="pashu-thinking"
+          title="Pashu reminds you"
+          description="These are the upcoming appointments of your clinic — confirm or complete them as they happen."
+        />
+      )}
 
       {content}
     </div>

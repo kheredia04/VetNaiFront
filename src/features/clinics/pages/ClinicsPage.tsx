@@ -33,6 +33,7 @@ export function ClinicsPage() {
     content = (
       <EmptyState
         icon={Building2}
+        mascot="pashu-thinking"
         title="No clinics yet"
         description="Register the first clinic of the platform to start onboarding businesses."
       >

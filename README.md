@@ -30,3 +30,8 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Development workflow
+
+- Standards, branching model (`develop` -> `ft-*`/`fx-*` -> `develop` -> `main`), SOLID principles and naming conventions: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Mandatory rules for agents and humans: [AGENTS.md](AGENTS.md)

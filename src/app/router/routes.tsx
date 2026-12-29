@@ -22,6 +22,9 @@ import { MedicalRecordsPage } from '@/features/medical-records/pages/MedicalReco
 import { VaccinationCreatePage } from '@/features/vaccinations/pages/VaccinationCreatePage';
 import { VaccinationDetailPage } from '@/features/vaccinations/pages/VaccinationDetailPage';
 import { VaccinationsPage } from '@/features/vaccinations/pages/VaccinationsPage';
+import { GroomingCreatePage } from '@/features/grooming/pages/GroomingCreatePage';
+import { GroomingDetailPage } from '@/features/grooming/pages/GroomingDetailPage';
+import { GroomingPage } from '@/features/grooming/pages/GroomingPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -65,6 +68,9 @@ export const routes: RouteObject[] = [
           { path: '/vaccinations', element: <VaccinationsPage /> },
           { path: '/vaccinations/new', element: <VaccinationCreatePage /> },
           { path: '/vaccinations/:id', element: <VaccinationDetailPage /> },
+          { path: '/grooming', element: <GroomingPage /> },
+          { path: '/grooming/new', element: <GroomingCreatePage /> },
+          { path: '/grooming/:serviceId/pets/:petId', element: <GroomingDetailPage /> },
         ],
       },
     ],

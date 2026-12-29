@@ -54,4 +54,6 @@ export interface PetSummary {
 export interface PetsQueryParams {
   page: number;
   perPage: number;
+  /** Optional server-side filter (name, breed, microchip or owner name). */
+  search?: string;
 }

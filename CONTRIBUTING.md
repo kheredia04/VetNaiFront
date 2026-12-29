@@ -1,4 +1,4 @@
-# Contributing to VetNAI Frontend
+# Contributing to Vetyx Frontend
 
 These standards apply to every change in this repository, whether written by a
 human or an AI agent. Read them before creating a branch.

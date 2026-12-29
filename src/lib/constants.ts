@@ -1,5 +1,5 @@
 /**
- * Known roles in the PashuVet backend (Spatie permission guard names).
+ * Known roles in the Vetyx backend (Spatie permission guard names).
  */
 export const ROLES = ['admin', 'staff', 'vet'] as const;
 

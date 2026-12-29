@@ -4,7 +4,7 @@ import { clinicSchema, clinicUpdateSchema } from './clinic.schema';
 const validCreate = {
   name: 'Kena Vet',
   description: 'Veterinary clinic',
-  domain: 'kenavet.test',
+  domain: 'vetyx.test',
   owner_id: '1',
 };
 
@@ -36,7 +36,7 @@ describe('clinicUpdateSchema', () => {
     const result = clinicUpdateSchema.safeParse({
       name: 'Kena Vet',
       description: 'Veterinary clinic',
-      domain: 'kenavet.test',
+      domain: 'vetyx.test',
     });
 
     expect(result.success).toBe(true);

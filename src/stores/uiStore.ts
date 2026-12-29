@@ -30,7 +30,7 @@ export const useUiStore = create<UiState>()(
       },
     }),
     {
-      name: 'vetnai-ui',
+      name: 'vetyx-ui',
       partialize: (state) => ({ theme: state.theme }),
     },
   ),

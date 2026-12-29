@@ -31,7 +31,7 @@ export const useUiStore = create<UiState>()(
     }),
     {
       name: 'vetyx-ui',
-      partialize: (state) => ({ theme: state.theme }),
+      partialize: (state) => ({ theme: state.theme, sidebarOpen: state.sidebarOpen }),
     },
   ),
 );

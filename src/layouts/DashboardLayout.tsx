@@ -175,15 +175,31 @@ export function DashboardLayout() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white transition-transform duration-200 md:static md:z-auto md:translate-x-0',
-          sidebarOpen && 'translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white transition-all duration-200 md:static md:z-auto md:translate-x-0',
+          sidebarOpen ? 'translate-x-0 md:w-64' : 'md:w-[4.5rem] md:px-2',
         )}
       >
         {/* Product identity: always the Vetyx lockup; the clinic
-         * context (clinicName) lives in the header. */}
-        <div className="px-2 pt-2 [&_.text-foreground]:text-white">
-          <BrandLogo iconClassName="size-9" textClassName="text-2xl" />
-          <p className="mt-1 text-[11px] font-medium text-sky-100/80">{BRAND_TAGLINE}</p>
+         * context (clinicName) lives in the header. Collapsed on desktop
+         * shows only the brand mark. */}
+        <div
+          className={cn(
+            'px-2 pt-2 [&_.text-foreground]:text-white',
+            !sidebarOpen && 'md:flex md:justify-center md:px-0',
+          )}
+        >
+          {sidebarOpen ? (
+            <>
+              <BrandLogo iconClassName="size-9" textClassName="text-2xl" />
+              <p className="mt-1 text-[11px] font-medium text-sky-100/80">{BRAND_TAGLINE}</p>
+            </>
+          ) : (
+            <img
+              src={brand.logo}
+              alt={brand.name}
+              className="hidden size-9 rounded-lg md:block"
+            />
+          )}
         </div>
 
         <nav className="flex flex-col gap-1">
@@ -194,20 +210,32 @@ export function DashboardLayout() {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/dashboard'}
-                onClick={() => setSidebar(false)}
+                title={item.label}
+                aria-label={item.label}
+                onClick={() => {
+                  if (window.innerWidth < 768) {
+                    setSidebar(false);
+                  }
+                }}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    !sidebarOpen && 'md:justify-center md:px-0',
                     isActive
                       ? 'bg-white/15 text-white shadow-xs'
                       : 'text-sky-100/80 hover:bg-white/10 hover:text-white',
                   )
                 }
               >
-                <Icon className="size-4" />
-                {item.label}
+                <Icon className="size-4 shrink-0" />
+                <span className={cn('truncate', !sidebarOpen && 'md:hidden')}>{item.label}</span>
                 {item.to === '/notifications' && unreadCount > 0 && (
-                  <span className="ml-auto rounded-full bg-brand-accent px-1.5 text-[10px] font-bold text-amber-950">
+                  <span
+                    className={cn(
+                      'ml-auto rounded-full bg-brand-accent px-1.5 text-[10px] font-bold text-amber-950',
+                      !sidebarOpen && 'md:absolute md:top-0.5 md:right-0.5 md:ml-0 md:px-1',
+                    )}
+                  >
                     {unreadCount}
                   </span>
                 )}
@@ -216,13 +244,15 @@ export function DashboardLayout() {
           })}
         </nav>
 
-        <div className="mt-auto px-2 pb-2 text-center">
-          <p className="font-heading text-sm leading-tight font-semibold text-sky-100/90 italic">
-            Porque ellos
-            <br />
-            también cuentan
-          </p>
-        </div>
+        {sidebarOpen && (
+          <div className="mt-auto px-2 pb-2 text-center">
+            <p className="font-heading text-sm leading-tight font-semibold text-sky-100/90 italic">
+              Porque ellos
+              <br />
+              también cuentan
+            </p>
+          </div>
+        )}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -230,9 +260,9 @@ export function DashboardLayout() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
             onClick={toggleSidebar}
-            aria-label="Toggle sidebar"
+            aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+            title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
           >
             <Menu />
           </Button>

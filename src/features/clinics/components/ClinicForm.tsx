@@ -108,7 +108,7 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
             <FormItem>
               <FormLabel>Domain</FormLabel>
               <FormControl>
-                <Input placeholder="e.g. kenavet.test" {...field} />
+                <Input placeholder="e.g. vetyx.test" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

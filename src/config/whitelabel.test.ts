@@ -3,13 +3,13 @@ import { APP_NAME } from './app.config';
 import { whitelabelConfig } from './whitelabel';
 
 /**
- * Pins the official PashuVet brand values of the default tenant so the
- * identity cannot silently drift back to the legacy palette.
+ * Pins the official Vetyx brand values of the default tenant so the
+ * identity cannot silently drift.
  */
-describe('PashuVet brand defaults', () => {
-  it('uses the PashuVet product name', () => {
-    expect(APP_NAME).toBe('PashuVet');
-    expect(whitelabelConfig.default.name).toBe('PashuVet');
+describe('Vetyx brand defaults', () => {
+  it('uses the Vetyx product name', () => {
+    expect(APP_NAME).toBe('Vetyx');
+    expect(whitelabelConfig.default.name).toBe('Vetyx');
     expect(whitelabelConfig.default.welcomeText).toBe('Tu aliado en el cuidado veterinario');
   });
 
@@ -18,7 +18,7 @@ describe('PashuVet brand defaults', () => {
     expect(whitelabelConfig.default.secondaryColor).toBe('#F59E0B');
   });
 
-  it('points at the PashuVet brand mark asset', () => {
-    expect(whitelabelConfig.default.logo).toBe('/assets/images/pashuvet-icon.png');
+  it('points at the Vetyx brand mark asset', () => {
+    expect(whitelabelConfig.default.logo).toBe('/assets/images/vetyx-icon.png');
   });
 });

@@ -15,9 +15,9 @@ interface BrandLogoProps {
 }
 
 /**
- * Official brand lockup: rounded veterinary-cross mark plus the
- * PashuVet wordmark (Pashu dark, Vet sky blue). Non-PashuVet
- * white-label names render as a plain wordmark.
+ * Official brand lockup: rounded veterinary-cross mark plus the Vetyx
+ * wordmark ("Vet" inherits the foreground color, "yx" uses the amber
+ * brand accent). Non-Vetyx white-label names render as a plain wordmark.
  */
 export function BrandLogo({
   name = APP_NAME,
@@ -25,18 +25,18 @@ export function BrandLogo({
   textClassName = 'text-lg',
 }: BrandLogoProps) {
   const brand = useBrand();
-  const isPashuVet = name === 'PashuVet';
+  const isPlatformBrand = name === APP_NAME;
 
   return (
     <span className="inline-flex items-center gap-2">
       <img src={brand.logo} alt={`${name} logo`} className={iconClassName} />
-      {isPashuVet ? (
+      {isPlatformBrand ? (
         <span
           aria-hidden="true"
           className={cn('font-heading font-extrabold tracking-tight', textClassName)}
         >
-          <span className="text-foreground">Pashu</span>
-          <span className="text-brand">Vet</span>
+          <span className="text-foreground">Vet</span>
+          <span className="text-brand-accent">yx</span>
         </span>
       ) : (
         <span className={cn('font-heading font-semibold tracking-tight', textClassName)}>

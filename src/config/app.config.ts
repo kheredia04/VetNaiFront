@@ -1,4 +1,4 @@
-export const APP_NAME = 'PashuVet';
+export const APP_NAME = 'Vetyx';
 
 export const LOGIN_PATH = '/login';
 

@@ -90,7 +90,7 @@ export function DashboardLayout() {
           sidebarOpen && 'translate-x-0',
         )}
       >
-        {/* Product identity: always the PashuVet lockup; the clinic
+        {/* Product identity: always the Vetyx lockup; the clinic
          * context (clinicName) lives in the header. */}
         <div className="px-2">
           <BrandLogo iconClassName="size-8" />

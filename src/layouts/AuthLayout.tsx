@@ -92,7 +92,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
 
         {/* Cabecera de marca integrada sobre el azul */}
         <div className="relative z-10 flex w-full max-w-md flex-col items-center text-center">
-          <div className="[&_.text-foreground]:text-white [&_.text-brand]:text-sky-200">
+          <div className="[&_.text-foreground]:text-white [&_.text-brand-accent]:text-amber-300">
             <BrandLogo
               name={brand.name}
               iconClassName="size-30 shrink-0 rounded-2xl bg-white/95 p-1.5 shadow-lg shadow-sky-950/20"
@@ -113,8 +113,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             className="pointer-events-none absolute h-64 w-80 rounded-full bg-sky-200/25 blur-3xl"
           />
           <img
-            src="/assets/images/pashupets.png"
-            alt="Perro y gato veterinarios PashuVet"
+            src="/assets/images/vetyx-pets.png"
+            alt="Perro y gato veterinarios Vetyx"
             className="relative max-h-[min(340px,42vh)] w-auto max-w-full object-contain [filter:drop-shadow(0_0_30px_rgba(255,255,255,0.65))_drop-shadow(0_14px_24px_rgba(3,105,161,0.35))]"
           />
         </div>
@@ -133,7 +133,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             ))}
           </div>
           <p className="text-center text-xs text-sky-50">
-            Más de 1,200 clínicas confían en PashuVet
+            Más de 1,200 clínicas confían en Vetyx
           </p>
         </div>
       </aside>
@@ -167,8 +167,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             {/* Mascotas de bienvenida en mobile (el panel de marca está oculto) */}
             <div className="mb-4 flex justify-center lg:hidden">
               <img
-                src="/assets/images/pashupets.png"
-                alt="Perro y gato veterinarios PashuVet"
+                src="/assets/images/vetyx-pets.png"
+                alt="Perro y gato veterinarios Vetyx"
                 className="h-24 w-auto object-contain"
               />
             </div>

@@ -5,7 +5,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn semantic tokens mapped onto the PashuVet brand tokens
+/* shadcn semantic tokens mapped onto the Vetyx brand tokens
  * (src/styles/variables.css). Component classes consume these. */
 :root {
   --radius: 0.625rem;

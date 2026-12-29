@@ -7,7 +7,7 @@ import pashuSleeping from '@/assets/mascots/pashu-sleeping.png';
 import pashuThinking from '@/assets/mascots/pashu-thinking.png';
 import { cn } from '@/lib/utils';
 
-/** Poses cropped from the official PashuVet family sheet. */
+/** Poses cropped from the official Vetyx family sheet. */
 export type MascotPose =
   | 'pashu-happy'
   | 'pashu-thinking'
@@ -35,7 +35,7 @@ interface MascotProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> {
 }
 
 /**
- * PashuVet mascot illustration. Use it to accompany cards, banners and
+ * Vetyx mascot illustration. Use it to accompany cards, banners and
  * empty states — never inside data-dense tables, forms or admin flows.
  */
 export function Mascot({ pose, alt, className, ...props }: MascotProps) {

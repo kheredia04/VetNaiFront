@@ -19,7 +19,7 @@ import { HOME_PATH } from '@/config/app.config';
 import { getApiError } from '@/services/http/errors';
 import { useLogin } from '../hooks/useAuth';
 
-const DEVICE_NAME = 'vetnai-web';
+const DEVICE_NAME = 'vetyx-web';
 
 const loginSchema = z.object({
   email: z.string().email('Ingresa un correo electrónico válido'),
@@ -93,7 +93,7 @@ export function LoginForm() {
               id="email"
               type="email"
               autoComplete="email"
-              placeholder="ejemplo@pashuvet.com"
+              placeholder="ejemplo@vetyx.app"
               aria-invalid={!!errors.email}
               className="h-11 rounded-xl border-slate-200 bg-slate-50/60 pr-4 pl-10 transition-colors focus:bg-white focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               {...register('email')}

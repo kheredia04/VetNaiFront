@@ -16,8 +16,8 @@ export type TenantBrand = z.infer<typeof tenantBrandSchema>;
  */
 export const whitelabelConfig = {
   default: {
-    name: 'PashuVet',
-    logo: '/assets/images/pashuvet-icon.png',
+    name: 'Vetyx',
+    logo: '/assets/images/vetyx-icon.png',
     primaryColor: '#0EA5E9',
     secondaryColor: '#F59E0B',
     welcomeText: 'Tu aliado en el cuidado veterinario',

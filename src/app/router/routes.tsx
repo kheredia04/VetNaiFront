@@ -25,6 +25,9 @@ import { VaccinationsPage } from '@/features/vaccinations/pages/VaccinationsPage
 import { GroomingCreatePage } from '@/features/grooming/pages/GroomingCreatePage';
 import { GroomingDetailPage } from '@/features/grooming/pages/GroomingDetailPage';
 import { GroomingPage } from '@/features/grooming/pages/GroomingPage';
+import { ScheduleCreatePage } from '@/features/schedules/pages/ScheduleCreatePage';
+import { ScheduleDetailPage } from '@/features/schedules/pages/ScheduleDetailPage';
+import { SchedulesPage } from '@/features/schedules/pages/SchedulesPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -71,6 +74,9 @@ export const routes: RouteObject[] = [
           { path: '/grooming', element: <GroomingPage /> },
           { path: '/grooming/new', element: <GroomingCreatePage /> },
           { path: '/grooming/:serviceId/pets/:petId', element: <GroomingDetailPage /> },
+          { path: '/schedules', element: <SchedulesPage /> },
+          { path: '/schedules/new', element: <ScheduleCreatePage /> },
+          { path: '/schedules/:id', element: <ScheduleDetailPage /> },
         ],
       },
     ],

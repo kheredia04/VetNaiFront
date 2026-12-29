@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useAuthStore } from '@/features/auth/store/authStore';
 import { notificationsApi } from '../api/notificationsApi';
 import type { NotificationsQueryParams } from '../types/notification.types';
 
@@ -11,6 +12,26 @@ export function useNotifications({ page, perPage }: NotificationsQueryParams) {
       return response.data;
     },
   });
+}
+
+/**
+ * Unread notifications count for the header/sidebar badge. Counts the
+ * unread items of the first 100 notifications (the backend paginates at
+ * 100 max per page).
+ */
+export function useUnreadNotificationsCount() {
+  const token = useAuthStore((state) => state.token);
+  const { data } = useQuery({
+    queryKey: ['notifications', 'unread-count'],
+    queryFn: async () => {
+      const response = await notificationsApi.list({ page: 1, perPage: 100 });
+      const items = response.data?.data ?? [];
+      return items.filter((notification) => notification.read_at === null).length;
+    },
+    enabled: Boolean(token),
+  });
+
+  return data ?? 0;
 }
 
 export function useMarkNotificationRead() {

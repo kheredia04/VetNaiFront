@@ -8,10 +8,14 @@ export const useAuthStore = create<AuthState>()(
       token: null,
       user: null,
       clinic: null,
+      clinics: [],
       setSession: ({ access_token, user, clinic }) =>
         set({ token: access_token, user, clinic }),
+      setClinics: (clinics) => set({ clinics }),
+      setActiveClinic: (clinic) => set({ clinic }),
       setUser: (user) => set({ user }),
-      clearSession: () => set({ token: null, user: null, clinic: null }),
+      clearSession: () =>
+        set({ token: null, user: null, clinic: null, clinics: [] }),
     }),
     { name: 'vetyx-auth' },
   ),

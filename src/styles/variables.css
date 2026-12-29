@@ -24,6 +24,11 @@
   --brand-surface-raised: #ffffff; /* white */
   --brand-on-primary: #ffffff; /* text/icons on sky-500 */
 
+  /* Application shell (dark navy sidebar from the brand concept). */
+  --sidebar-gradient-from: #0b3b66;
+  --sidebar-gradient-via: #0a4a7f;
+  --sidebar-gradient-to: #0d5a95;
+
   /* Typography — loaded in index.html, applied via theme.css / @theme. */
   --font-brand: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,

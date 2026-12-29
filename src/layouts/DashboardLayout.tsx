@@ -1,21 +1,25 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bell,
   Briefcase,
   Building2,
   CalendarClock,
   CalendarDays,
+  ChevronDown,
   Clock,
   LayoutDashboard,
   Menu,
   Moon,
   PawPrint,
   Scissors,
+  Search,
   Stethoscope,
   Sun,
   Syringe,
   Users,
 } from 'lucide-react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useBrand } from '@/app/providers/ThemeProvider';
 import { BrandLogo } from '@/components/branding/BrandLogo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -27,9 +31,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { BRAND_TAGLINE } from '@/config/app.config';
+import { clinics as fetchClinics } from '@/features/auth/api/authApi';
 import { LogoutButton } from '@/features/auth/components/LogoutButton';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { useUnreadNotificationsCount } from '@/features/notifications/hooks/useNotifications';
 import { cn } from '@/lib/utils';
+import { useTenantStore } from '@/stores/tenantStore';
 import { useUiStore } from '@/stores/uiStore';
 
 const NAV_ITEMS = [
@@ -57,21 +73,94 @@ function getInitials(name: string): string {
     .join('');
 }
 
+function formatRole(role?: string): string {
+  if (!role) {
+    return '';
+  }
+  const words = role.replace(/_/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 /**
- * Application shell: brand sidebar + topbar (clinic name, theme toggle,
- * account dropdown) with an <Outlet /> for the routed content.
+ * Application shell: navy brand sidebar (slogan at the bottom), topbar
+ * with patient search, notifications badge, profile-based clinic
+ * selector, theme toggle and account menu; routed content in <Outlet />.
  */
 export function DashboardLayout() {
   const brand = useBrand();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const clinic = useAuthStore((state) => state.clinic);
+  const clinics = useAuthStore((state) => state.clinics);
+  const setClinics = useAuthStore((state) => state.setClinics);
+  const setActiveClinic = useAuthStore((state) => state.setActiveClinic);
   const user = useAuthStore((state) => state.user);
+  const token = useAuthStore((state) => state.token);
+  const setCurrentClinic = useTenantStore((state) => state.setCurrentClinic);
   const theme = useUiStore((state) => state.theme);
   const toggleTheme = useUiStore((state) => state.toggleTheme);
   const sidebarOpen = useUiStore((state) => state.sidebarOpen);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
   const setSidebar = useUiStore((state) => state.setSidebar);
 
+  const [search, setSearch] = useState('');
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  const unreadCount = useUnreadNotificationsCount();
+
+  // Accessible clinics for the selector (super_admin: all, owner: owned,
+  // staff: own clinic). Kept in the auth store for the session.
+  const clinicsQuery = useQuery({
+    queryKey: ['auth', 'clinics'],
+    queryFn: async () => (await fetchClinics()).data ?? [],
+    enabled: Boolean(token),
+  });
+
+  useEffect(() => {
+    if (clinicsQuery.data) {
+      setClinics(clinicsQuery.data);
+    }
+  }, [clinicsQuery.data, setClinics]);
+
+  // Keep the white-label brand in sync with the persisted active clinic.
+  useEffect(() => {
+    if (clinic) {
+      setCurrentClinic(clinic);
+    }
+  }, [clinic, setCurrentClinic]);
+
+  useEffect(() => {
+    const handler = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, []);
+
+  const submitSearch = (event: FormEvent) => {
+    event.preventDefault();
+    const query = search.trim();
+    navigate(query ? `/pets?search=${encodeURIComponent(query)}` : '/pets');
+  };
+
+  const handleSwitchClinic = (clinicId: string) => {
+    const next = clinics.find((item) => String(item.id) === clinicId);
+    if (!next || next.id === clinic?.id) {
+      return;
+    }
+    setActiveClinic(next);
+    setCurrentClinic(next);
+    // Data belongs to the previous clinic: drop the cache so every query
+    // refetches with the new X-Clinic-Id header.
+    queryClient.clear();
+  };
+
   const clinicName = clinic?.name ?? brand.name;
+  const roleLabel = formatRole(user?.roles?.[0]?.name);
+  const hasMultipleClinics = clinics.length > 1;
 
   return (
     <div className="flex min-h-svh bg-muted/30">
@@ -86,14 +175,15 @@ export function DashboardLayout() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-6 border-r bg-sidebar p-4 transition-transform duration-200 md:static md:z-auto md:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white transition-transform duration-200 md:static md:z-auto md:translate-x-0',
           sidebarOpen && 'translate-x-0',
         )}
       >
         {/* Product identity: always the Vetyx lockup; the clinic
          * context (clinicName) lives in the header. */}
-        <div className="px-2">
-          <BrandLogo iconClassName="size-8" />
+        <div className="px-2 pt-2 [&_.text-foreground]:text-white">
+          <BrandLogo iconClassName="size-9" textClassName="text-2xl" />
+          <p className="mt-1 text-[11px] font-medium text-sky-100/80">{BRAND_TAGLINE}</p>
         </div>
 
         <nav className="flex flex-col gap-1">
@@ -104,25 +194,39 @@ export function DashboardLayout() {
                 key={item.to}
                 to={item.to}
                 end={item.to === '/dashboard'}
+                onClick={() => setSidebar(false)}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                      : 'text-muted-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+                      ? 'bg-white/15 text-white shadow-xs'
+                      : 'text-sky-100/80 hover:bg-white/10 hover:text-white',
                   )
                 }
               >
                 <Icon className="size-4" />
                 {item.label}
+                {item.to === '/notifications' && unreadCount > 0 && (
+                  <span className="ml-auto rounded-full bg-brand-accent px-1.5 text-[10px] font-bold text-amber-950">
+                    {unreadCount}
+                  </span>
+                )}
               </NavLink>
             );
           })}
         </nav>
+
+        <div className="mt-auto px-2 pb-2 text-center">
+          <p className="font-heading text-sm leading-tight font-semibold text-sky-100/90 italic">
+            Porque ellos
+            <br />
+            también cuentan
+          </p>
+        </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-background px-4 md:px-6">
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background px-4 md:px-6">
           <Button
             variant="ghost"
             size="icon"
@@ -133,9 +237,62 @@ export function DashboardLayout() {
             <Menu />
           </Button>
 
-          <span className="font-semibold">{clinicName}</span>
+          <form onSubmit={submitSearch} className="relative hidden w-full max-w-md md:block">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              ref={searchRef}
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search patients…"
+              aria-label="Search patients"
+              className="h-10 rounded-lg bg-muted/50 pr-16 pl-9"
+            />
+            <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+              Ctrl K
+            </kbd>
+          </form>
 
           <div className="ml-auto flex items-center gap-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="relative"
+              onClick={() => navigate('/notifications')}
+              aria-label="Notifications"
+            >
+              <Bell />
+              {unreadCount > 0 && (
+                <span className="absolute top-1 right-1 flex size-4 items-center justify-center rounded-full bg-destructive text-[9px] font-bold text-white">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </Button>
+
+            {hasMultipleClinics ? (
+              <Select value={clinic ? String(clinic.id) : ''} onValueChange={handleSwitchClinic}>
+                <SelectTrigger
+                  className="hidden h-9 w-44 gap-2 sm:flex"
+                  aria-label="Select clinic"
+                >
+                  <Building2 className="size-4 text-primary" />
+                  <SelectValue placeholder="Select clinic" />
+                </SelectTrigger>
+                <SelectContent>
+                  {clinics.map((item) => (
+                    <SelectItem key={item.id} value={String(item.id)}>
+                      {item.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <span className="hidden items-center gap-2 rounded-lg border bg-background px-3 py-1.5 text-sm font-medium shadow-xs sm:inline-flex">
+                <Building2 className="size-4 text-primary" />
+                {clinicName}
+              </span>
+            )}
+
             <Button
               variant="ghost"
               size="icon"
@@ -149,12 +306,21 @@ export function DashboardLayout() {
               <DropdownMenuTrigger asChild>
                 <Button
                   variant="ghost"
-                  className="size-9 rounded-full p-0"
+                  className="h-10 gap-2 rounded-full px-1.5 sm:px-2"
                   aria-label="Account menu"
                 >
                   <Avatar className="size-8">
                     <AvatarFallback>{user ? getInitials(user.name) : '?'}</AvatarFallback>
                   </Avatar>
+                  <span className="hidden flex-col items-start leading-tight md:flex">
+                    <span className="text-sm font-medium">{user?.name ?? 'Guest'}</span>
+                    {roleLabel && (
+                      <span className="text-[11px] font-normal text-muted-foreground">
+                        {roleLabel}
+                      </span>
+                    )}
+                  </span>
+                  <ChevronDown className="hidden size-3.5 text-muted-foreground md:block" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">

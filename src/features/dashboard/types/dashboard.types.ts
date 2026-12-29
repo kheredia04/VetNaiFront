@@ -10,6 +10,7 @@ export interface RecentPatient {
   id: number;
   name: string;
   breed: string | null;
+  species_id: number | null;
   created_at: string | null;
 }
 

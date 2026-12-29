@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, PawPrint, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/shared/EmptyState';
@@ -19,9 +19,17 @@ const PETS_PER_PAGE = 15;
 /** Paginated pet list with Next/Previous navigation. */
 export function PetsPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [page, setPage] = useState(1);
-  const [searchTerm, setSearchTerm] = useState('');
+  const urlSearch = searchParams.get('search') ?? '';
+  const [searchTerm, setSearchTerm] = useState(urlSearch);
   const debouncedSearch = useDebounce(searchTerm, 300);
+
+  // Keep the input in sync when the search comes from the topbar.
+  useEffect(() => {
+    setSearchTerm(urlSearch);
+    setPage(1);
+  }, [urlSearch]);
   const search = debouncedSearch.trim();
   const { data, isPending, error, refetch } = usePets({
     page,

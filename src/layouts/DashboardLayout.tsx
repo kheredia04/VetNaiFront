@@ -6,6 +6,7 @@ import {
   Menu,
   Moon,
   PawPrint,
+  Scissors,
   Stethoscope,
   Sun,
   Syringe,
@@ -37,6 +38,7 @@ const NAV_ITEMS = [
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
   { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
+  { to: '/grooming', label: 'Grooming', icon: Scissors },
 ] as const;
 
 function getInitials(name: string): string {

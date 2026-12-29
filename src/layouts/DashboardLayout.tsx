@@ -3,6 +3,7 @@ import {
   Building2,
   CalendarClock,
   CalendarDays,
+  Clock,
   LayoutDashboard,
   Menu,
   Moon,
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
   { to: '/grooming', label: 'Grooming', icon: Scissors },
   { to: '/schedules', label: 'Schedules', icon: CalendarClock },
+  { to: '/slots', label: 'Slots', icon: Clock },
 ] as const;
 
 function getInitials(name: string): string {

@@ -28,6 +28,9 @@ import { GroomingPage } from '@/features/grooming/pages/GroomingPage';
 import { ScheduleCreatePage } from '@/features/schedules/pages/ScheduleCreatePage';
 import { ScheduleDetailPage } from '@/features/schedules/pages/ScheduleDetailPage';
 import { SchedulesPage } from '@/features/schedules/pages/SchedulesPage';
+import { SlotCreatePage } from '@/features/slots/pages/SlotCreatePage';
+import { SlotDetailPage } from '@/features/slots/pages/SlotDetailPage';
+import { SlotsPage } from '@/features/slots/pages/SlotsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -77,6 +80,9 @@ export const routes: RouteObject[] = [
           { path: '/schedules', element: <SchedulesPage /> },
           { path: '/schedules/new', element: <ScheduleCreatePage /> },
           { path: '/schedules/:id', element: <ScheduleDetailPage /> },
+          { path: '/slots', element: <SlotsPage /> },
+          { path: '/slots/new', element: <SlotCreatePage /> },
+          { path: '/slots/:id', element: <SlotDetailPage /> },
         ],
       },
     ],

@@ -31,6 +31,8 @@ import {
 } from '@/features/appointments/hooks/useAppointments';
 import { useAuthStore } from '@/features/auth/store/authStore';
 import { usePets } from '@/features/pets/hooks/usePets';
+import { useI18n } from '@/i18n';
+import type { TranslationKey } from '@/i18n/translations';
 import { SPECIES_OPTIONS } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { getApiError } from '@/services/http/errors';
@@ -82,8 +84,17 @@ function formatAppointmentTime(value: string): string {
   return `${displayHour}:${String(minute ?? 0).padStart(2, '0')} ${period}`;
 }
 
-function speciesName(speciesId: number | null | undefined): string {
-  return SPECIES_OPTIONS.find((species) => species.id === speciesId)?.name ?? 'Pet';
+function speciesName(
+  speciesId: number | null | undefined,
+  t: ReturnType<typeof useI18n>['t'],
+): string {
+  const species = SPECIES_OPTIONS.find((option) => option.id === speciesId);
+  if (!species) {
+    return t('dashboard.patients.genericSpecies');
+  }
+  const key = `species.${species.code}` as TranslationKey;
+  const translated = t(key);
+  return translated === key ? species.name : translated;
 }
 
 function StatCardsLoading() {
@@ -110,13 +121,14 @@ interface StatsErrorProps {
 }
 
 function StatsError({ message, isRetrying, onRetry }: StatsErrorProps) {
+  const { t } = useI18n();
   return (
     <div className="flex flex-col items-center gap-4 rounded-xl border border-destructive/30 bg-destructive/5 p-10 text-center">
       <CircleAlert className="size-10 text-destructive" />
       <p className="max-w-md text-sm text-muted-foreground">{message}</p>
       <Button variant="outline" size="sm" className="gap-2" onClick={onRetry} disabled={isRetrying}>
         <RefreshCw className={cn('size-4', isRetrying && 'animate-spin')} />
-        Retry
+        {t('dashboard.retry')}
       </Button>
     </div>
   );
@@ -137,6 +149,7 @@ function PawDecor({ className }: { className?: string }) {
 
 function Hero({ name }: { name: string }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <section className="relative mt-10 h-[124px] sm:h-[136px]">
@@ -171,15 +184,15 @@ function Hero({ name }: { name: string }) {
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <img
             src="/assets/images/vetyx-icon.png"
-            alt="Vetyx"
+            alt={t('dashboard.hero.crossAlt')}
             className="size-14 shrink-0 object-contain mix-blend-multiply sm:size-[72px]"
           />
           <div className="flex min-w-0 flex-col gap-0.5">
             <h1 className="truncate font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-[2rem]">
-              ¡Hola, {name}! 👋
+              {t('dashboard.hero.greeting', { name })}
             </h1>
             <p className="truncate text-xs font-medium text-slate-600 sm:text-sm">
-              Aquí tienes un resumen de tu clínica hoy.
+              {t('dashboard.hero.subtitle')}
             </p>
           </div>
         </div>
@@ -188,7 +201,7 @@ function Hero({ name }: { name: string }) {
           onClick={() => navigate('/appointments/new')}
         >
           <CalendarPlus />
-          Nueva Cita
+          {t('dashboard.hero.newAppointment')}
         </Button>
       </div>
     </section>
@@ -196,7 +209,16 @@ function Hero({ name }: { name: string }) {
 }
 
 function TrendHint({ trend }: { trend: Trend }) {
+  const { t } = useI18n();
   const Icon = trend.direction === 'up' ? TrendingUp : trend.direction === 'down' ? TrendingDown : Minus;
+  const label = trend.isNew
+    ? t('dashboard.trend.new')
+    : trend.direction === 'flat'
+      ? t('dashboard.trend.flat')
+      : trend.direction === 'up'
+        ? t('dashboard.trend.up', { percent: trend.percent })
+        : t('dashboard.trend.down', { percent: Math.abs(trend.percent) });
+
   return (
     <span
       className={cn(
@@ -207,7 +229,7 @@ function TrendHint({ trend }: { trend: Trend }) {
       )}
     >
       <Icon className="size-3.5" />
-      {trend.label}
+      {label}
     </span>
   );
 }
@@ -246,6 +268,7 @@ function KpiCard({ icon: Icon, label, value, hint, trend, loading }: KpiCardProp
 
 function TodayAgenda({ date }: { date: string }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { data, isPending, isError } = useAppointmentsByDate(date);
   const appointments = (data?.appointments ?? []).slice(0, 4);
 
@@ -255,12 +278,12 @@ function TodayAgenda({ date }: { date: string }) {
         <div className="flex flex-col gap-1">
           <CardTitle className="flex items-center gap-2">
             <CalendarDays className="size-4 text-primary" />
-            Today&apos;s agenda
+            {t('dashboard.agenda.title')}
           </CardTitle>
-          <CardDescription>Appointments scheduled for today.</CardDescription>
+          <CardDescription>{t('dashboard.agenda.description')}</CardDescription>
         </div>
         <Button variant="ghost" size="sm" onClick={() => navigate('/appointments')}>
-          View all
+          {t('dashboard.agenda.viewAll')}
         </Button>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col justify-center gap-1">
@@ -272,7 +295,7 @@ function TodayAgenda({ date }: { date: string }) {
           </div>
         )}
         {!isPending && isError && (
-          <p className="text-sm text-muted-foreground">Could not load today&apos;s agenda.</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.agenda.loadError')}</p>
         )}
         {!isPending && !isError && appointments.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-2 text-center">
@@ -282,11 +305,11 @@ function TodayAgenda({ date }: { date: string }) {
               aria-hidden="true"
               className="mx-auto h-28 w-auto rounded-xl object-contain mix-blend-multiply dark:mix-blend-normal"
             />
-            <p className="text-sm font-semibold">No appointments scheduled for today</p>
-            <p className="text-xs text-muted-foreground">What a quiet day!</p>
+            <p className="text-sm font-semibold">{t('dashboard.agenda.empty')}</p>
+            <p className="text-xs text-muted-foreground">{t('dashboard.agenda.emptySub')}</p>
             <Button size="sm" className="mt-1 gap-2" onClick={() => navigate('/appointments/new')}>
               <CalendarPlus />
-              New appointment
+              {t('dashboard.hero.newAppointment')}
             </Button>
           </div>
         )}
@@ -341,6 +364,7 @@ const CHART_PERIODS = [7, 30, 90] as const;
 type ChartPeriod = (typeof CHART_PERIODS)[number];
 
 function AppointmentStatsCard() {
+  const { t } = useI18n();
   const [days, setDays] = useState<ChartPeriod>(30);
   const { data: entries = [], isPending, isError } = useAppointmentSeries(days);
 
@@ -364,9 +388,9 @@ function AppointmentStatsCard() {
         <div className="flex flex-col gap-1">
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="size-4 text-primary" />
-            Appointment statistics
+            {t('dashboard.chart.title')}
           </CardTitle>
-          <CardDescription>Appointments per day</CardDescription>
+          <CardDescription>{t('dashboard.chart.description')}</CardDescription>
         </div>
         <div className="flex items-center gap-1 rounded-lg bg-muted p-1">
           {CHART_PERIODS.map((period) => (
@@ -381,7 +405,7 @@ function AppointmentStatsCard() {
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {period} days
+              {t('dashboard.chart.days', { days: period })}
             </button>
           ))}
         </div>
@@ -389,12 +413,10 @@ function AppointmentStatsCard() {
       <CardContent className="flex flex-1 flex-col gap-2">
         {isPending && <Skeleton className="h-44 w-full" />}
         {!isPending && isError && (
-          <p className="text-sm text-muted-foreground">Could not load the appointment statistics.</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.chart.loadError')}</p>
         )}
         {!isPending && !isError && entries.length === 0 && (
-          <p className="text-sm text-muted-foreground">
-            No appointments recorded in the selected period.
-          </p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.chart.empty')}</p>
         )}
         {!isPending && !isError && entries.length > 0 && (
           <>
@@ -411,7 +433,7 @@ function AppointmentStatsCard() {
                 preserveAspectRatio="none"
                 className="h-44 w-full flex-1 overflow-visible"
                 role="img"
-                aria-label="Appointments per day line chart"
+                aria-label={t('dashboard.chart.aria')}
               >
                 {[0, 0.25, 0.5, 0.75, 1].map((fraction) => (
                   <line
@@ -463,6 +485,7 @@ function AppointmentStatsCard() {
 
 function UpcomingAppointmentsCard() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { data, isPending, isError } = useUpcomingAppointments(3);
   const appointments = data?.data ?? [];
 
@@ -471,20 +494,20 @@ function UpcomingAppointmentsCard() {
       <CardHeader className="flex flex-row items-start justify-between gap-2">
         <CardTitle className="flex items-center gap-2 text-base">
           <CalendarDays className="size-4 text-primary" />
-          Upcoming appointments
+          {t('dashboard.upcoming.title')}
         </CardTitle>
         <Button variant="ghost" size="sm" onClick={() => navigate('/appointments')}>
-          View all
+          {t('dashboard.agenda.viewAll')}
         </Button>
       </CardHeader>
       <CardContent className="flex flex-1 flex-col gap-2">
         {isPending &&
           Array.from({ length: 2 }, (_, index) => <Skeleton key={index} className="h-14 w-full" />)}
         {!isPending && isError && (
-          <p className="text-sm text-muted-foreground">Could not load upcoming appointments.</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.upcoming.loadError')}</p>
         )}
         {!isPending && !isError && appointments.length === 0 && (
-          <p className="text-sm text-muted-foreground">No upcoming appointments.</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.upcoming.empty')}</p>
         )}
         {!isPending &&
           !isError &&
@@ -524,6 +547,7 @@ function UpcomingAppointmentsCard() {
 
 function NewPatientsCard({ count }: { count: number }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Card className="relative overflow-hidden">
@@ -534,14 +558,14 @@ function NewPatientsCard({ count }: { count: number }) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-base">
           <Users className="size-4 text-primary" />
-          New patients
+          {t('dashboard.newPatients.title')}
         </CardTitle>
       </CardHeader>
       <CardContent className="relative flex flex-col gap-3">
         <p className="text-4xl font-bold tracking-tight">{count.toLocaleString()}</p>
-        <p className="text-sm text-muted-foreground">Registered in the last 30 days.</p>
+        <p className="text-sm text-muted-foreground">{t('dashboard.newPatients.hint')}</p>
         <Button variant="outline" size="sm" className="w-fit gap-2" onClick={() => navigate('/pets')}>
-          View patients
+          {t('dashboard.newPatients.button')}
           <ChevronRight />
         </Button>
       </CardContent>
@@ -551,21 +575,22 @@ function NewPatientsCard({ count }: { count: number }) {
 
 function PatientsCard({ patients }: { patients: RecentPatient[] }) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Card className="flex flex-col">
       <CardHeader className="flex flex-row items-start justify-between gap-2">
         <CardTitle className="flex items-center gap-2 text-base">
           <Users className="size-4 text-primary" />
-          Patients
+          {t('dashboard.patients.title')}
         </CardTitle>
         <Button variant="ghost" size="sm" onClick={() => navigate('/pets')}>
-          View all
+          {t('dashboard.agenda.viewAll')}
         </Button>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
         {patients.length === 0 && (
-          <p className="text-sm text-muted-foreground">No patients registered yet.</p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.patients.empty')}</p>
         )}
         {patients.map((pet) => (
           <button
@@ -580,7 +605,7 @@ function PatientsCard({ patients }: { patients: RecentPatient[] }) {
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-medium">{pet.name}</span>
               <span className="truncate text-xs text-muted-foreground">
-                {speciesName(pet.species_id)} · {pet.breed ?? 'No breed'}
+                {speciesName(pet.species_id, t)} · {pet.breed ?? t('dashboard.patients.noBreed')}
               </span>
             </span>
             <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
@@ -598,6 +623,7 @@ function PatientsCard({ patients }: { patients: RecentPatient[] }) {
  * new patients and the newest patients list. No mock data.
  */
 export function DashboardPage() {
+  const { t } = useI18n();
   const user = useAuthStore((state) => state.user);
   const date = toISODate(new Date());
   const { data: stats, isPending, isFetching, error, refetch } = useDashboardStats();
@@ -666,12 +692,10 @@ export function DashboardPage() {
     content = (
       <Card>
         <CardHeader>
-          <CardTitle>No data available</CardTitle>
+          <CardTitle>{t('dashboard.noData')}</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            There is no dashboard data for the selected period.
-          </p>
+          <p className="text-sm text-muted-foreground">{t('dashboard.noDataHint')}</p>
         </CardContent>
       </Card>
     );
@@ -698,32 +722,36 @@ function DashboardKpis({
   patientsLoading,
   incomeTrend,
 }: DashboardKpisProps) {
+  const { t } = useI18n();
+
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <KpiCard
         icon={Users}
-        label="Active patients"
+        label={t('dashboard.kpi.activePatients')}
         value={patientsTotal.toLocaleString()}
-        hint={`${stats.new_pets.toLocaleString()} new in the last 30 days`}
+        hint={t('dashboard.kpi.newHint', { count: stats.new_pets.toLocaleString() })}
         loading={patientsLoading}
       />
       <KpiCard
         icon={CalendarDays}
-        label="Appointments today"
+        label={t('dashboard.kpi.appointmentsToday')}
         value={stats.appointments_today.toLocaleString()}
-        hint={`Upcoming: ${stats.upcoming_appointments.toLocaleString()}`}
+        hint={t('dashboard.kpi.upcomingHint', {
+          count: stats.upcoming_appointments.toLocaleString(),
+        })}
       />
       <KpiCard
         icon={Syringe}
-        label="Upcoming vaccinations"
+        label={t('dashboard.kpi.upcomingVaccinations')}
         value={stats.upcoming_vaccinations.toLocaleString()}
-        hint="Due in the next 30 days"
+        hint={t('dashboard.kpi.vaccinationsHint')}
       />
       <KpiCard
         icon={DollarSign}
-        label="Estimated income"
+        label={t('dashboard.kpi.estimatedIncome')}
         value={currencyFormatter.format(stats.estimated_income)}
-        hint="Grooming services, last 30 days"
+        hint={t('dashboard.kpi.incomeHint')}
         trend={incomeTrend}
       />
     </div>

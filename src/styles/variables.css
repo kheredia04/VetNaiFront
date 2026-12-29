@@ -24,10 +24,10 @@
   --brand-surface-raised: #ffffff; /* white */
   --brand-on-primary: #ffffff; /* text/icons on sky-500 */
 
-  /* Application shell (dark navy sidebar from the brand concept). */
-  --sidebar-gradient-from: #0b3b66;
-  --sidebar-gradient-via: #0a4a7f;
-  --sidebar-gradient-to: #0d5a95;
+  /* Application shell (navy-to-sky sidebar gradient from the brand concept). */
+  --sidebar-gradient-from: #0a3f6e;
+  --sidebar-gradient-via: #0c5a99;
+  --sidebar-gradient-to: #1d9be0;
 
   /* Typography — loaded in index.html, applied via theme.css / @theme. */
   --font-brand: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;

@@ -44,24 +44,39 @@ import { clinics as fetchClinics } from '@/features/auth/api/authApi';
 import { LogoutButton } from '@/features/auth/components/LogoutButton';
 import { useAuthStore } from '@/features/auth/store/authStore';
 import { useUnreadNotificationsCount } from '@/features/notifications/hooks/useNotifications';
+import { useI18n } from '@/i18n';
+import type { TranslationKey } from '@/i18n/translations';
 import { cn } from '@/lib/utils';
 import { useTenantStore } from '@/stores/tenantStore';
 import { useUiStore } from '@/stores/uiStore';
 
-const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/clients', label: 'Clients', icon: Users },
-  { to: '/pets', label: 'Pets', icon: PawPrint },
-  { to: '/clinics', label: 'Clinics', icon: Building2 },
-  { to: '/owners', label: 'Owners', icon: Briefcase },
-  { to: '/appointments', label: 'Appointments', icon: CalendarDays },
-  { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
-  { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
-  { to: '/grooming', label: 'Grooming', icon: Scissors },
-  { to: '/schedules', label: 'Schedules', icon: CalendarClock },
-  { to: '/slots', label: 'Slots', icon: Clock },
-  { to: '/notifications', label: 'Notifications', icon: Bell },
-] as const;
+const NAV_ITEMS: { to: string; key: TranslationKey; icon: typeof LayoutDashboard }[] = [
+  { to: '/dashboard', key: 'nav.dashboard', icon: LayoutDashboard },
+  { to: '/clients', key: 'nav.clients', icon: Users },
+  { to: '/pets', key: 'nav.pets', icon: PawPrint },
+  { to: '/clinics', key: 'nav.clinics', icon: Building2 },
+  { to: '/owners', key: 'nav.owners', icon: Briefcase },
+  { to: '/appointments', key: 'nav.appointments', icon: CalendarDays },
+  { to: '/medical-records', key: 'nav.medical-records', icon: Stethoscope },
+  { to: '/vaccinations', key: 'nav.vaccinations', icon: Syringe },
+  { to: '/grooming', key: 'nav.grooming', icon: Scissors },
+  { to: '/schedules', key: 'nav.schedules', icon: CalendarClock },
+  { to: '/slots', key: 'nav.slots', icon: Clock },
+  { to: '/notifications', key: 'nav.notifications', icon: Bell },
+];
+
+/** Decorative cat paw print for the sidebar background. */
+function CatPawDecor({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M50 46c-13 0-24 8-24 19 0 7 6 12 15 12 4 0 6-1 9-1s5 1 9 1c9 0 15-5 15-12 0-11-11-19-24-19Z" />
+      <ellipse cx="24" cy="34" rx="8" ry="10" transform="rotate(-20 24 34)" />
+      <ellipse cx="42" cy="20" rx="8" ry="11" transform="rotate(-6 42 20)" />
+      <ellipse cx="61" cy="20" rx="8" ry="11" transform="rotate(6 61 20)" />
+      <ellipse cx="78" cy="34" rx="8" ry="10" transform="rotate(20 78 34)" />
+    </svg>
+  );
+}
 
 function getInitials(name: string): string {
   return name
@@ -73,9 +88,15 @@ function getInitials(name: string): string {
     .join('');
 }
 
-function formatRole(role?: string): string {
+function formatRole(role?: string, t?: ReturnType<typeof useI18n>['t']): string {
   if (!role) {
     return '';
+  }
+  if (t) {
+    const translated = t(`role.${role}` as TranslationKey);
+    if (translated !== `role.${role}`) {
+      return translated;
+    }
   }
   const words = role.replace(/_/g, ' ');
   return words.charAt(0).toUpperCase() + words.slice(1);
@@ -90,6 +111,7 @@ export function DashboardLayout() {
   const brand = useBrand();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { t } = useI18n();
   const clinic = useAuthStore((state) => state.clinic);
   const clinics = useAuthStore((state) => state.clinics);
   const setClinics = useAuthStore((state) => state.setClinics);
@@ -159,7 +181,7 @@ export function DashboardLayout() {
   };
 
   const clinicName = clinic?.name ?? brand.name;
-  const roleLabel = formatRole(user?.roles?.[0]?.name);
+  const roleLabel = formatRole(user?.roles?.[0]?.name, t);
   const hasMultipleClinics = clinics.length > 1;
 
   return (
@@ -177,14 +199,20 @@ export function DashboardLayout() {
         className={cn(
           'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto rounded-r-2xl border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white shadow-xl shadow-sky-950/10 transition-all duration-200 md:static md:z-auto md:translate-x-0',
           sidebarOpen ? 'translate-x-0 md:w-64' : 'md:w-[4.5rem] md:px-2',
+          'relative',
         )}
       >
+        {/* Decorative cat paw print (cat paw, not a dog paw). */}
+        {sidebarOpen && (
+          <CatPawDecor className="pointer-events-none absolute bottom-24 left-1/2 z-0 size-24 -translate-x-1/2 text-sky-200/25" />
+        )}
+
         {/* Product identity: always the Vetyx lockup; the clinic
          * context (clinicName) lives in the header. Collapsed on desktop
          * shows only the brand mark. */}
         <div
           className={cn(
-            'px-2 pt-2 [&_.text-foreground]:text-white',
+            'relative z-10 px-2 pt-2 [&_.text-foreground]:text-white',
             !sidebarOpen && 'md:flex md:justify-center md:px-0',
           )}
         >
@@ -202,16 +230,17 @@ export function DashboardLayout() {
           )}
         </div>
 
-        <nav className="flex flex-col gap-1">
+        <nav className="relative z-10 flex flex-col gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
+            const label = t(item.key);
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/dashboard'}
-                title={item.label}
-                aria-label={item.label}
+                title={label}
+                aria-label={label}
                 onClick={() => {
                   if (window.innerWidth < 768) {
                     setSidebar(false);
@@ -222,13 +251,13 @@ export function DashboardLayout() {
                     'relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                     !sidebarOpen && 'md:justify-center md:px-0',
                     isActive
-                      ? 'bg-white/15 text-white shadow-xs'
+                      ? 'bg-primary text-primary-foreground shadow-sm'
                       : 'text-sky-100/80 hover:bg-white/10 hover:text-white',
                   )
                 }
               >
                 <Icon className="size-4 shrink-0" />
-                <span className={cn('truncate', !sidebarOpen && 'md:hidden')}>{item.label}</span>
+                <span className={cn('truncate', !sidebarOpen && 'md:hidden')}>{label}</span>
                 {item.to === '/notifications' && unreadCount > 0 && (
                   <span
                     className={cn(
@@ -245,7 +274,7 @@ export function DashboardLayout() {
         </nav>
 
         {sidebarOpen && (
-          <div className="mt-auto px-2 pb-2 text-center">
+          <div className="relative z-10 mt-auto px-2 pb-2 text-center">
             <p className="font-heading text-sm leading-tight font-semibold text-sky-100/90 italic">
               Porque ellos
               <br />
@@ -261,8 +290,8 @@ export function DashboardLayout() {
             variant="ghost"
             size="icon"
             onClick={toggleSidebar}
-            aria-label={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
-            title={sidebarOpen ? 'Collapse sidebar' : 'Expand sidebar'}
+            aria-label={sidebarOpen ? t('shell.collapseSidebar') : t('shell.expandSidebar')}
+            title={sidebarOpen ? t('shell.collapseSidebar') : t('shell.expandSidebar')}
           >
             <Menu />
           </Button>
@@ -274,8 +303,8 @@ export function DashboardLayout() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search patients…"
-              aria-label="Search patients"
+              placeholder={t('shell.search.placeholder')}
+              aria-label={t('shell.search.aria')}
               className="h-10 rounded-lg bg-muted/50 pr-16 pl-9"
             />
             <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
@@ -289,7 +318,8 @@ export function DashboardLayout() {
               size="icon"
               className="relative"
               onClick={() => navigate('/notifications')}
-              aria-label="Notifications"
+              aria-label={t('shell.notifications')}
+              title={t('shell.notifications')}
             >
               <Bell />
               {unreadCount > 0 && (
@@ -303,10 +333,10 @@ export function DashboardLayout() {
               <Select value={clinic ? String(clinic.id) : ''} onValueChange={handleSwitchClinic}>
                 <SelectTrigger
                   className="hidden h-9 w-44 gap-2 sm:flex"
-                  aria-label="Select clinic"
+                  aria-label={t('shell.selectClinic')}
                 >
                   <Building2 className="size-4 text-primary" />
-                  <SelectValue placeholder="Select clinic" />
+                  <SelectValue placeholder={t('shell.selectClinic')} />
                 </SelectTrigger>
                 <SelectContent>
                   {clinics.map((item) => (
@@ -327,7 +357,7 @@ export function DashboardLayout() {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              aria-label="Toggle theme"
+              aria-label={t('shell.toggleTheme')}
             >
               {theme === 'dark' ? <Sun /> : <Moon />}
             </Button>
@@ -337,13 +367,13 @@ export function DashboardLayout() {
                 <Button
                   variant="ghost"
                   className="h-10 gap-2 rounded-full px-1.5 sm:px-2"
-                  aria-label="Account menu"
+                  aria-label={t('shell.accountMenu')}
                 >
                   <Avatar className="size-8">
                     <AvatarFallback>{user ? getInitials(user.name) : '?'}</AvatarFallback>
                   </Avatar>
                   <span className="hidden flex-col items-start leading-tight md:flex">
-                    <span className="text-sm font-medium">{user?.name ?? 'Guest'}</span>
+                    <span className="text-sm font-medium">{user?.name ?? t('shell.guest')}</span>
                     {roleLabel && (
                       <span className="text-[11px] font-normal text-muted-foreground">
                         {roleLabel}
@@ -356,7 +386,7 @@ export function DashboardLayout() {
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
                   <div className="flex flex-col">
-                    <span>{user?.name ?? 'Guest'}</span>
+                    <span>{user?.name ?? t('shell.guest')}</span>
                     {user?.email && (
                       <span className="truncate text-xs font-normal text-muted-foreground">
                         {user.email}

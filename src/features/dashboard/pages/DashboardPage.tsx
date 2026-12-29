@@ -127,32 +127,47 @@ function Hero({ name }: { name: string }) {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-brand/15 bg-gradient-to-r from-brand/10 via-brand/5 to-transparent p-5 sm:p-6">
+    <section className="relative h-[112px] sm:h-[124px]">
+      {/* Banner surface (clipped) so the mascots can poke above it. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-brand/10 blur-3xl"
+        className="absolute inset-0 overflow-hidden rounded-2xl border border-sky-100 bg-[linear-gradient(95deg,#EAF4FE_0%,#D8ECFF_50%,#EAF4FE_100%)]"
+      >
+        <div className="absolute -top-10 right-24 size-40 rounded-full bg-sky-200/40 blur-2xl" />
+        <div className="absolute right-2 -bottom-12 size-40 rounded-full bg-sky-200/50 blur-2xl" />
+      </div>
+
+      {/* Mascots poking above the banner, bottom aligned. */}
+      <img
+        src="/assets/images/vetyx-pets.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[150px] bottom-0 hidden h-[calc(100%+30px)] w-auto object-contain object-bottom select-none drop-shadow-md lg:block"
       />
-      <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-            Hi, {name}! 👋
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Here is a summary of your clinic today.
-          </p>
-        </div>
-        <div className="flex items-center gap-3 sm:gap-4">
+
+      <div className="relative z-10 flex h-full items-center justify-between gap-4 px-4 sm:px-7">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-5">
           <img
-            src="/assets/images/vetyx-pets.png"
-            alt=""
-            aria-hidden="true"
-            className="hidden h-24 w-auto object-contain drop-shadow-md sm:block lg:h-28"
+            src="/assets/images/vetyx-icon.png"
+            alt="Vetyx"
+            className="size-14 shrink-0 object-contain mix-blend-multiply sm:size-[72px]"
           />
-          <Button className="gap-2" onClick={() => navigate('/appointments/new')}>
-            <CalendarPlus />
-            New appointment
-          </Button>
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <h1 className="truncate font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-[2rem]">
+              ¡Hola, {name}! 👋
+            </h1>
+            <p className="truncate text-xs font-medium text-slate-600 sm:text-sm">
+              Aquí tienes un resumen de tu clínica hoy.
+            </p>
+          </div>
         </div>
+        <Button
+          className="shrink-0 gap-2 rounded-xl px-4 shadow-md shadow-primary/20"
+          onClick={() => navigate('/appointments/new')}
+        >
+          <CalendarPlus />
+          Nueva Cita
+        </Button>
       </div>
     </section>
   );

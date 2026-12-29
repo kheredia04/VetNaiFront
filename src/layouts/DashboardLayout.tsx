@@ -175,7 +175,7 @@ export function DashboardLayout() {
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white transition-all duration-200 md:static md:z-auto md:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-5 overflow-y-auto rounded-r-2xl border-r border-transparent bg-[linear-gradient(180deg,var(--sidebar-gradient-from),var(--sidebar-gradient-via),var(--sidebar-gradient-to))] p-4 text-white shadow-xl shadow-sky-950/10 transition-all duration-200 md:static md:z-auto md:translate-x-0',
           sidebarOpen ? 'translate-x-0 md:w-64' : 'md:w-[4.5rem] md:px-2',
         )}
       >
@@ -219,7 +219,7 @@ export function DashboardLayout() {
                 }}
                 className={({ isActive }) =>
                   cn(
-                    'relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
+                    'relative flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
                     !sidebarOpen && 'md:justify-center md:px-0',
                     isActive
                       ? 'bg-white/15 text-white shadow-xs'

@@ -4,11 +4,11 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PetSelect } from '@/components/shared/PetSelect';
 import { useAuthStore } from '@/features/auth/store/authStore';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordForm } from '../components/MedicalRecordForm';
-import { PetSelect } from '../components/PetSelect';
 import { useCreateMedicalRecord } from '../hooks/useMedicalRecords';
 import { medicalRecordSchema, type MedicalRecordUpdateFormValues } from '../schemas/medical-record.schema';
 

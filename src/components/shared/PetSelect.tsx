@@ -8,8 +8,9 @@ import {
 import { usePets } from '@/features/pets/hooks/usePets';
 
 /**
- * Clinic pet selector for the medical-records feature. Fetches up to
- * 100 pets (the backend caps per_page at 100).
+ * Clinic pet selector shared by pet-scoped features (medical records,
+ * vaccinations, grooming). Fetches up to 100 pets (the backend caps
+ * per_page at 100).
  */
 export function PetSelect({ value, onChange }: { value: number; onChange: (petId: number) => void }) {
   const { data, isPending } = usePets({ page: 1, perPage: 100 });

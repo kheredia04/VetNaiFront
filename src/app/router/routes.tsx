@@ -19,6 +19,9 @@ import { AppointmentsPage } from '@/features/appointments/pages/AppointmentsPage
 import { MedicalRecordCreatePage } from '@/features/medical-records/pages/MedicalRecordCreatePage';
 import { MedicalRecordDetailPage } from '@/features/medical-records/pages/MedicalRecordDetailPage';
 import { MedicalRecordsPage } from '@/features/medical-records/pages/MedicalRecordsPage';
+import { VaccinationCreatePage } from '@/features/vaccinations/pages/VaccinationCreatePage';
+import { VaccinationDetailPage } from '@/features/vaccinations/pages/VaccinationDetailPage';
+import { VaccinationsPage } from '@/features/vaccinations/pages/VaccinationsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -59,6 +62,9 @@ export const routes: RouteObject[] = [
           { path: '/medical-records', element: <MedicalRecordsPage /> },
           { path: '/medical-records/new', element: <MedicalRecordCreatePage /> },
           { path: '/medical-records/:id', element: <MedicalRecordDetailPage /> },
+          { path: '/vaccinations', element: <VaccinationsPage /> },
+          { path: '/vaccinations/new', element: <VaccinationCreatePage /> },
+          { path: '/vaccinations/:id', element: <VaccinationDetailPage /> },
         ],
       },
     ],

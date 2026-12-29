@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PetSelect } from '@/components/shared/PetSelect';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordTable } from '../components/MedicalRecordTable';
-import { PetSelect } from '../components/PetSelect';
 import { useDeleteMedicalRecord, usePetMedicalRecords } from '../hooks/useMedicalRecords';
 
 const RECORDS_PER_PAGE = 15;

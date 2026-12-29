@@ -1,0 +1,28 @@
+import { httpClient } from '@/services/http/client';
+import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
+import type { VaccinationFormValues } from '../schemas/vaccination.schema';
+import type { Vaccination, VaccinationsQueryParams } from '../types/vaccination.types';
+
+/**
+ * Vaccination endpoints. The resource is scoped per pet: index and
+ * store take the PET id in the path ({id}/pet), while show, update
+ * and destroy take the VACCINATION id.
+ */
+export const vaccinationsApi = {
+  /** GET /vaccination/{petId}/pet -> { data: PaginatedData<Vaccination> }. */
+  listByPet: (petId: number, { page, perPage }: VaccinationsQueryParams) =>
+    httpClient.get<ApiEnvelope<PaginatedData<Vaccination>>>(
+      `/vaccination/${petId}/pet`,
+      { params: { page, per_page: perPage } },
+    ),
+  /** POST /vaccination/{petId}/pet -> { data: Vaccination, message } (201). */
+  create: (petId: number, payload: VaccinationFormValues) =>
+    httpClient.post<ApiEnvelope<Vaccination>>(`/vaccination/${petId}/pet`, payload),
+  /** GET /vaccination/{id} -> { data: Vaccination }. */
+  find: (id: number) => httpClient.get<ApiEnvelope<Vaccination>>(`/vaccination/${id}`),
+  /** PUT /vaccination/{id} -> { data: Vaccination }. */
+  update: (id: number, payload: VaccinationFormValues) =>
+    httpClient.put<ApiEnvelope<Vaccination>>(`/vaccination/${id}`, payload),
+  /** DELETE /vaccination/{id} -> { message }. */
+  remove: (id: number) => httpClient.delete<ApiEnvelope<never>>(`/vaccination/${id}`),
+};

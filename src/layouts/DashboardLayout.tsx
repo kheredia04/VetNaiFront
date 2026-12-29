@@ -1,6 +1,7 @@
 import {
   Briefcase,
   Building2,
+  CalendarClock,
   CalendarDays,
   LayoutDashboard,
   Menu,
@@ -39,6 +40,7 @@ const NAV_ITEMS = [
   { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
   { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
   { to: '/grooming', label: 'Grooming', icon: Scissors },
+  { to: '/schedules', label: 'Schedules', icon: CalendarClock },
 ] as const;
 
 function getInitials(name: string): string {

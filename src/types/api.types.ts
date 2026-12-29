@@ -12,10 +12,17 @@ export interface ApiEnvelope<T> {
 
 /**
  * Paginated resource payload (showAll with pagination, e.g. GET /pets).
+ * ApiResourceCollection emits the raw LengthAwarePaginator array, so
+ * the page counters live at the root (verified in the backend).
  */
 export interface PaginatedData<TItem> {
   data: TItem[];
+  current_page?: number;
+  last_page?: number;
+  per_page?: number;
+  total?: number;
   links?: Record<string, string | null>;
+  /** Kept for compatibility; the backend does not emit a meta key. */
   meta?: {
     current_page: number;
     last_page: number;

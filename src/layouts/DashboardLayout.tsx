@@ -1,6 +1,17 @@
-import { LayoutDashboard, Menu, Moon, PawPrint, Sun, Users } from 'lucide-react';
+import {
+  Briefcase,
+  Building2,
+  CalendarDays,
+  LayoutDashboard,
+  Menu,
+  Moon,
+  PawPrint,
+  Sun,
+  Users,
+} from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useBrand } from '@/app/providers/ThemeProvider';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +30,9 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/clients', label: 'Clients', icon: Users },
   { to: '/pets', label: 'Pets', icon: PawPrint },
+  { to: '/clinics', label: 'Clinics', icon: Building2 },
+  { to: '/owners', label: 'Owners', icon: Briefcase },
+  { to: '/appointments', label: 'Appointments', icon: CalendarDays },
 ] as const;
 
 function getInitials(name: string): string {
@@ -64,9 +78,10 @@ export function DashboardLayout() {
           sidebarOpen && 'translate-x-0',
         )}
       >
-        <div className="flex items-center gap-2 px-2">
-          <img src={brand.logo} alt={`${brand.name} logo`} className="size-7" />
-          <span className="text-lg font-semibold tracking-tight">{brand.name}</span>
+        {/* Product identity: always the PashuVet lockup; the clinic
+         * context (clinicName) lives in the header. */}
+        <div className="px-2">
+          <BrandLogo iconClassName="size-8" />
         </div>
 
         <nav className="flex flex-col gap-1">

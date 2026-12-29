@@ -4,6 +4,8 @@ export interface LoginRequest {
   email: string;
   password: string;
   device_name?: string;
+  /** "Recordarme" checkbox on the login form. */
+  remember?: boolean;
 }
 
 /**

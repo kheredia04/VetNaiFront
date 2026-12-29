@@ -21,7 +21,9 @@ export function PetsPage() {
   const deletePet = useDeletePet();
 
   const pets = data?.data ?? [];
-  const lastPage = Math.max(data?.meta?.last_page ?? 1, 1);
+  // ApiResourceCollection emits the raw paginator: last_page is at the
+  // root, not under meta.
+  const lastPage = Math.max(data?.last_page ?? 1, 1);
 
   const handleDelete = (id: number) => {
     deletePet.mutate(id, {

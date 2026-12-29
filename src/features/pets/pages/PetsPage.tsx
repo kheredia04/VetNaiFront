@@ -1,14 +1,18 @@
 import { ChevronLeft, ChevronRight, PawPrint, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useDebounce } from '@/hooks/useDebounce';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
+import '../i18n';
 import { useDeletePet, usePets } from '../hooks/usePets';
 import { PetTable } from '../components/PetTable';
 
@@ -17,8 +21,24 @@ const PETS_PER_PAGE = 15;
 /** Paginated pet list with Next/Previous navigation. */
 export function PetsPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
+  const [searchParams] = useSearchParams();
   const [page, setPage] = useState(1);
-  const { data, isPending, error, refetch } = usePets({ page, perPage: PETS_PER_PAGE });
+  const urlSearch = searchParams.get('search') ?? '';
+  const [searchTerm, setSearchTerm] = useState(urlSearch);
+  const debouncedSearch = useDebounce(searchTerm, 300);
+
+  // Keep the input in sync when the search comes from the topbar.
+  useEffect(() => {
+    setSearchTerm(urlSearch);
+    setPage(1);
+  }, [urlSearch]);
+  const search = debouncedSearch.trim();
+  const { data, isPending, error, refetch } = usePets({
+    page,
+    perPage: PETS_PER_PAGE,
+    search: search || undefined,
+  });
   const deletePet = useDeletePet();
 
   const pets = data?.data ?? [];
@@ -28,7 +48,7 @@ export function PetsPage() {
 
   const handleDelete = (id: number) => {
     deletePet.mutate(id, {
-      onSuccess: () => toast.success('Pet deleted'),
+      onSuccess: () => toast.success(t('pets.page.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -44,13 +64,19 @@ export function PetsPage() {
       <EmptyState
         icon={PawPrint}
         mascot="pashu-thinking"
-        title="No pets yet"
-        description="Register your first pet to start tracking its medical records."
+        title={search ? t('pets.page.emptySearchTitle') : t('pets.page.emptyTitle')}
+        description={
+          search
+            ? t('pets.page.emptySearchDescription')
+            : t('pets.page.emptyDescription')
+        }
       >
-        <Button onClick={() => navigate('/pets/new')}>
-          <Plus />
-          New pet
-        </Button>
+        {!search && (
+          <Button onClick={() => navigate('/pets/new')}>
+            <Plus />
+            {t('pets.page.new')}
+          </Button>
+        )}
       </EmptyState>
     );
   } else {
@@ -59,7 +85,7 @@ export function PetsPage() {
         <PetTable pets={pets} onDelete={handleDelete} />
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {page} of {lastPage}
+            {t('pets.page.pagination', { page, total: lastPage })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -69,7 +95,7 @@ export function PetsPage() {
               onClick={() => setPage((current) => Math.max(1, current - 1))}
             >
               <ChevronLeft />
-              Previous
+              {t('pets.page.previous')}
             </Button>
             <Button
               variant="outline"
@@ -77,7 +103,7 @@ export function PetsPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t('pets.page.next')}
               <ChevronRight />
             </Button>
           </div>
@@ -88,17 +114,28 @@ export function PetsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Pets" description="Manage the patients of your clinic.">
+      <PageHeader title={t('pets.page.title')} description={t('pets.page.description')}>
         <Button onClick={() => navigate('/pets/new')}>
           <Plus />
-          New pet
+          {t('pets.page.new')}
         </Button>
       </PageHeader>
       <MascotNote
         pose="pashu-happy"
         companionPose="cat-happy"
-        title="Your patients, in good company"
-        description="Every pet record with its history, vaccines and grooming in one place."
+        title={t('pets.page.mascotTitle')}
+        description={t('pets.page.mascotDescription')}
+      />
+      <Input
+        type="search"
+        value={searchTerm}
+        onChange={(event) => {
+          setSearchTerm(event.target.value);
+          setPage(1);
+        }}
+        placeholder={t('pets.page.searchPlaceholder')}
+        className="w-full sm:max-w-sm"
+        aria-label={t('pets.page.searchAria')}
       />
       {content}
     </div>

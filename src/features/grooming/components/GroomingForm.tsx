@@ -12,7 +12,9 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useI18n } from '@/i18n';
 import { groomingSchema, type GroomingFormValues } from '../schemas/grooming.schema';
+import '../i18n';
 
 /** Raw values produced by the form inputs. */
 interface GroomingFormInputs {
@@ -58,6 +60,7 @@ interface GroomingFormProps {
  * create and edit.
  */
 export function GroomingForm({ mode, defaultValues, pending, onSubmit }: GroomingFormProps) {
+  const { t } = useI18n();
   const form = useForm<GroomingFormInputs>({
     resolver: zodResolver(groomingSchema) as unknown as Resolver<GroomingFormInputs>,
     defaultValues: buildDefaultInputs(defaultValues),
@@ -75,11 +78,15 @@ export function GroomingForm({ mode, defaultValues, pending, onSubmit }: Groomin
           name="type"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Service type</FormLabel>
+              <FormLabel>{t('grooming.field.serviceType')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g. Full bath, haircut" maxLength={255} {...field} />
+                <Input
+                  placeholder={t('grooming.form.typePlaceholder')}
+                  maxLength={255}
+                  {...field}
+                />
               </FormControl>
-              <FormDescription>Max 255 characters.</FormDescription>
+              <FormDescription>{t('grooming.form.typeDescription')}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -90,7 +97,7 @@ export function GroomingForm({ mode, defaultValues, pending, onSubmit }: Groomin
           name="date"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Date</FormLabel>
+              <FormLabel>{t('grooming.field.date')}</FormLabel>
               <FormControl>
                 <Input type="date" {...field} />
               </FormControl>
@@ -104,7 +111,7 @@ export function GroomingForm({ mode, defaultValues, pending, onSubmit }: Groomin
           name="price"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Price</FormLabel>
+              <FormLabel>{t('grooming.field.price')}</FormLabel>
               <FormControl>
                 <Input type="number" step="0.01" min="0" placeholder="0.00" {...field} />
               </FormControl>
@@ -115,7 +122,7 @@ export function GroomingForm({ mode, defaultValues, pending, onSubmit }: Groomin
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create service'}
+          {mode === 'edit' ? t('grooming.form.save') : t('grooming.form.create')}
         </Button>
       </form>
     </Form>

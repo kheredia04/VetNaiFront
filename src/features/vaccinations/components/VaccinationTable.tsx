@@ -20,6 +20,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import type { Vaccination } from '../types/vaccination.types';
 
 /** "2026-01-15" -> "2026-01-15"; null/undefined -> "—". */
@@ -34,6 +36,7 @@ function DeleteVaccinationDialog({
   vaccination: Vaccination;
   onDelete?: (id: number) => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,22 +46,21 @@ function DeleteVaccinationDialog({
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete vaccination ${vaccination.id}`}
+          aria-label={t('vaccinations.table.deleteAria', { id: vaccination.id })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete vaccination</DialogTitle>
+          <DialogTitle>{t('vaccinations.table.delete.title')}</DialogTitle>
           <DialogDescription>
-            This will remove the vaccination record #{vaccination.id} from the pet's
-            clinical history. This action cannot be undone.
+            {t('vaccinations.table.delete.description', { id: vaccination.id })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('vaccinations.common.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -67,7 +69,7 @@ function DeleteVaccinationDialog({
               onDelete?.(vaccination.id);
             }}
           >
-            Delete
+            {t('vaccinations.common.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -83,16 +85,17 @@ interface VaccinationTableProps {
 
 /** Vaccination entries of one pet with row actions. */
 export function VaccinationTable({ vaccinations, loading, onDelete }: VaccinationTableProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Date administered</TableHead>
-          <TableHead>Vaccine</TableHead>
-          <TableHead>Next due date</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('vaccinations.table.dateAdministered')}</TableHead>
+          <TableHead>{t('vaccinations.table.vaccine')}</TableHead>
+          <TableHead>{t('vaccinations.table.nextDueDate')}</TableHead>
+          <TableHead className="text-right">{t('vaccinations.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -120,7 +123,7 @@ export function VaccinationTable({ vaccinations, loading, onDelete }: Vaccinatio
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View vaccination ${vaccination.id}`}
+                      aria-label={t('vaccinations.table.viewAria', { id: vaccination.id })}
                       onClick={() => navigate(`/vaccinations/${vaccination.id}`)}
                     >
                       <Eye />

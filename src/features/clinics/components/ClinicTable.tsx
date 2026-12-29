@@ -21,7 +21,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
 import type { Clinic } from '../types/clinic.types';
+import '../i18n';
 
 interface DeleteClinicDialogProps {
   clinic: Clinic;
@@ -29,6 +31,7 @@ interface DeleteClinicDialogProps {
 }
 
 function DeleteClinicDialog({ clinic, onDelete }: DeleteClinicDialogProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -38,22 +41,24 @@ function DeleteClinicDialog({ clinic, onDelete }: DeleteClinicDialogProps) {
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete ${clinic.name}`}
+          aria-label={t('clinics.table.deleteAria', { name: clinic.name })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete clinic</DialogTitle>
+          <DialogTitle>{t('clinics.table.deleteTitle')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove {clinic.name} ({clinic.domain}) from the platform. This
-            action cannot be undone.
+            {t('clinics.table.deleteDescription', {
+              name: clinic.name,
+              domain: clinic.domain,
+            })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('clinics.table.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -62,7 +67,7 @@ function DeleteClinicDialog({ clinic, onDelete }: DeleteClinicDialogProps) {
               onDelete?.(clinic.id);
             }}
           >
-            Delete
+            {t('clinics.table.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -78,16 +83,17 @@ interface ClinicTableProps {
 
 /** Clinic list table with domain, status badge and row actions. */
 export function ClinicTable({ clinics, loading, onDelete }: ClinicTableProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Domain</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('clinics.field.name')}</TableHead>
+          <TableHead>{t('clinics.field.domain')}</TableHead>
+          <TableHead>{t('clinics.field.status')}</TableHead>
+          <TableHead className="text-right">{t('clinics.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -105,7 +111,7 @@ export function ClinicTable({ clinics, loading, onDelete }: ClinicTableProps) {
                 <TableCell>{clinic.domain}</TableCell>
                 <TableCell>
                   <Badge variant={clinic.status ? 'default' : 'secondary'}>
-                    {clinic.status ? 'Active' : 'Inactive'}
+                    {clinic.status ? t('clinics.status.active') : t('clinics.status.inactive')}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
@@ -113,7 +119,7 @@ export function ClinicTable({ clinics, loading, onDelete }: ClinicTableProps) {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View ${clinic.name}`}
+                      aria-label={t('clinics.table.viewAria', { name: clinic.name })}
                       onClick={() => navigate(`/clinics/${clinic.id}`)}
                     >
                       <Eye />

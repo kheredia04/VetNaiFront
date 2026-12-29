@@ -19,7 +19,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useOwners } from '@/features/owners/hooks/useOwners';
+import { useI18n } from '@/i18n';
 import { clinicSchema, clinicUpdateSchema, type ClinicFormValues } from '../schemas/clinic.schema';
+import '../i18n';
 
 /**
  * Raw values produced by the form inputs: the owner Select arrives as a
@@ -56,6 +58,7 @@ interface ClinicFormProps {
  * which strips owner_id because the backend ignores it on PUT.
  */
 export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFormProps) {
+  const { t } = useI18n();
   const { data: owners } = useOwners();
   const schema = mode === 'create' ? clinicSchema : clinicUpdateSchema;
 
@@ -78,9 +81,9 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('clinics.field.name')}</FormLabel>
               <FormControl>
-                <Input placeholder="Clinic name" {...field} />
+                <Input placeholder={t('clinics.form.namePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -92,9 +95,9 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>{t('clinics.field.description')}</FormLabel>
               <FormControl>
-                <Input placeholder="What this clinic does" {...field} />
+                <Input placeholder={t('clinics.form.descriptionPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -106,9 +109,9 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
           name="domain"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Domain</FormLabel>
+              <FormLabel>{t('clinics.field.domain')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g. vetyx.test" {...field} />
+                <Input placeholder={t('clinics.form.domainPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -121,11 +124,11 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
             name="owner_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Business owner</FormLabel>
+                <FormLabel>{t('clinics.form.ownerLabel')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select an owner" />
+                      <SelectValue placeholder={t('clinics.form.selectOwner')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -144,7 +147,7 @@ export function ClinicForm({ mode, defaultValues, pending, onSubmit }: ClinicFor
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create clinic'}
+          {mode === 'edit' ? t('clinics.form.save') : t('clinics.form.create')}
         </Button>
       </form>
     </Form>

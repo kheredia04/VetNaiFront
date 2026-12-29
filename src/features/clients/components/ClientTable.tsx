@@ -20,7 +20,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
 import type { PetOwner } from '../types/client.types';
+import '../i18n';
 
 interface DeleteClientDialogProps {
   client: PetOwner;
@@ -28,6 +30,7 @@ interface DeleteClientDialogProps {
 }
 
 function DeleteClientDialog({ client, onDelete }: DeleteClientDialogProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,22 +40,21 @@ function DeleteClientDialog({ client, onDelete }: DeleteClientDialogProps) {
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete ${client.name}`}
+          aria-label={t('clients.table.deleteAria', { name: client.name })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete client</DialogTitle>
+          <DialogTitle>{t('clients.table.deleteTitle')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove {client.name} from the clinic. This action cannot be
-            undone.
+            {t('clients.table.deleteDescription', { name: client.name })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('clients.table.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -61,7 +63,7 @@ function DeleteClientDialog({ client, onDelete }: DeleteClientDialogProps) {
               onDelete?.(client.id);
             }}
           >
-            Delete
+            {t('clients.table.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -77,16 +79,17 @@ interface ClientTableProps {
 
 /** Client (pet owner) list table with row actions. */
 export function ClientTable({ clients, loading, onDelete }: ClientTableProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Phone</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('clients.field.name')}</TableHead>
+          <TableHead>{t('clients.field.email')}</TableHead>
+          <TableHead>{t('clients.field.phone')}</TableHead>
+          <TableHead className="text-right">{t('clients.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -108,7 +111,7 @@ export function ClientTable({ clients, loading, onDelete }: ClientTableProps) {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View ${client.name}`}
+                      aria-label={t('clients.table.viewAria', { name: client.name })}
                       onClick={() => navigate(`/clients/${client.id}`)}
                     >
                       <Eye />

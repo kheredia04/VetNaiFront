@@ -19,6 +19,7 @@ import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { formatDateTime } from '@/features/appointments/utils/format';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { VaccinationForm } from '../components/VaccinationForm';
@@ -27,6 +28,7 @@ import {
   useUpdateVaccination,
   useVaccination,
 } from '../hooks/useVaccinations';
+import '../i18n';
 import {
   vaccinationSchema,
   type VaccinationFormInputValues,
@@ -49,19 +51,32 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 function VaccinationInfoCard({ vaccination }: { vaccination: Vaccination }) {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>{vaccination.vaccine_name}</CardTitle>
-        <CardDescription>Vaccination record #{vaccination.id}</CardDescription>
+        <CardDescription>
+          {t('vaccinations.detail.info.description', { id: vaccination.id })}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Pet id" value={`#${vaccination.pet_id}`} />
-          <DetailRow label="Clinic id" value={`#${vaccination.clinic_id}`} />
-          <DetailRow label="Date administered" value={formatDate(vaccination.date_administered)} />
-          <DetailRow label="Next due date" value={formatDate(vaccination.next_due_date)} />
-          <DetailRow label="Created" value={formatDateTime(vaccination.created_at)} />
+          <DetailRow label={t('vaccinations.field.petId')} value={`#${vaccination.pet_id}`} />
+          <DetailRow label={t('vaccinations.field.clinicId')} value={`#${vaccination.clinic_id}`} />
+          <DetailRow
+            label={t('vaccinations.field.dateAdministered')}
+            value={formatDate(vaccination.date_administered)}
+          />
+          <DetailRow
+            label={t('vaccinations.field.nextDueDate')}
+            value={formatDate(vaccination.next_due_date)}
+          />
+          <DetailRow
+            label={t('vaccinations.field.created')}
+            value={formatDateTime(vaccination.created_at)}
+          />
         </dl>
       </CardContent>
     </Card>
@@ -86,6 +101,7 @@ function VaccinationDetailSkeleton() {
 
 /** Single vaccination with the edit form and delete action. */
 export function VaccinationDetailPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { id: idParam } = useParams();
   const vaccinationId = Number(idParam);
@@ -100,20 +116,20 @@ export function VaccinationDetailPage() {
 
   const handleUpdate = async (values: VaccinationFormInputValues) => {
     if (!clinic) {
-      toast.error('No active clinic in the session. Log in again.');
+      toast.error(t('vaccinations.toast.noClinic'));
       return;
     }
 
     // PUT reuses VaccinationRequest, so clinic_id is required on update.
     const parsed = vaccinationSchema.safeParse({ clinic_id: clinic.id, ...values });
     if (!parsed.success) {
-      toast.error('Invalid vaccination data');
+      toast.error(t('vaccinations.toast.invalid'));
       return;
     }
 
     try {
       await updateVaccination.mutateAsync({ id: vaccinationId, payload: parsed.data });
-      toast.success('Vaccination updated');
+      toast.success(t('vaccinations.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -122,7 +138,7 @@ export function VaccinationDetailPage() {
   const handleDelete = () => {
     deleteVaccination.mutate(vaccinationId, {
       onSuccess: () => {
-        toast.success('Vaccination deleted');
+        toast.success(t('vaccinations.toast.deleted'));
         navigate(`/vaccinations?petId=${vaccination?.pet_id ?? ''}`);
       },
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -134,10 +150,10 @@ export function VaccinationDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid vaccination id." />
+        <ErrorState message={t('vaccinations.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/vaccinations')}>
           <ArrowLeft />
-          Back to vaccinations
+          {t('vaccinations.detail.backToList')}
         </Button>
       </div>
     );
@@ -150,8 +166,8 @@ export function VaccinationDetailPage() {
       <EmptyState
         icon={Syringe}
         mascot="cat-sleeping"
-        title="Vaccination not found"
-        description="This vaccination may have been removed."
+        title={t('vaccinations.detail.notFound.title')}
+        description={t('vaccinations.detail.notFound.description')}
       />
     );
   } else {
@@ -160,8 +176,8 @@ export function VaccinationDetailPage() {
         <VaccinationInfoCard vaccination={vaccination} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit vaccination</CardTitle>
-            <CardDescription>Update the vaccine, date or next due date.</CardDescription>
+            <CardTitle>{t('vaccinations.detail.edit.title')}</CardTitle>
+            <CardDescription>{t('vaccinations.detail.edit.description')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <VaccinationForm
@@ -176,20 +192,17 @@ export function VaccinationDetailPage() {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-destructive">
-                Delete vaccination
+                {t('vaccinations.detail.delete.button')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Delete vaccination</DialogTitle>
-                <DialogDescription>
-                  This will remove this vaccination record from the pet's clinical history.
-                  This action cannot be undone.
-                </DialogDescription>
+                <DialogTitle>{t('vaccinations.detail.delete.title')}</DialogTitle>
+                <DialogDescription>{t('vaccinations.detail.delete.description')}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-                  Cancel
+                  {t('vaccinations.common.cancel')}
                 </Button>
                 <Button
                   variant="destructive"
@@ -199,7 +212,7 @@ export function VaccinationDetailPage() {
                     handleDelete();
                   }}
                 >
-                  Delete
+                  {t('vaccinations.common.delete')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -211,10 +224,13 @@ export function VaccinationDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Vaccination details" description="Vaccination record">
+      <PageHeader
+        title={t('vaccinations.detail.title')}
+        description={t('vaccinations.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate(`/vaccinations?petId=${vaccination?.pet_id ?? ''}`)}>
           <ArrowLeft />
-          Back
+          {t('vaccinations.common.back')}
         </Button>
       </PageHeader>
       {content}

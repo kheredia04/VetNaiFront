@@ -17,10 +17,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { AppointmentForm } from '../components/AppointmentForm';
 import { AppointmentStatusBadge } from '../components/AppointmentStatusBadge';
+import '../i18n';
 import {
   useAppointment,
   useCancelAppointment,
@@ -44,38 +46,49 @@ function DetailRow({ label, value }: { label: string; value: ReactNode }) {
 }
 
 function AppointmentInfoCard({ appointment }: { appointment: Appointment }) {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Appointment #{appointment.id}</CardTitle>
-        <CardDescription>Scheduled visit</CardDescription>
+        <CardTitle>{t('appointments.detail.title', { id: appointment.id })}</CardTitle>
+        <CardDescription>{t('appointments.detail.subtitle')}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Pet" value={appointment.pet?.name ?? `#${appointment.pet_id}`} />
           <DetailRow
-            label="Owner"
+            label={t('appointments.detail.pet')}
+            value={appointment.pet?.name ?? `#${appointment.pet_id}`}
+          />
+          <DetailRow
+            label={t('appointments.detail.owner')}
             value={appointment.owner?.name ?? `#${appointment.pet_owner_id}`}
           />
           <DetailRow
-            label="Specialty"
+            label={t('appointments.detail.specialty')}
             value={
               appointment.clinic_specialty?.specialty?.name ??
               `#${appointment.clinic_specialty_id}`
             }
           />
-          <DetailRow label="Date" value={formatDateTime(appointment.date)} />
+          <DetailRow label={t('appointments.detail.date')} value={formatDateTime(appointment.date)} />
           <div className="flex flex-col gap-1">
             <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Status
+              {t('appointments.detail.status')}
             </dt>
             <dd>
               <AppointmentStatusBadge status={appointment.status} />
             </dd>
           </div>
-          <DetailRow label="Notes" value={appointment.notes ?? '—'} />
-          <DetailRow label="Created" value={formatDateTime(appointment.created_at)} />
-          <DetailRow label="Updated" value={formatDateTime(appointment.updated_at)} />
+          <DetailRow label={t('appointments.detail.notes')} value={appointment.notes ?? '—'} />
+          <DetailRow
+            label={t('appointments.detail.created')}
+            value={formatDateTime(appointment.created_at)}
+          />
+          <DetailRow
+            label={t('appointments.detail.updated')}
+            value={formatDateTime(appointment.updated_at)}
+          />
         </dl>
       </CardContent>
     </Card>
@@ -117,6 +130,7 @@ function ConfirmDialog({
   pending,
   onConfirm,
 }: ConfirmDialogProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -133,7 +147,7 @@ function ConfirmDialog({
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Keep it
+            {t('appointments.dialog.keepIt')}
           </Button>
           <Button
             variant="destructive"
@@ -154,6 +168,7 @@ function ConfirmDialog({
 /** Single appointment with cancel/complete actions and the edit form. */
 export function AppointmentDetailPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { id: idParam } = useParams();
   const appointmentId = Number(idParam);
   const { data: appointment, isPending, error, refetch } = useAppointment(appointmentId);
@@ -169,7 +184,7 @@ export function AppointmentDetailPage() {
   const handleUpdate = async (values: AppointmentFormValues) => {
     try {
       await updateAppointment.mutateAsync({ id: appointmentId, payload: values });
-      toast.success('Appointment updated');
+      toast.success(t('appointments.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -177,14 +192,14 @@ export function AppointmentDetailPage() {
 
   const handleCancel = () => {
     cancelAppointment.mutate(appointmentId, {
-      onSuccess: () => toast.success('Appointment cancelled'),
+      onSuccess: () => toast.success(t('appointments.toast.cancelled')),
       onError: (cancelError) => toast.error(getApiError(cancelError).message),
     });
   };
 
   const handleComplete = () => {
     completeAppointment.mutate(appointmentId, {
-      onSuccess: () => toast.success('Appointment completed'),
+      onSuccess: () => toast.success(t('appointments.toast.completed')),
       onError: (completeError) => toast.error(getApiError(completeError).message),
     });
   };
@@ -192,7 +207,7 @@ export function AppointmentDetailPage() {
   const handleDelete = () => {
     deleteAppointment.mutate(appointmentId, {
       onSuccess: () => {
-        toast.success('Appointment deleted');
+        toast.success(t('appointments.toast.deleted'));
         navigate('/appointments');
       },
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -204,10 +219,10 @@ export function AppointmentDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid appointment id." />
+        <ErrorState message={t('appointments.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/appointments')}>
           <ArrowLeft />
-          Back to appointments
+          {t('appointments.detail.backToList')}
         </Button>
       </div>
     );
@@ -220,8 +235,8 @@ export function AppointmentDetailPage() {
       <EmptyState
         icon={CalendarDays}
         mascot="pashu-thinking"
-        title="Appointment not found"
-        description="This appointment may have been removed."
+        title={t('appointments.detail.notFoundTitle')}
+        description={t('appointments.detail.notFoundDescription')}
       />
     );
   } else {
@@ -231,11 +246,11 @@ export function AppointmentDetailPage() {
           {isActive && (
             <>
               <ConfirmDialog
-                triggerLabel="Cancel appointment"
-                triggerAriaLabel="Cancel this appointment"
-                title="Cancel appointment"
-                description="The reserved slot is released. This action frees capacity for other appointments."
-                actionLabel="Cancel appointment"
+                triggerLabel={t('appointments.actions.cancel')}
+                triggerAriaLabel={t('appointments.actions.cancelAria')}
+                title={t('appointments.actions.cancel')}
+                description={t('appointments.dialog.cancelDescription')}
+                actionLabel={t('appointments.actions.cancel')}
                 pending={cancelAppointment.isPending}
                 onConfirm={handleCancel}
               />
@@ -246,16 +261,16 @@ export function AppointmentDetailPage() {
                 onClick={handleComplete}
               >
                 <Check />
-                Complete
+                {t('appointments.actions.complete')}
               </Button>
             </>
           )}
           <ConfirmDialog
-            triggerLabel="Delete"
-            triggerAriaLabel="Delete this appointment"
-            title="Delete appointment"
-            description="This permanently removes the appointment from the clinic."
-            actionLabel="Delete"
+            triggerLabel={t('appointments.actions.delete')}
+            triggerAriaLabel={t('appointments.actions.deleteAria')}
+            title={t('appointments.dialog.deleteTitle')}
+            description={t('appointments.dialog.deleteDescription')}
+            actionLabel={t('appointments.actions.delete')}
             pending={deleteAppointment.isPending}
             onConfirm={handleDelete}
           />
@@ -265,10 +280,8 @@ export function AppointmentDetailPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Edit appointment</CardTitle>
-            <CardDescription>
-              Reschedule or update the visit. The date must be now or in the future.
-            </CardDescription>
+            <CardTitle>{t('appointments.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('appointments.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <AppointmentForm
@@ -287,12 +300,16 @@ export function AppointmentDetailPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title={`Appointment ${appointment ? `#${appointment.id}` : 'details'}`}
-        description="Visit information"
+        title={
+          appointment
+            ? t('appointments.detail.pageTitle', { id: `#${appointment.id}` })
+            : t('appointments.detail.pageTitleNoId')
+        }
+        description={t('appointments.detail.pageDescription')}
       >
         <Button variant="outline" onClick={() => navigate('/appointments')}>
           <ArrowLeft />
-          Back
+          {t('appointments.back')}
         </Button>
       </PageHeader>
       {content}

@@ -5,10 +5,12 @@ import { Card, CardContent } from '@/components/ui/card';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { PetSelect } from '@/components/shared/PetSelect';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { VaccinationForm } from '../components/VaccinationForm';
 import { useCreateVaccination } from '../hooks/useVaccinations';
+import '../i18n';
 import {
   vaccinationSchema,
   type VaccinationFormInputValues,
@@ -16,6 +18,7 @@ import {
 
 /** Form page for registering a vaccination for a pet. */
 export function VaccinationCreatePage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const petId = Number(searchParams.get('petId')) || 0;
@@ -25,11 +28,11 @@ export function VaccinationCreatePage() {
 
   const handleSubmit = async (values: VaccinationFormInputValues) => {
     if (petId <= 0) {
-      toast.error('Select a pet first');
+      toast.error(t('vaccinations.toast.selectPet'));
       return;
     }
     if (!clinic) {
-      toast.error('No active clinic in the session. Log in again.');
+      toast.error(t('vaccinations.toast.noClinic'));
       return;
     }
 
@@ -37,13 +40,13 @@ export function VaccinationCreatePage() {
     // schema (clinic_id is injected from the auth store).
     const parsed = vaccinationSchema.safeParse({ clinic_id: clinic.id, ...values });
     if (!parsed.success) {
-      toast.error('Invalid vaccination data');
+      toast.error(t('vaccinations.toast.invalid'));
       return;
     }
 
     try {
       await createVaccination.mutateAsync({ petId, payload: parsed.data });
-      toast.success('Vaccination created');
+      toast.success(t('vaccinations.toast.created'));
       navigate(`/vaccinations?petId=${petId}`);
     } catch (error) {
       toast.error(getApiError(error).message);
@@ -53,12 +56,12 @@ export function VaccinationCreatePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="New vaccination"
-        description="Register a vaccination for a pet."
+        title={t('vaccinations.create.title')}
+        description={t('vaccinations.create.description')}
       >
         <Button variant="outline" onClick={() => navigate('/vaccinations')}>
           <ArrowLeft />
-          Back
+          {t('vaccinations.common.back')}
         </Button>
       </PageHeader>
       <PetSelect

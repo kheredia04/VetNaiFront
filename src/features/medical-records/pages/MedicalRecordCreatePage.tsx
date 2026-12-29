@@ -6,14 +6,17 @@ import { Card, CardContent } from '@/components/ui/card';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { PetSelect } from '@/components/shared/PetSelect';
 import { useAuthStore } from '@/features/auth/store/authStore';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordForm } from '../components/MedicalRecordForm';
 import { useCreateMedicalRecord } from '../hooks/useMedicalRecords';
+import '../i18n';
 import { medicalRecordSchema, type MedicalRecordUpdateFormValues } from '../schemas/medical-record.schema';
 
 /** Form page for registering a medical record for a pet. */
 export function MedicalRecordCreatePage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const petId = Number(searchParams.get('petId')) || 0;
@@ -23,11 +26,11 @@ export function MedicalRecordCreatePage() {
 
   const handleSubmit = async (values: MedicalRecordUpdateFormValues) => {
     if (petId <= 0) {
-      toast.error('Select a pet first');
+      toast.error(t('medicalRecords.toast.selectPet'));
       return;
     }
     if (!clinic) {
-      toast.error('No active clinic in the session. Log in again.');
+      toast.error(t('medicalRecords.toast.noClinic'));
       return;
     }
 
@@ -35,13 +38,13 @@ export function MedicalRecordCreatePage() {
     // schema (clinic_id is injected from the auth store).
     const parsed = medicalRecordSchema.safeParse({ clinic_id: clinic.id, ...values });
     if (!parsed.success) {
-      toast.error('Invalid record data');
+      toast.error(t('medicalRecords.toast.invalid'));
       return;
     }
 
     try {
       await createRecord.mutateAsync({ petId, payload: parsed.data });
-      toast.success('Medical record created');
+      toast.success(t('medicalRecords.toast.created'));
       navigate(`/medical-records?petId=${petId}`);
     } catch (error) {
       toast.error(getApiError(error).message);
@@ -51,12 +54,12 @@ export function MedicalRecordCreatePage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="New medical record"
-        description="Register a clinical history entry for a pet."
+        title={t('medicalRecords.create.title')}
+        description={t('medicalRecords.create.description')}
       >
         <Button variant="outline" onClick={() => navigate('/medical-records')}>
           <ArrowLeft />
-          Back
+          {t('medicalRecords.common.back')}
         </Button>
       </PageHeader>
       <PetSelect

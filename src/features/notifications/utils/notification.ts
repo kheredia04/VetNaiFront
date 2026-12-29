@@ -1,5 +1,20 @@
 import type { AppNotification } from '../types/notification.types';
 
+const KNOWN_LABEL_KEYS: Record<string, string> = {
+  AppointmentReminderNotification: 'notifications.type.appointmentReminder',
+  VaccinationReminderNotification: 'notifications.type.vaccinationReminder',
+};
+
+/**
+ * Translation key for a known backend notification class, if one exists.
+ * Returns `null` for unknown types so callers can fall back to
+ * `notificationLabel`.
+ */
+export function notificationLabelKey(type: string): string | null {
+  const className = type.split('\\').pop() ?? type;
+  return KNOWN_LABEL_KEYS[className] ?? null;
+}
+
 /**
  * Human-readable label for a backend notification class.
  * "App\Notifications\AppointmentReminderNotification" -> "Appointment reminder".

@@ -19,14 +19,16 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useClients } from '@/features/clients/hooks/useClients';
+import { useI18n } from '@/i18n';
 import { SPECIES_OPTIONS } from '@/lib/constants';
+import '../i18n';
 import { petSchema, type PetFormValues } from '../schemas/pet.schema';
 import type { PetSex } from '../types/pet.types';
 
-const SEX_OPTIONS: Array<{ value: PetSex; label: string }> = [
-  { value: 'male', label: 'Male' },
-  { value: 'female', label: 'Female' },
-  { value: 'unknown', label: 'Unknown' },
+const SEX_OPTIONS: Array<{ value: PetSex; labelKey: string }> = [
+  { value: 'male', labelKey: 'pets.sex.male' },
+  { value: 'female', labelKey: 'pets.sex.female' },
+  { value: 'unknown', labelKey: 'pets.sex.unknown' },
 ];
 
 /**
@@ -86,6 +88,7 @@ interface PetFormProps {
  */
 export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps) {
   const { data: clients } = useClients();
+  const { t } = useI18n();
 
   const form = useForm<PetFormInputs>({
     resolver: zodResolver(petSchema) as unknown as Resolver<PetFormInputs>,
@@ -106,9 +109,9 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('pets.field.name')}</FormLabel>
               <FormControl>
-                <Input placeholder="Pet name" {...field} />
+                <Input placeholder={t('pets.form.namePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -121,19 +124,23 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="species_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Species</FormLabel>
+                <FormLabel>{t('pets.field.species')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a species" />
+                      <SelectValue placeholder={t('pets.form.speciesPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {SPECIES_OPTIONS.map((species) => (
-                      <SelectItem key={species.id} value={String(species.id)}>
-                        {species.name}
-                      </SelectItem>
-                    ))}
+                    {SPECIES_OPTIONS.map((species) => {
+                      const key = `species.${species.code}`;
+                      const label = t(key);
+                      return (
+                        <SelectItem key={species.id} value={String(species.id)}>
+                          {label === key ? species.name : label}
+                        </SelectItem>
+                      );
+                    })}
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -146,17 +153,17 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="sex"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Sex</FormLabel>
+                <FormLabel>{t('pets.field.sex')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a sex" />
+                      <SelectValue placeholder={t('pets.sex.placeholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
                     {SEX_OPTIONS.map((option) => (
                       <SelectItem key={option.value} value={option.value}>
-                        {option.label}
+                        {t(option.labelKey)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -172,7 +179,7 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
           name="birth_date"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Birth date</FormLabel>
+              <FormLabel>{t('pets.field.birthDate')}</FormLabel>
               <FormControl>
                 <Input type="date" {...field} />
               </FormControl>
@@ -187,9 +194,9 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="breed"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Breed</FormLabel>
+                <FormLabel>{t('pets.field.breed')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g. Labrador" {...field} />
+                  <Input placeholder={t('pets.form.breedPlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -201,9 +208,9 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="color"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Color</FormLabel>
+                <FormLabel>{t('pets.field.color')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g. Brown" {...field} />
+                  <Input placeholder={t('pets.form.colorPlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -217,9 +224,15 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="weight"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Weight (kg)</FormLabel>
+                <FormLabel>{t('pets.field.weight')}</FormLabel>
                 <FormControl>
-                  <Input type="number" step="0.01" min="0" placeholder="e.g. 12.5" {...field} />
+                  <Input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    placeholder={t('pets.form.weightPlaceholder')}
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -231,9 +244,9 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="health_status"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Health status</FormLabel>
+                <FormLabel>{t('pets.field.healthStatus')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g. Healthy" {...field} />
+                  <Input placeholder={t('pets.form.healthStatusPlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -247,16 +260,16 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="sterilized"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Sterilized</FormLabel>
+                <FormLabel>{t('pets.field.sterilized')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select an option" />
+                      <SelectValue placeholder={t('pets.form.sterilizedPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="yes">Yes</SelectItem>
-                    <SelectItem value="no">No</SelectItem>
+                    <SelectItem value="yes">{t('pets.yes')}</SelectItem>
+                    <SelectItem value="no">{t('pets.no')}</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -269,9 +282,9 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
             name="microchip_code"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Microchip code</FormLabel>
+                <FormLabel>{t('pets.field.microchip')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g. 981020000000000" {...field} />
+                  <Input placeholder={t('pets.form.microchipPlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -284,11 +297,11 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
           name="pet_owner_id"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Client (optional)</FormLabel>
+              <FormLabel>{t('pets.form.client')}</FormLabel>
               <Select value={field.value} onValueChange={field.onChange}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select a client" />
+                    <SelectValue placeholder={t('pets.form.clientPlaceholder')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -306,7 +319,7 @@ export function PetForm({ mode, defaultValues, pending, onSubmit }: PetFormProps
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create pet'}
+          {mode === 'edit' ? t('pets.form.save') : t('pets.form.create')}
         </Button>
       </form>
     </Form>

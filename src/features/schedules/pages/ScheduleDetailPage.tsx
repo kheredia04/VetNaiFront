@@ -20,23 +20,23 @@ import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { ScheduleForm } from '../components/ScheduleForm';
 import { useDeleteSchedule, useSchedule, useUpdateSchedule } from '../hooks/useSchedules';
-import {
-  scheduleSchema,
-  WEEKDAY_LABELS,
-  type ScheduleFormValues,
-} from '../schemas/schedule.schema';
+import { scheduleSchema, type ScheduleFormValues } from '../schemas/schedule.schema';
 import type { Schedule } from '../types/schedule.types';
+import '../i18n';
 
 function formatTime(value: string | null): string {
   return value ? value.slice(0, 5) : '—';
 }
 
-function weekdayLabel(weekday: number): string {
-  return WEEKDAY_LABELS[weekday] ?? `Day ${weekday}`;
+function weekdayLabel(weekday: number, t: ReturnType<typeof useI18n>['t']): string {
+  return weekday >= 0 && weekday <= 6
+    ? t(`schedules.weekday.${weekday}`)
+    : t('schedules.weekday.fallback', { day: weekday });
 }
 
 function DetailRow({ label, value }: { label: string; value: string }) {
@@ -57,26 +57,30 @@ function ScheduleInfoCard({
   schedule: Schedule;
   specialtyName: string;
 }) {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>
-          {specialtyName} — {weekdayLabel(schedule.weekday)}
+          {specialtyName} — {weekdayLabel(schedule.weekday, t)}
         </CardTitle>
-        <CardDescription>Schedule #{schedule.id}</CardDescription>
+        <CardDescription>{t('schedules.detail.scheduleId', { id: schedule.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Start time" value={formatTime(schedule.start_time)} />
-          <DetailRow label="End time" value={formatTime(schedule.end_time)} />
-          <DetailRow label="Created" value={formatDateTime(schedule.created_at)} />
+          <DetailRow label={t('schedules.field.startTime')} value={formatTime(schedule.start_time)} />
+          <DetailRow label={t('schedules.field.endTime')} value={formatTime(schedule.end_time)} />
+          <DetailRow label={t('schedules.field.created')} value={formatDateTime(schedule.created_at)} />
           <div className="flex flex-col gap-1">
             <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Status
+              {t('schedules.field.status')}
             </dt>
             <dd>
               <Badge variant={schedule.enabled ? 'success' : 'secondary'}>
-                {schedule.enabled ? 'Enabled' : 'Disabled'}
+                {schedule.enabled
+                  ? t('schedules.status.enabled')
+                  : t('schedules.status.disabled')}
               </Badge>
             </dd>
           </div>
@@ -105,6 +109,7 @@ function ScheduleDetailSkeleton() {
 /** Single schedule with the edit form and delete action. */
 export function ScheduleDetailPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { id: idParam } = useParams();
   const scheduleId = Number(idParam);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -117,19 +122,19 @@ export function ScheduleDetailPage() {
   const invalidId = !idParam || !Number.isInteger(scheduleId) || scheduleId <= 0;
   const specialtyName = schedule
     ? (specialties?.find((specialty) => specialty.id === schedule.clinic_specialty_id)?.name ??
-      `Specialty #${schedule.clinic_specialty_id}`)
+      t('schedules.specialtyFallback', { id: schedule.clinic_specialty_id }))
     : '';
 
   const handleUpdate = async (values: ScheduleFormValues) => {
     const parsed = scheduleSchema.safeParse(values);
     if (!parsed.success) {
-      toast.error('Invalid schedule data');
+      toast.error(t('schedules.toast.invalid'));
       return;
     }
 
     try {
       await updateSchedule.mutateAsync({ id: scheduleId, payload: parsed.data });
-      toast.success('Schedule updated');
+      toast.success(t('schedules.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -138,7 +143,7 @@ export function ScheduleDetailPage() {
   const handleDelete = () => {
     deleteSchedule.mutate(scheduleId, {
       onSuccess: () => {
-        toast.success('Schedule deleted');
+        toast.success(t('schedules.toast.deleted'));
         navigate('/schedules');
       },
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -150,10 +155,10 @@ export function ScheduleDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid schedule id." />
+        <ErrorState message={t('schedules.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/schedules')}>
           <ArrowLeft />
-          Back to schedules
+          {t('schedules.detail.backToSchedules')}
         </Button>
       </div>
     );
@@ -166,8 +171,8 @@ export function ScheduleDetailPage() {
       <EmptyState
         icon={CalendarClock}
         mascot="pashu-thinking"
-        title="Schedule not found"
-        description="This schedule may have been removed."
+        title={t('schedules.detail.notFoundTitle')}
+        description={t('schedules.detail.notFoundDescription')}
       />
     );
   } else {
@@ -176,8 +181,8 @@ export function ScheduleDetailPage() {
         <ScheduleInfoCard schedule={schedule} specialtyName={specialtyName} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit schedule</CardTitle>
-            <CardDescription>Update the specialty, weekday, hours or status.</CardDescription>
+            <CardTitle>{t('schedules.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('schedules.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <ScheduleForm
@@ -192,20 +197,17 @@ export function ScheduleDetailPage() {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-destructive">
-                Delete schedule
+                {t('schedules.delete.button')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Delete schedule</DialogTitle>
-                <DialogDescription>
-                  This will permanently remove this weekly schedule window. Existing
-                  appointments are not affected.
-                </DialogDescription>
+                <DialogTitle>{t('schedules.delete.title')}</DialogTitle>
+                <DialogDescription>{t('schedules.delete.description')}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-                  Cancel
+                  {t('schedules.delete.cancel')}
                 </Button>
                 <Button
                   variant="destructive"
@@ -215,7 +217,7 @@ export function ScheduleDetailPage() {
                     handleDelete();
                   }}
                 >
-                  Delete
+                  {t('schedules.delete.confirm')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -227,10 +229,10 @@ export function ScheduleDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Schedule details" description="Weekly availability window">
+      <PageHeader title={t('schedules.detail.title')} description={t('schedules.detail.description')}>
         <Button variant="outline" onClick={() => navigate('/schedules')}>
           <ArrowLeft />
-          Back
+          {t('schedules.back')}
         </Button>
       </PageHeader>
       {content}

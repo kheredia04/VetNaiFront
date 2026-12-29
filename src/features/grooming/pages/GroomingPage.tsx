@@ -7,16 +7,19 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { PetSelect } from '@/components/shared/PetSelect';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { GroomingTable } from '../components/GroomingTable';
 import { useDeleteGroomingService, usePetGroomingServices } from '../hooks/useGrooming';
+import '../i18n';
 
 const SERVICES_PER_PAGE = 15;
 
 /** Grooming services of one pet, selected in-page. */
 export function GroomingPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const [page, setPage] = useState(1);
 
@@ -39,7 +42,7 @@ export function GroomingPage() {
     deleteService.mutate(
       { serviceId, petId: servicePetId },
       {
-        onSuccess: () => toast.success('Grooming service deleted'),
+        onSuccess: () => toast.success(t('grooming.toast.deleted')),
         onError: (deleteError) => toast.error(getApiError(deleteError).message),
       },
     );
@@ -52,8 +55,8 @@ export function GroomingPage() {
       <EmptyState
         icon={Scissors}
         mascot="pashu-thinking"
-        title="Select a pet"
-        description="Pick a pet to browse its grooming services."
+        title={t('grooming.empty.selectPetTitle')}
+        description={t('grooming.empty.selectPetDescription')}
       />
     );
   } else if (isPending) {
@@ -65,12 +68,12 @@ export function GroomingPage() {
       <EmptyState
         icon={Scissors}
         mascot="pashu-sleeping"
-        title="No grooming services for this pet"
-        description="Register the first grooming service of this patient."
+        title={t('grooming.empty.title')}
+        description={t('grooming.empty.description')}
       >
         <Button onClick={() => navigate(`/grooming/new?petId=${petId}`)}>
           <Plus />
-          New service
+          {t('grooming.newService')}
         </Button>
       </EmptyState>
     );
@@ -80,7 +83,7 @@ export function GroomingPage() {
         <GroomingTable services={services} onDelete={handleDelete} />
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {page} of {lastPage}
+            {t('grooming.pagination', { page, total: lastPage })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -90,7 +93,7 @@ export function GroomingPage() {
               onClick={() => setPage((current) => Math.max(1, current - 1))}
             >
               <ChevronLeft />
-              Previous
+              {t('grooming.previous')}
             </Button>
             <Button
               variant="outline"
@@ -98,7 +101,7 @@ export function GroomingPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t('grooming.next')}
               <ChevronRight />
             </Button>
           </div>
@@ -109,13 +112,13 @@ export function GroomingPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Grooming" description="Grooming services of your patients.">
+      <PageHeader title={t('grooming.title')} description={t('grooming.description')}>
         <Button
           disabled={petId <= 0}
           onClick={() => navigate(`/grooming/new?petId=${petId}`)}
         >
           <Plus />
-          New service
+          {t('grooming.newService')}
         </Button>
       </PageHeader>
       <PetSelect value={petId} onChange={selectPet} />

@@ -3,14 +3,19 @@ import { LOGIN_PATH } from '@/config/app.config';
 import { useAuthStore } from '@/features/auth/store/authStore';
 
 /**
- * Adds the Bearer token from the auth store to every request.
+ * Adds the Bearer token from the auth store to every request and the
+ * active clinic header used by platform users (super_admin / owner) to
+ * select the clinic context on the backend.
  */
 export function attachAuthToken(
   config: InternalAxiosRequestConfig,
 ): InternalAxiosRequestConfig {
-  const token = useAuthStore.getState().token;
+  const { token, clinic } = useAuthStore.getState();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+  }
+  if (clinic?.id !== undefined && clinic?.id !== null) {
+    config.headers['X-Clinic-Id'] = String(clinic.id);
   }
   return config;
 }

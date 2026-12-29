@@ -1,4 +1,5 @@
 import {
+  Bell,
   Briefcase,
   Building2,
   CalendarClock,
@@ -43,6 +44,7 @@ const NAV_ITEMS = [
   { to: '/grooming', label: 'Grooming', icon: Scissors },
   { to: '/schedules', label: 'Schedules', icon: CalendarClock },
   { to: '/slots', label: 'Slots', icon: Clock },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
 ] as const;
 
 function getInitials(name: string): string {

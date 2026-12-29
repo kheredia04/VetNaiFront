@@ -10,6 +10,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import type { Appointment } from '../types/appointment.types';
 import { formatDateTime } from '../utils/format';
 import { AppointmentStatusBadge } from './AppointmentStatusBadge';
@@ -26,17 +28,18 @@ interface AppointmentTableProps {
  */
 export function AppointmentTable({ appointments, loading }: AppointmentTableProps) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Pet</TableHead>
-          <TableHead>Owner</TableHead>
-          <TableHead>Specialty</TableHead>
-          <TableHead>Date</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('appointments.table.pet')}</TableHead>
+          <TableHead>{t('appointments.table.owner')}</TableHead>
+          <TableHead>{t('appointments.table.specialty')}</TableHead>
+          <TableHead>{t('appointments.table.date')}</TableHead>
+          <TableHead>{t('appointments.table.status')}</TableHead>
+          <TableHead className="text-right">{t('appointments.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -70,7 +73,7 @@ export function AppointmentTable({ appointments, loading }: AppointmentTableProp
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    aria-label={`View appointment ${appointment.id}`}
+                    aria-label={t('appointments.table.viewAria', { id: appointment.id })}
                     onClick={() => navigate(`/appointments/${appointment.id}`)}
                   >
                     <Eye />

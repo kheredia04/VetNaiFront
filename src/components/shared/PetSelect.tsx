@@ -6,6 +6,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { usePets } from '@/features/pets/hooks/usePets';
+import { useI18n } from '@/i18n';
 
 /**
  * Clinic pet selector shared by pet-scoped features (medical records,
@@ -13,6 +14,7 @@ import { usePets } from '@/features/pets/hooks/usePets';
  * per_page at 100).
  */
 export function PetSelect({ value, onChange }: { value: number; onChange: (petId: number) => void }) {
+  const { t } = useI18n();
   const { data, isPending } = usePets({ page: 1, perPage: 100 });
   const pets = data?.data ?? [];
 
@@ -22,8 +24,12 @@ export function PetSelect({ value, onChange }: { value: number; onChange: (petId
       onValueChange={(next) => onChange(Number(next))}
       disabled={isPending}
     >
-      <SelectTrigger className="w-64" aria-label="Select a pet">
-        <SelectValue placeholder={isPending ? 'Loading pets…' : 'Select a pet'} />
+      <SelectTrigger className="w-64" aria-label={t('shared.petSelect.aria')}>
+        <SelectValue
+          placeholder={
+            isPending ? t('shared.petSelect.loading') : t('shared.petSelect.placeholder')
+          }
+        />
       </SelectTrigger>
       <SelectContent>
         {pets.map((pet) => (

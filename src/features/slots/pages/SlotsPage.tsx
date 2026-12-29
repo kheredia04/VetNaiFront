@@ -15,14 +15,17 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { SlotTable } from '../components/SlotTable';
 import { useDeleteSlot, useSlots } from '../hooks/useSlots';
+import '../i18n';
 
 /** Daily capacity slots of the clinic, filterable by specialty and date. */
 export function SlotsPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [specialtyFilter, setSpecialtyFilter] = useState(0);
   const [dateFilter, setDateFilter] = useState('');
 
@@ -40,7 +43,7 @@ export function SlotsPage() {
 
   const handleDelete = (id: number) => {
     deleteSlot.mutate(id, {
-      onSuccess: () => toast.success('Slot deleted'),
+      onSuccess: () => toast.success(t('slots.toast.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -56,12 +59,12 @@ export function SlotsPage() {
       <EmptyState
         icon={Clock}
         mascot="cat-happy"
-        title="No slots"
-        description="Create a daily capacity slot for a specialty."
+        title={t('slots.empty.title')}
+        description={t('slots.empty.description')}
       >
         <Button onClick={() => navigate('/slots/new')}>
           <Plus />
-          New slot
+          {t('slots.new')}
         </Button>
       </EmptyState>
     );
@@ -73,10 +76,10 @@ export function SlotsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Slots" description="Daily appointment capacity per specialty.">
+      <PageHeader title={t('slots.title')} description={t('slots.description')}>
         <Button onClick={() => navigate('/slots/new')}>
           <Plus />
-          New slot
+          {t('slots.new')}
         </Button>
       </PageHeader>
       <div className="flex flex-wrap items-center gap-2">
@@ -84,11 +87,11 @@ export function SlotsPage() {
           value={specialtyFilter > 0 ? String(specialtyFilter) : 'all'}
           onValueChange={(value) => setSpecialtyFilter(value === 'all' ? 0 : Number(value))}
         >
-          <SelectTrigger className="w-64" aria-label="Filter by specialty">
-            <SelectValue placeholder="All specialties" />
+          <SelectTrigger className="w-64" aria-label={t('slots.filter.bySpecialty')}>
+            <SelectValue placeholder={t('slots.filter.allSpecialties')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All specialties</SelectItem>
+            <SelectItem value="all">{t('slots.filter.allSpecialties')}</SelectItem>
             {(specialties ?? []).map((specialty) => (
               <SelectItem key={specialty.id} value={String(specialty.id)}>
                 {specialty.name}
@@ -101,11 +104,11 @@ export function SlotsPage() {
           value={dateFilter}
           onChange={(event) => setDateFilter(event.target.value)}
           className="w-44"
-          aria-label="Filter by date"
+          aria-label={t('slots.filter.byDate')}
         />
         {dateFilter && (
           <Button variant="ghost" size="sm" onClick={() => setDateFilter('')}>
-            Clear date
+            {t('slots.filter.clearDate')}
           </Button>
         )}
       </div>

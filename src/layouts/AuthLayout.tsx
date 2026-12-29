@@ -1,14 +1,8 @@
 import type { ReactNode } from 'react';
-import { CheckCircle2, Globe } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useBrand } from '@/app/providers/ThemeProvider';
 import { BrandLogo } from '@/components/branding/BrandLogo';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { useI18n } from '@/i18n';
 import type { TranslationKey } from '@/i18n/translations';
 
@@ -71,7 +65,7 @@ function BrandPatternOverlay() {
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   const brand = useBrand();
-  const { locale, setLocale, t } = useI18n();
+  const { t } = useI18n();
 
   return (
     <div className="grid min-h-svh w-full grid-cols-1 bg-white lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
@@ -161,22 +155,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
 
           <div className="flex items-center gap-2.5 text-xs text-slate-500">
             <span>v1.4.2</span>
-            <Select
-              value={locale}
-              onValueChange={(value) => setLocale(value as 'en' | 'es')}
-            >
-              <SelectTrigger
-                className="h-7 w-20 gap-1.5 rounded-lg border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-600 shadow-2xs"
-                aria-label={t('shell.language')}
-              >
-                <Globe className="size-3.5 text-slate-500" />
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">EN</SelectItem>
-                <SelectItem value="es">ES</SelectItem>
-              </SelectContent>
-            </Select>
+            <LanguageSwitcher className="border border-slate-200 bg-white text-slate-600 shadow-2xs hover:bg-slate-50" />
           </div>
         </header>
 

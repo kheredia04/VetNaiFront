@@ -7,13 +7,16 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { useClients, useDeleteClient } from '../hooks/useClients';
 import { ClientSearch } from '../components/ClientSearch';
 import { ClientTable } from '../components/ClientTable';
+import '../i18n';
 
 /** Clients list with client-side search (the backend has no search endpoint). */
 export function ClientsPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const { data: clients, isPending, error, refetch } = useClients();
@@ -29,7 +32,7 @@ export function ClientsPage() {
 
   const handleDelete = (id: number) => {
     deleteClient.mutate(id, {
-      onSuccess: () => toast.success('Client deleted'),
+      onSuccess: () => toast.success(t('clients.toast.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -45,17 +48,15 @@ export function ClientsPage() {
       <EmptyState
         icon={Users}
         mascot="cat-happy"
-        title={searchTerm ? 'No clients found' : 'No clients yet'}
+        title={searchTerm ? t('clients.empty.searchTitle') : t('clients.empty.title')}
         description={
-          searchTerm
-            ? 'No client matches your search.'
-            : 'Register your first client to start assigning pets.'
+          searchTerm ? t('clients.empty.searchDescription') : t('clients.empty.description')
         }
       >
         {!searchTerm && (
           <Button onClick={() => navigate('/clients/new')}>
             <Plus />
-            New client
+            {t('clients.new')}
           </Button>
         )}
       </EmptyState>
@@ -66,10 +67,10 @@ export function ClientsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Clients" description="Manage the pet owners of your clinic.">
+      <PageHeader title={t('clients.title')} description={t('clients.description')}>
         <Button onClick={() => navigate('/clients/new')}>
           <Plus />
-          New client
+          {t('clients.new')}
         </Button>
       </PageHeader>
       <ClientSearch onSearch={setSearchTerm} />

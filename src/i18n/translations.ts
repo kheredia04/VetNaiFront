@@ -4,6 +4,12 @@
  */
 export const translations = {
   en: {
+    'common.retry': 'Retry',
+    'common.logout': 'Logout',
+    'shared.petSelect.placeholder': 'Select a pet',
+    'shared.petSelect.loading': 'Loading pets…',
+    'shared.petSelect.aria': 'Select a pet',
+
     'nav.dashboard': 'Dashboard',
     'nav.clients': 'Clients',
     'nav.pets': 'Pets',
@@ -117,6 +123,12 @@ export const translations = {
     'species.other': 'Other',
   },
   es: {
+    'common.retry': 'Reintentar',
+    'common.logout': 'Cerrar sesión',
+    'shared.petSelect.placeholder': 'Seleccionar mascota',
+    'shared.petSelect.loading': 'Cargando mascotas…',
+    'shared.petSelect.aria': 'Seleccionar mascota',
+
     'nav.dashboard': 'Panel general',
     'nav.clients': 'Clientes',
     'nav.pets': 'Pacientes',

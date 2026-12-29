@@ -11,7 +11,9 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useI18n } from '@/i18n';
 import { ownerSchema, type OwnerFormValues } from '../schemas/owner.schema';
+import '../i18n';
 
 /**
  * Raw values produced by the form inputs. The zod resolver validates
@@ -41,6 +43,7 @@ interface OwnerFormProps {
 
 /** Create/edit clinic owner form (name, email, phone). */
 export function OwnerForm({ mode, defaultValues, pending, onSubmit }: OwnerFormProps) {
+  const { t } = useI18n();
   const form = useForm<OwnerFormInputs>({
     resolver: zodResolver(ownerSchema) as unknown as Resolver<OwnerFormInputs>,
     defaultValues: buildDefaultInputs(defaultValues),
@@ -58,9 +61,9 @@ export function OwnerForm({ mode, defaultValues, pending, onSubmit }: OwnerFormP
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('owners.field.name')}</FormLabel>
               <FormControl>
-                <Input placeholder="Owner name" {...field} />
+                <Input placeholder={t('owners.form.namePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -73,9 +76,13 @@ export function OwnerForm({ mode, defaultValues, pending, onSubmit }: OwnerFormP
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t('owners.field.email')}</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="owner@example.com" {...field} />
+                  <Input
+                    type="email"
+                    placeholder={t('owners.form.emailPlaceholder')}
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -87,9 +94,9 @@ export function OwnerForm({ mode, defaultValues, pending, onSubmit }: OwnerFormP
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Phone (optional)</FormLabel>
+                <FormLabel>{t('owners.form.phoneLabel')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g. 0987654321" {...field} />
+                  <Input placeholder={t('owners.form.phonePlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -99,7 +106,7 @@ export function OwnerForm({ mode, defaultValues, pending, onSubmit }: OwnerFormP
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create owner'}
+          {mode === 'edit' ? t('owners.form.save') : t('owners.form.create')}
         </Button>
       </form>
     </Form>

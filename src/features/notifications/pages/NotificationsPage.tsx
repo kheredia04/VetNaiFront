@@ -6,15 +6,18 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { NotificationList } from '../components/NotificationList';
 import { useMarkNotificationRead, useNotifications } from '../hooks/useNotifications';
+import '../i18n';
 
 const NOTIFICATIONS_PER_PAGE = 15;
 
 /** In-app notifications of the authenticated user. */
 export function NotificationsPage() {
+  const { t } = useI18n();
   const [page, setPage] = useState(1);
   const { data, isPending, error, refetch } = useNotifications({
     page,
@@ -28,7 +31,7 @@ export function NotificationsPage() {
 
   const handleMarkRead = (id: string) => {
     markAsRead.mutate(id, {
-      onSuccess: () => toast.success('Notification marked as read'),
+      onSuccess: () => toast.success(t('notifications.toast.markedAsRead')),
       onError: (markError) => toast.error(getApiError(markError).message),
     });
   };
@@ -44,8 +47,8 @@ export function NotificationsPage() {
       <EmptyState
         icon={Bell}
         mascot="cat-sleeping"
-        title="No notifications"
-        description="You're all caught up. Appointment and vaccination reminders will appear here."
+        title={t('notifications.empty.title')}
+        description={t('notifications.empty.description')}
       />
     );
   } else {
@@ -58,7 +61,7 @@ export function NotificationsPage() {
         />
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {page} of {lastPage}
+            {t('notifications.pagination.page', { page, total: lastPage })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -68,7 +71,7 @@ export function NotificationsPage() {
               onClick={() => setPage((current) => Math.max(1, current - 1))}
             >
               <ChevronLeft />
-              Previous
+              {t('notifications.pagination.previous')}
             </Button>
             <Button
               variant="outline"
@@ -76,7 +79,7 @@ export function NotificationsPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t('notifications.pagination.next')}
               <ChevronRight />
             </Button>
           </div>
@@ -88,13 +91,13 @@ export function NotificationsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Notifications"
-        description="Appointment and vaccination reminders."
+        title={t('notifications.title')}
+        description={t('notifications.description')}
       />
       <MascotNote
         pose="pashu-happy"
-        title="Pashu's reminders"
-        description="Appointment and vaccination notices for you."
+        title={t('notifications.mascot.title')}
+        description={t('notifications.mascot.description')}
       />
       {content}
     </div>

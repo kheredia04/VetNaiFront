@@ -20,7 +20,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
+import { useI18n } from '@/i18n';
 import { slotSchema, type SlotFormValues } from '../schemas/slot.schema';
+import '../i18n';
 
 /** Raw values produced by the form inputs. */
 interface SlotFormInputs {
@@ -68,6 +70,7 @@ interface SlotFormProps {
  * exposes no specialty catalog endpoint.
  */
 export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormProps) {
+  const { t } = useI18n();
   const { data: specialties, isPending: specialtiesPending } = useClinicSpecialties();
 
   const form = useForm<SlotFormInputs>({
@@ -84,7 +87,7 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
   ) {
     specialtyOptions.unshift({
       id: defaultValues.clinic_specialty_id,
-      name: `Specialty #${defaultValues.clinic_specialty_id}`,
+      name: t('slots.specialtyFallback', { id: defaultValues.clinic_specialty_id }),
     });
   }
   const specialtyOptionsEmpty = !specialtiesPending && specialtyOptions.length === 0;
@@ -102,11 +105,11 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
             name="clinic_specialty_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Specialty</FormLabel>
+                <FormLabel>{t('slots.field.specialty')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a specialty" />
+                      <SelectValue placeholder={t('slots.form.specialtyPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -118,10 +121,7 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
                   </SelectContent>
                 </Select>
                 {specialtyOptionsEmpty && (
-                  <FormDescription>
-                    No specialties with appointments yet — the backend has no specialty catalog
-                    endpoint, so specialties appear here once they have at least one appointment.
-                  </FormDescription>
+                  <FormDescription>{t('slots.form.specialtyEmptyDescription')}</FormDescription>
                 )}
                 <FormMessage />
               </FormItem>
@@ -133,7 +133,7 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
             name="date"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date</FormLabel>
+                <FormLabel>{t('slots.field.date')}</FormLabel>
                 <FormControl>
                   <Input type="date" {...field} />
                 </FormControl>
@@ -147,13 +147,17 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
             name="max_appointments"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Max appointments</FormLabel>
+                <FormLabel>{t('slots.field.maxAppointments')}</FormLabel>
                 <FormControl>
-                  <Input type="number" min="1" step="1" placeholder="e.g. 8" {...field} />
+                  <Input
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder={t('slots.form.maxPlaceholder')}
+                    {...field}
+                  />
                 </FormControl>
-                <FormDescription>
-                  Daily capacity. Cannot be lower than the booked count.
-                </FormDescription>
+                <FormDescription>{t('slots.form.maxDescription')}</FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -162,7 +166,7 @@ export function SlotForm({ mode, defaultValues, pending, onSubmit }: SlotFormPro
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create slot'}
+          {mode === 'edit' ? t('slots.form.save') : t('slots.form.create')}
         </Button>
       </form>
     </Form>

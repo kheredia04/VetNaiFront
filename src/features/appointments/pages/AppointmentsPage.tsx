@@ -8,8 +8,10 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { AppointmentTable } from '../components/AppointmentTable';
+import '../i18n';
 import {
   useAppointments,
   useAppointmentsByDate,
@@ -20,10 +22,10 @@ const APPOINTMENTS_PER_PAGE = 15;
 
 type ListFilter = 'all' | 'upcoming' | 'by-date';
 
-const FILTERS: { value: ListFilter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'upcoming', label: 'Upcoming' },
-  { value: 'by-date', label: 'By date' },
+const FILTERS: { value: ListFilter; labelKey: string }[] = [
+  { value: 'all', labelKey: 'appointments.filter.all' },
+  { value: 'upcoming', labelKey: 'appointments.filter.upcoming' },
+  { value: 'by-date', labelKey: 'appointments.filter.byDate' },
 ];
 
 /**
@@ -33,6 +35,7 @@ const FILTERS: { value: ListFilter; label: string }[] = [
  */
 export function AppointmentsPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [filter, setFilter] = useState<ListFilter>('all');
   const [page, setPage] = useState(1);
   const [date, setDate] = useState('');
@@ -70,16 +73,20 @@ export function AppointmentsPage() {
       <EmptyState
         icon={CalendarDays}
         mascot="pashu-sleeping"
-        title={filter === 'by-date' ? 'No appointments on this date' : 'No appointments yet'}
+        title={
+          filter === 'by-date'
+            ? t('appointments.empty.byDateTitle')
+            : t('appointments.empty.title')
+        }
         description={
           filter === 'by-date'
-            ? 'Try another date or schedule a new appointment.'
-            : 'Schedule the first appointment of the clinic.'
+            ? t('appointments.empty.byDateDescription')
+            : t('appointments.empty.description')
         }
       >
         <Button onClick={() => navigate('/appointments/new')}>
           <Plus />
-          New appointment
+          {t('appointments.new')}
         </Button>
       </EmptyState>
     );
@@ -90,7 +97,7 @@ export function AppointmentsPage() {
         {filter !== 'by-date' && (
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">
-              Page {page} of {lastPage}
+              {t('appointments.pagination.page', { page, total: lastPage })}
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -100,7 +107,7 @@ export function AppointmentsPage() {
                 onClick={() => setPage((current) => Math.max(1, current - 1))}
               >
                 <ChevronLeft />
-                Previous
+                {t('appointments.pagination.previous')}
               </Button>
               <Button
                 variant="outline"
@@ -108,7 +115,7 @@ export function AppointmentsPage() {
                 disabled={page >= lastPage}
                 onClick={() => setPage((current) => current + 1)}
               >
-                Next
+                {t('appointments.pagination.next')}
                 <ChevronRight />
               </Button>
             </div>
@@ -120,29 +127,29 @@ export function AppointmentsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Appointments" description="Manage the appointments of your clinic.">
+      <PageHeader title={t('appointments.title')} description={t('appointments.description')}>
         <Button onClick={() => navigate('/appointments/new')}>
           <Plus />
-          New appointment
+          {t('appointments.new')}
         </Button>
       </PageHeader>
 
       <div className="flex flex-wrap items-center gap-2">
-        {FILTERS.map(({ value, label }) => (
+        {FILTERS.map(({ value, labelKey }) => (
           <Button
             key={value}
             variant={filter === value ? 'default' : 'outline'}
             size="sm"
             onClick={() => selectFilter(value)}
           >
-            {label}
+            {t(labelKey)}
           </Button>
         ))}
         {filter === 'by-date' && (
           <Input
             type="date"
             className="w-44"
-            aria-label="Filter by date"
+            aria-label={t('appointments.filter.dateAria')}
             value={date}
             onChange={(event) => setDate(event.target.value)}
           />
@@ -152,8 +159,8 @@ export function AppointmentsPage() {
       {filter === 'upcoming' && (
         <MascotNote
           pose="pashu-thinking"
-          title="Pashu reminds you"
-          description="These are the upcoming appointments of your clinic — confirm or complete them as they happen."
+          title={t('appointments.upcomingNote.title')}
+          description={t('appointments.upcomingNote.description')}
         />
       )}
 

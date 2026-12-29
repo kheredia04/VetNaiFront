@@ -21,6 +21,8 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { useClientPets, useClients } from '@/features/clients/hooks/useClients';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import { appointmentSchema, type AppointmentFormValues } from '../schemas/appointment.schema';
 import { toDatetimeLocalValue } from '../utils/format';
 import { AppointmentAvailability } from './AppointmentAvailability';
@@ -80,6 +82,7 @@ export function AppointmentForm({
   pending,
   onSubmit,
 }: AppointmentFormProps) {
+  const { t } = useI18n();
   const { data: owners } = useClients();
   const { data: specialties, isPending: specialtiesPending } = useClinicSpecialties();
 
@@ -100,7 +103,7 @@ export function AppointmentForm({
   ) {
     petOptions.unshift({
       id: defaultValues.pet_id,
-      name: currentPetName ?? `Pet #${defaultValues.pet_id}`,
+      name: currentPetName ?? t('appointments.form.petFallback', { id: defaultValues.pet_id }),
     } as (typeof petOptions)[number]);
   }
 
@@ -120,7 +123,7 @@ export function AppointmentForm({
             name="pet_owner_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Owner</FormLabel>
+                <FormLabel>{t('appointments.form.owner')}</FormLabel>
                 <Select
                   value={field.value}
                   onValueChange={(value) => {
@@ -131,7 +134,7 @@ export function AppointmentForm({
                 >
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select an owner" />
+                      <SelectValue placeholder={t('appointments.form.ownerPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -152,12 +155,16 @@ export function AppointmentForm({
             name="pet_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Pet</FormLabel>
+                <FormLabel>{t('appointments.form.pet')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange} disabled={ownerId <= 0}>
                   <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue
-                        placeholder={ownerId <= 0 ? 'Select an owner first' : 'Select a pet'}
+                        placeholder={
+                          ownerId <= 0
+                            ? t('appointments.form.petOwnerFirst')
+                            : t('appointments.form.petPlaceholder')
+                        }
                       />
                     </SelectTrigger>
                   </FormControl>
@@ -170,7 +177,7 @@ export function AppointmentForm({
                   </SelectContent>
                 </Select>
                 {petsPending && ownerId > 0 && (
-                  <FormDescription>Loading pets…</FormDescription>
+                  <FormDescription>{t('appointments.form.petsLoading')}</FormDescription>
                 )}
                 <FormMessage />
               </FormItem>
@@ -182,11 +189,11 @@ export function AppointmentForm({
             name="clinic_specialty_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Specialty</FormLabel>
+                <FormLabel>{t('appointments.form.specialty')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a specialty" />
+                      <SelectValue placeholder={t('appointments.form.specialtyPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -198,10 +205,7 @@ export function AppointmentForm({
                   </SelectContent>
                 </Select>
                 {specialtyOptionsEmpty && (
-                  <FormDescription>
-                    No specialties with appointments yet — the backend has no specialty catalog
-                    endpoint, so specialties appear here once they have at least one appointment.
-                  </FormDescription>
+                  <FormDescription>{t('appointments.form.specialtiesEmpty')}</FormDescription>
                 )}
                 <FormMessage />
               </FormItem>
@@ -213,7 +217,7 @@ export function AppointmentForm({
             name="date"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date and time</FormLabel>
+                <FormLabel>{t('appointments.form.dateTime')}</FormLabel>
                 <FormControl>
                   <Input type="datetime-local" {...field} />
                 </FormControl>
@@ -228,9 +232,13 @@ export function AppointmentForm({
           name="notes"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Notes (optional)</FormLabel>
+              <FormLabel>{t('appointments.form.notes')}</FormLabel>
               <FormControl>
-                <Textarea rows={3} placeholder="Reason for the visit, symptoms…" {...field} />
+                <Textarea
+                  rows={3}
+                  placeholder={t('appointments.form.notesPlaceholder')}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -241,7 +249,9 @@ export function AppointmentForm({
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create appointment'}
+          {mode === 'edit'
+            ? t('appointments.form.saveChanges')
+            : t('appointments.form.createSubmit')}
         </Button>
       </form>
     </Form>

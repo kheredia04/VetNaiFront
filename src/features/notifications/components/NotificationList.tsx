@@ -3,9 +3,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
+import '../i18n';
 import type { AppNotification } from '../types/notification.types';
-import { notificationLabel, notificationMessage } from '../utils/notification';
+import { notificationLabel, notificationLabelKey } from '../utils/notification';
 
 interface NotificationListProps {
   notifications: AppNotification[];
@@ -22,6 +24,8 @@ export function NotificationList({
   markingId,
   onMarkRead,
 }: NotificationListProps) {
+  const { t } = useI18n();
+
   if (loading) {
     return (
       <div className="flex flex-col gap-3 rounded-lg border p-4">
@@ -36,6 +40,13 @@ export function NotificationList({
     <div className="flex flex-col divide-y rounded-lg border">
       {notifications.map((notification) => {
         const isUnread = notification.read_at === null;
+        const labelKey = notificationLabelKey(notification.type);
+        const label = labelKey ? t(labelKey) : notificationLabel(notification.type);
+        const rawMessage = notification.data?.message;
+        const message =
+          typeof rawMessage === 'string' && rawMessage.trim() !== ''
+            ? rawMessage
+            : label;
 
         return (
           <div
@@ -49,16 +60,14 @@ export function NotificationList({
               <Bell className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <div className="flex flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium">
-                    {notificationLabel(notification.type)}
-                  </span>
+                  <span className="text-sm font-medium">{label}</span>
                   <Badge variant={isUnread ? 'success' : 'secondary'}>
-                    {isUnread ? 'Unread' : 'Read'}
+                    {isUnread
+                      ? t('notifications.badge.unread')
+                      : t('notifications.badge.read')}
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  {notificationMessage(notification)}
-                </p>
+                <p className="text-sm text-muted-foreground">{message}</p>
                 <span className="text-xs text-muted-foreground">
                   {formatDateTime(notification.created_at)}
                 </span>
@@ -77,7 +86,7 @@ export function NotificationList({
                 ) : (
                   <Check />
                 )}
-                Mark as read
+                {t('notifications.action.markAsRead')}
               </Button>
             )}
           </div>

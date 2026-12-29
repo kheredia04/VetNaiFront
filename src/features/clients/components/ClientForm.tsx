@@ -20,17 +20,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useI18n } from '@/i18n';
 import { SPECIES_OPTIONS } from '@/lib/constants';
 import { getApiError } from '@/services/http/errors';
 import { useCreateClient, useSaveOwnerWithPets, useUpdateClient } from '../hooks/useClients';
 import { clientWithPetFormSchema } from '../schemas/client.schema';
 import type { ClientWithPetFormValues } from '../types/client.types';
+import '../i18n';
 import type { PetSex } from '@/features/pets/types/pet.types';
 
-const PET_SEX_OPTIONS: Array<{ value: PetSex; label: string }> = [
-  { value: 'male', label: 'Male' },
-  { value: 'female', label: 'Female' },
-  { value: 'unknown', label: 'Unknown' },
+const PET_SEX_OPTIONS: Array<{ value: PetSex; labelKey: string }> = [
+  { value: 'male', labelKey: 'clients.form.sexMale' },
+  { value: 'female', labelKey: 'clients.form.sexFemale' },
+  { value: 'unknown', labelKey: 'clients.form.sexUnknown' },
 ];
 
 /**
@@ -65,6 +67,7 @@ interface ClientFormProps {
  * POST /pet-owner/save-owner-pets endpoint is used instead.
  */
 export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientFormProps) {
+  const { t } = useI18n();
   const createClient = useCreateClient();
   const updateClient = useUpdateClient();
   const saveOwnerWithPets = useSaveOwnerWithPets();
@@ -115,7 +118,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           },
           pivot: { role: 'guardian' },
         });
-        toast.success('Client and pet registered');
+        toast.success(t('clients.form.toast.registered'));
       } else if (clientId) {
         await updateClient.mutateAsync({
           id: clientId,
@@ -127,7 +130,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
             document_id: values.document_id || undefined,
           },
         });
-        toast.success('Client updated');
+        toast.success(t('clients.form.toast.updated'));
       } else {
         await createClient.mutateAsync({
           name: values.name,
@@ -136,7 +139,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           address: values.address || undefined,
           document_id: values.document_id || undefined,
         });
-        toast.success('Client created');
+        toast.success(t('clients.form.toast.created'));
       }
       onSuccess?.();
     } catch (error) {
@@ -172,9 +175,9 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Name</FormLabel>
+              <FormLabel>{t('clients.field.name')}</FormLabel>
               <FormControl>
-                <Input placeholder="Full name" {...field} />
+                <Input placeholder={t('clients.form.namePlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -187,9 +190,13 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel>{t('clients.field.email')}</FormLabel>
                 <FormControl>
-                  <Input type="email" placeholder="you@example.com" {...field} />
+                  <Input
+                    type="email"
+                    placeholder={t('clients.form.emailPlaceholder')}
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -201,9 +208,9 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Phone</FormLabel>
+                <FormLabel>{t('clients.field.phone')}</FormLabel>
                 <FormControl>
-                  <Input placeholder="+54 11 5555-0100" {...field} />
+                  <Input placeholder={t('clients.form.phonePlaceholder')} {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -216,9 +223,9 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           name="address"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Address</FormLabel>
+              <FormLabel>{t('clients.field.address')}</FormLabel>
               <FormControl>
-                <Input placeholder="Street, city" {...field} />
+                <Input placeholder={t('clients.form.addressPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -230,9 +237,9 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           name="document_id"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Document ID</FormLabel>
+              <FormLabel>{t('clients.field.documentId')}</FormLabel>
               <FormControl>
-                <Input placeholder="DNI / passport number" {...field} />
+                <Input placeholder={t('clients.form.documentPlaceholder')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -244,7 +251,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
           variant={registerPet ? 'secondary' : 'outline'}
           onClick={() => form.setValue('registerPet', !registerPet, { shouldValidate: true })}
         >
-          {registerPet ? 'Remove pet section' : 'Also register a pet'}
+          {registerPet ? t('clients.form.removePet') : t('clients.form.addPet')}
         </Button>
 
         {registerPet && (
@@ -254,9 +261,9 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
               name="petName"
               render={({ field }) => (
                 <FormItem className="sm:col-span-2">
-                  <FormLabel>Pet name</FormLabel>
+                  <FormLabel>{t('clients.form.petName')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Pet name" {...field} />
+                    <Input placeholder={t('clients.form.petName')} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -268,17 +275,17 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
               name="petSex"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Pet sex</FormLabel>
+                  <FormLabel>{t('clients.form.petSex')}</FormLabel>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <FormControl>
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a sex" />
+                        <SelectValue placeholder={t('clients.form.selectSex')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       {PET_SEX_OPTIONS.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
-                          {option.label}
+                          {t(option.labelKey)}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -293,11 +300,11 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
               name="petSpeciesId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Species</FormLabel>
+                  <FormLabel>{t('clients.form.species')}</FormLabel>
                   <Select value={field.value} onValueChange={field.onChange}>
                     <FormControl>
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select a species" />
+                        <SelectValue placeholder={t('clients.form.selectSpecies')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -318,7 +325,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
               name="petBirthDate"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Pet birth date</FormLabel>
+                  <FormLabel>{t('clients.form.petBirthDate')}</FormLabel>
                   <FormControl>
                     <Input type="date" {...field} />
                   </FormControl>
@@ -332,9 +339,15 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
               name="petWeight"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Pet weight (kg)</FormLabel>
+                  <FormLabel>{t('clients.form.petWeight')}</FormLabel>
                   <FormControl>
-                    <Input type="number" step="0.01" min="0" placeholder="e.g. 12.5" {...field} />
+                    <Input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      placeholder={t('clients.form.weightPlaceholder')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -354,7 +367,7 @@ export function ClientForm({ mode, defaultValues, clientId, onSuccess }: ClientF
 
         <Button type="submit" className="gap-2" disabled={isPending}>
           {isPending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create client'}
+          {mode === 'edit' ? t('clients.form.save') : t('clients.form.create')}
         </Button>
       </form>
     </Form>

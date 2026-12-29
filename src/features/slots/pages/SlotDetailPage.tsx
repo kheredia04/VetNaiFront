@@ -20,12 +20,14 @@ import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { SlotForm } from '../components/SlotForm';
 import { useDeleteSlot, useSlot, useUpdateSlot } from '../hooks/useSlots';
 import { slotSchema, type SlotFormValues } from '../schemas/slot.schema';
 import type { Slot } from '../types/slot.types';
+import '../i18n';
 
 function formatDate(value: string | null): string {
   return value ? value.slice(0, 10) : '—';
@@ -49,6 +51,7 @@ function SlotInfoCard({
   slot: Slot;
   specialtyName: string;
 }) {
+  const { t } = useI18n();
   const isAvailable = slot.status === 'available';
 
   return (
@@ -57,21 +60,21 @@ function SlotInfoCard({
         <CardTitle>
           {specialtyName} — {formatDate(slot.date)}
         </CardTitle>
-        <CardDescription>Slot #{slot.id}</CardDescription>
+        <CardDescription>{t('slots.detail.slotId', { id: slot.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Max appointments" value={String(slot.max_appointments)} />
-          <DetailRow label="Booked" value={String(slot.booked_count)} />
-          <DetailRow label="Available" value={String(slot.available)} />
-          <DetailRow label="Created" value={formatDateTime(slot.created_at)} />
+          <DetailRow label={t('slots.field.maxAppointments')} value={String(slot.max_appointments)} />
+          <DetailRow label={t('slots.field.booked')} value={String(slot.booked_count)} />
+          <DetailRow label={t('slots.field.available')} value={String(slot.available)} />
+          <DetailRow label={t('slots.field.created')} value={formatDateTime(slot.created_at)} />
           <div className="flex flex-col gap-1">
             <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Status
+              {t('slots.field.status')}
             </dt>
             <dd>
               <Badge variant={isAvailable ? 'success' : 'warning'}>
-                {isAvailable ? 'Available' : 'Full'}
+                {isAvailable ? t('slots.status.available') : t('slots.status.full')}
               </Badge>
             </dd>
           </div>
@@ -100,6 +103,7 @@ function SlotDetailSkeleton() {
 /** Single slot with the edit form and delete action. */
 export function SlotDetailPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { id: idParam } = useParams();
   const slotId = Number(idParam);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -112,19 +116,19 @@ export function SlotDetailPage() {
   const invalidId = !idParam || !Number.isInteger(slotId) || slotId <= 0;
   const specialtyName = slot
     ? (specialties?.find((specialty) => specialty.id === slot.clinic_specialty_id)?.name ??
-      `Specialty #${slot.clinic_specialty_id}`)
+      t('slots.specialtyFallback', { id: slot.clinic_specialty_id }))
     : '';
 
   const handleUpdate = async (values: SlotFormValues) => {
     const parsed = slotSchema.safeParse(values);
     if (!parsed.success) {
-      toast.error('Invalid slot data');
+      toast.error(t('slots.toast.invalid'));
       return;
     }
 
     try {
       await updateSlot.mutateAsync({ id: slotId, payload: parsed.data });
-      toast.success('Slot updated');
+      toast.success(t('slots.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -133,7 +137,7 @@ export function SlotDetailPage() {
   const handleDelete = () => {
     deleteSlot.mutate(slotId, {
       onSuccess: () => {
-        toast.success('Slot deleted');
+        toast.success(t('slots.toast.deleted'));
         navigate('/slots');
       },
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -145,10 +149,10 @@ export function SlotDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid slot id." />
+        <ErrorState message={t('slots.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/slots')}>
           <ArrowLeft />
-          Back to slots
+          {t('slots.detail.backToSlots')}
         </Button>
       </div>
     );
@@ -161,8 +165,8 @@ export function SlotDetailPage() {
       <EmptyState
         icon={Clock}
         mascot="cat-sleeping"
-        title="Slot not found"
-        description="This slot may have been removed."
+        title={t('slots.detail.notFoundTitle')}
+        description={t('slots.detail.notFoundDescription')}
       />
     );
   } else {
@@ -171,8 +175,8 @@ export function SlotDetailPage() {
         <SlotInfoCard slot={slot} specialtyName={specialtyName} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit slot</CardTitle>
-            <CardDescription>Update the specialty, date or capacity.</CardDescription>
+            <CardTitle>{t('slots.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('slots.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <SlotForm
@@ -187,20 +191,17 @@ export function SlotDetailPage() {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-destructive">
-                Delete slot
+                {t('slots.delete.button')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Delete slot</DialogTitle>
-                <DialogDescription>
-                  This will permanently remove this capacity slot. Slots that already have
-                  bookings cannot be deleted.
-                </DialogDescription>
+                <DialogTitle>{t('slots.delete.title')}</DialogTitle>
+                <DialogDescription>{t('slots.delete.description')}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-                  Cancel
+                  {t('slots.delete.cancel')}
                 </Button>
                 <Button
                   variant="destructive"
@@ -210,7 +211,7 @@ export function SlotDetailPage() {
                     handleDelete();
                   }}
                 >
-                  Delete
+                  {t('slots.delete.confirm')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -222,10 +223,10 @@ export function SlotDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Slot details" description="Daily appointment capacity">
+      <PageHeader title={t('slots.detail.title')} description={t('slots.detail.description')}>
         <Button variant="outline" onClick={() => navigate('/slots')}>
           <ArrowLeft />
-          Back
+          {t('slots.back')}
         </Button>
       </PageHeader>
       {content}

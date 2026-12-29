@@ -20,11 +20,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
-import {
-  scheduleSchema,
-  WEEKDAY_LABELS,
-  type ScheduleFormValues,
-} from '../schemas/schedule.schema';
+import { useI18n } from '@/i18n';
+import { scheduleSchema, type ScheduleFormValues } from '../schemas/schedule.schema';
+import '../i18n';
+
+const WEEKDAY_VALUES = ['0', '1', '2', '3', '4', '5', '6'] as const;
 
 /** Raw values produced by the form inputs (selects send strings). */
 interface ScheduleFormInputs {
@@ -81,6 +81,7 @@ interface ScheduleFormProps {
  * specialty catalog endpoint.
  */
 export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: ScheduleFormProps) {
+  const { t } = useI18n();
   const { data: specialties, isPending: specialtiesPending } = useClinicSpecialties();
 
   const form = useForm<ScheduleFormInputs>({
@@ -97,7 +98,7 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
   ) {
     specialtyOptions.unshift({
       id: defaultValues.clinic_specialty_id,
-      name: `Specialty #${defaultValues.clinic_specialty_id}`,
+      name: t('schedules.specialtyFallback', { id: defaultValues.clinic_specialty_id }),
     });
   }
   const specialtyOptionsEmpty = !specialtiesPending && specialtyOptions.length === 0;
@@ -115,11 +116,11 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
             name="clinic_specialty_id"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Specialty</FormLabel>
+                <FormLabel>{t('schedules.field.specialty')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a specialty" />
+                      <SelectValue placeholder={t('schedules.form.specialtyPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -131,10 +132,7 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
                   </SelectContent>
                 </Select>
                 {specialtyOptionsEmpty && (
-                  <FormDescription>
-                    No specialties with appointments yet — the backend has no specialty catalog
-                    endpoint, so specialties appear here once they have at least one appointment.
-                  </FormDescription>
+                  <FormDescription>{t('schedules.form.specialtyEmptyDescription')}</FormDescription>
                 )}
                 <FormMessage />
               </FormItem>
@@ -146,17 +144,17 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
             name="weekday"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Weekday</FormLabel>
+                <FormLabel>{t('schedules.field.weekday')}</FormLabel>
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a weekday" />
+                      <SelectValue placeholder={t('schedules.form.weekdayPlaceholder')} />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    {WEEKDAY_LABELS.map((label, index) => (
-                      <SelectItem key={label} value={String(index)}>
-                        {label}
+                    {WEEKDAY_VALUES.map((value) => (
+                      <SelectItem key={value} value={value}>
+                        {t(`schedules.weekday.${value}`)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -171,7 +169,7 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
             name="start_time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Start time</FormLabel>
+                <FormLabel>{t('schedules.field.startTime')}</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -185,7 +183,7 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
             name="end_time"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>End time</FormLabel>
+                <FormLabel>{t('schedules.field.endTime')}</FormLabel>
                 <FormControl>
                   <Input type="time" {...field} />
                 </FormControl>
@@ -200,16 +198,16 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
           name="enabled"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Status</FormLabel>
+              <FormLabel>{t('schedules.field.status')}</FormLabel>
               <Select value={field.value} onValueChange={field.onChange}>
                 <FormControl>
                   <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Status" />
+                    <SelectValue placeholder={t('schedules.form.statusPlaceholder')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="true">Enabled</SelectItem>
-                  <SelectItem value="false">Disabled</SelectItem>
+                  <SelectItem value="true">{t('schedules.status.enabled')}</SelectItem>
+                  <SelectItem value="false">{t('schedules.status.disabled')}</SelectItem>
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -219,7 +217,7 @@ export function ScheduleForm({ mode, defaultValues, pending, onSubmit }: Schedul
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create schedule'}
+          {mode === 'edit' ? t('schedules.form.save') : t('schedules.form.create')}
         </Button>
       </form>
     </Form>

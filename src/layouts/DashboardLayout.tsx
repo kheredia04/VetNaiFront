@@ -39,6 +39,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { BRAND_TAGLINE } from '@/config/app.config';
 import { clinics as fetchClinics } from '@/features/auth/api/authApi';
 import { LogoutButton } from '@/features/auth/components/LogoutButton';
@@ -352,6 +353,8 @@ export function DashboardLayout() {
                 {clinicName}
               </span>
             )}
+
+            <LanguageSwitcher />
 
             <Button
               variant="ghost"

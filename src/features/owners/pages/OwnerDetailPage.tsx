@@ -7,12 +7,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { OwnerForm } from '../components/OwnerForm';
 import { useOwner, useUpdateOwner } from '../hooks/useOwners';
 import type { OwnerFormValues } from '../schemas/owner.schema';
 import type { Owner } from '../types/owner.types';
+import '../i18n';
 
 function formatDate(value: string | null): string {
   return value ? value.slice(0, 10) : '—';
@@ -30,19 +32,20 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 function OwnerInfoCard({ owner }: { owner: Owner }) {
+  const { t } = useI18n();
   return (
     <Card>
       <CardHeader>
         <CardTitle>{owner.name}</CardTitle>
-        <CardDescription>Owner #{owner.id}</CardDescription>
+        <CardDescription>{t('owners.detail.ownerNumber', { id: owner.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Email" value={owner.email} />
-          <DetailRow label="Phone" value={owner.phone || '—'} />
-          <DetailRow label="Document id" value={owner.document_id ?? '—'} />
-          <DetailRow label="Created" value={formatDate(owner.created_at)} />
-          <DetailRow label="Updated" value={formatDate(owner.updated_at)} />
+          <DetailRow label={t('owners.field.email')} value={owner.email} />
+          <DetailRow label={t('owners.field.phone')} value={owner.phone || '—'} />
+          <DetailRow label={t('owners.field.documentId')} value={owner.document_id ?? '—'} />
+          <DetailRow label={t('owners.field.created')} value={formatDate(owner.created_at)} />
+          <DetailRow label={t('owners.field.updated')} value={formatDate(owner.updated_at)} />
         </dl>
       </CardContent>
     </Card>
@@ -67,6 +70,7 @@ function OwnerDetailSkeleton() {
 
 /** Single clinic owner profile with info and the edit form. */
 export function OwnerDetailPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { id: idParam } = useParams();
   const ownerId = Number(idParam);
@@ -78,7 +82,7 @@ export function OwnerDetailPage() {
   const handleUpdate = async (values: OwnerFormValues) => {
     try {
       await updateOwner.mutateAsync({ id: ownerId, payload: values });
-      toast.success('Owner updated');
+      toast.success(t('owners.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -89,10 +93,10 @@ export function OwnerDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid owner id." />
+        <ErrorState message={t('owners.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/owners')}>
           <ArrowLeft />
-          Back to owners
+          {t('owners.detail.backToOwners')}
         </Button>
       </div>
     );
@@ -105,8 +109,8 @@ export function OwnerDetailPage() {
       <EmptyState
         icon={Briefcase}
         mascot="cat-sleeping"
-        title="Owner not found"
-        description="This owner may have been removed."
+        title={t('owners.detail.notFoundTitle')}
+        description={t('owners.detail.notFoundDescription')}
       />
     );
   } else {
@@ -115,8 +119,8 @@ export function OwnerDetailPage() {
         <OwnerInfoCard owner={owner} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit owner</CardTitle>
-            <CardDescription>Update the contact information.</CardDescription>
+            <CardTitle>{t('owners.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('owners.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <OwnerForm
@@ -133,10 +137,13 @@ export function OwnerDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={owner?.name ?? 'Owner details'} description="Business owner information">
+      <PageHeader
+        title={owner?.name ?? t('owners.detail.title')}
+        description={t('owners.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate('/owners')}>
           <ArrowLeft />
-          Back
+          {t('owners.back')}
         </Button>
       </PageHeader>
       {content}

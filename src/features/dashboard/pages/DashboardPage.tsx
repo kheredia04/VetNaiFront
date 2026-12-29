@@ -156,13 +156,13 @@ function Hero({ name }: { name: string }) {
       {/* Banner surface (clipped) so the mascots can poke above it. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 overflow-hidden rounded-2xl border border-sky-100 bg-[linear-gradient(95deg,#EAF4FE_0%,#D8ECFF_50%,#EAF4FE_100%)]"
+        className="absolute inset-0 overflow-hidden rounded-2xl border border-sky-100 bg-[linear-gradient(95deg,#EAF4FE_0%,#D8ECFF_50%,#EAF4FE_100%)] dark:border-sky-900/60 dark:bg-[linear-gradient(95deg,#0a3f6e_0%,#0b4f85_55%,#0a3f6e_100%)]"
       >
-        <div className="absolute -top-10 right-24 size-40 rounded-full bg-sky-200/40 blur-2xl" />
-        <div className="absolute right-2 -bottom-12 size-40 rounded-full bg-sky-200/50 blur-2xl" />
-        <PawDecor className="absolute top-5 left-[38%] hidden size-7 rotate-[-18deg] text-sky-400/35 sm:block" />
-        <PawDecor className="absolute top-8 right-10 size-8 rotate-[16deg] text-sky-400/35" />
-        <PawDecor className="absolute bottom-3 left-1/2 hidden size-6 rotate-[10deg] text-sky-400/25 md:block" />
+        <div className="absolute -top-10 right-24 size-40 rounded-full bg-sky-200/40 blur-2xl dark:bg-sky-500/15" />
+        <div className="absolute right-2 -bottom-12 size-40 rounded-full bg-sky-200/50 blur-2xl dark:bg-sky-500/15" />
+        <PawDecor className="absolute top-5 left-[38%] hidden size-7 rotate-[-18deg] text-sky-400/35 sm:block dark:text-sky-200/25" />
+        <PawDecor className="absolute top-8 right-10 size-8 rotate-[16deg] text-sky-400/35 dark:text-sky-200/25" />
+        <PawDecor className="absolute bottom-3 left-1/2 hidden size-6 rotate-[10deg] text-sky-400/25 md:block dark:text-sky-200/20" />
       </div>
 
       {/* Mascots: larger, bottom aligned, wrapped by a banner-colored
@@ -170,7 +170,7 @@ function Hero({ name }: { name: string }) {
       <div className="pointer-events-none absolute right-[170px] bottom-0 hidden h-[calc(100%+58px)] items-end lg:flex">
         <div
           aria-hidden="true"
-          className="absolute inset-x-[-22px] top-[34px] bottom-[-2px] rounded-t-[999px] rounded-b-2xl bg-sky-200/50"
+          className="absolute inset-x-[-22px] top-[34px] bottom-[-2px] rounded-t-[999px] rounded-b-2xl bg-sky-200/50 dark:bg-sky-400/25"
         />
         <img
           src="/assets/images/vetyx-pets.png"
@@ -182,16 +182,18 @@ function Hero({ name }: { name: string }) {
 
       <div className="relative z-10 flex h-full items-center justify-between gap-4 px-4 sm:px-7">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">
-          <img
-            src="/assets/images/vetyx-icon.png"
-            alt={t('dashboard.hero.crossAlt')}
-            className="size-14 shrink-0 object-contain mix-blend-multiply sm:size-[72px]"
-          />
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white p-1 shadow-sm sm:size-[72px]">
+            <img
+              src="/assets/images/vetyx-icon.png"
+              alt={t('dashboard.hero.crossAlt')}
+              className="size-full object-contain"
+            />
+          </span>
           <div className="flex min-w-0 flex-col gap-0.5">
             <h1 className="truncate font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-[2rem]">
               {t('dashboard.hero.greeting', { name })}
             </h1>
-            <p className="truncate text-xs font-medium text-slate-600 sm:text-sm">
+            <p className="truncate text-xs font-medium text-slate-600 sm:text-sm dark:text-sky-100/85">
               {t('dashboard.hero.subtitle')}
             </p>
           </div>

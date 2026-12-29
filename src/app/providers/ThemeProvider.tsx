@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import type { TenantBrand } from '@/config/whitelabel';
 import { ensureAccessiblePrimary } from '@/lib/color';
+import { resolveDark } from '@/lib/theme';
 import { getCurrentBrand } from '@/services/tenant/tenantConfig';
 import { useTenantStore } from '@/stores/tenantStore';
 import { useUiStore } from '@/stores/uiStore';
@@ -33,9 +34,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     );
   }, [brand.primaryColor, brand.secondaryColor]);
 
-  // Keep the dark-mode class in sync with the persisted uiStore theme.
+  // Keep the dark-mode class in sync with the persisted theme preference
+  // (light, dark or system following the OS media query).
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => {
+      document.documentElement.classList.toggle('dark', resolveDark(theme, media.matches));
+    };
+    apply();
+    if (theme === 'system') {
+      media.addEventListener('change', apply);
+      return () => media.removeEventListener('change', apply);
+    }
   }, [theme]);
 
   return <BrandContext.Provider value={brand}>{children}</BrandContext.Provider>;

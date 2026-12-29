@@ -32,6 +32,10 @@ export const translations = {
     'shell.collapseSidebar': 'Collapse sidebar',
     'shell.expandSidebar': 'Expand sidebar',
     'shell.toggleTheme': 'Toggle theme',
+    'shell.theme': 'Theme',
+    'theme.light': 'Light',
+    'theme.dark': 'Dark',
+    'theme.system': 'System',
     'shell.language': 'Language',
 
     'role.super_admin': 'Super admin',
@@ -151,6 +155,10 @@ export const translations = {
     'shell.collapseSidebar': 'Contraer menú',
     'shell.expandSidebar': 'Expandir menú',
     'shell.toggleTheme': 'Cambiar tema',
+    'shell.theme': 'Tema',
+    'theme.light': 'Claro',
+    'theme.dark': 'Oscuro',
+    'theme.system': 'Sistema',
     'shell.language': 'Idioma',
 
     'role.super_admin': 'Super administrador',

@@ -5,10 +5,12 @@ import {
   Building2,
   CalendarClock,
   CalendarDays,
+  Check,
   ChevronDown,
   Clock,
   LayoutDashboard,
   Menu,
+  Monitor,
   Moon,
   PawPrint,
   Scissors,
@@ -27,6 +29,7 @@ import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -121,7 +124,7 @@ export function DashboardLayout() {
   const token = useAuthStore((state) => state.token);
   const setCurrentClinic = useTenantStore((state) => state.setCurrentClinic);
   const theme = useUiStore((state) => state.theme);
-  const toggleTheme = useUiStore((state) => state.toggleTheme);
+  const setTheme = useUiStore((state) => state.setTheme);
   const sidebarOpen = useUiStore((state) => state.sidebarOpen);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
   const setSidebar = useUiStore((state) => state.setSidebar);
@@ -356,14 +359,42 @@ export function DashboardLayout() {
 
             <LanguageSwitcher />
 
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              aria-label={t('shell.toggleTheme')}
-            >
-              {theme === 'dark' ? <Sun /> : <Moon />}
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={t('shell.theme')}
+                  title={t('shell.theme')}
+                >
+                  {theme === 'dark' ? <Moon /> : theme === 'light' ? <Sun /> : <Monitor />}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-40">
+                {(
+                  [
+                    { value: 'light', label: t('theme.light'), icon: Sun },
+                    { value: 'dark', label: t('theme.dark'), icon: Moon },
+                    { value: 'system', label: t('theme.system'), icon: Monitor },
+                  ] as const
+                ).map((item) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <DropdownMenuItem
+                      key={item.value}
+                      className="flex cursor-pointer items-center gap-2"
+                      onSelect={() => setTheme(item.value)}
+                    >
+                      <ItemIcon className="size-4" />
+                      {item.label}
+                      {theme === item.value && (
+                        <Check className="ml-auto size-4 text-primary" />
+                      )}
+                    </DropdownMenuItem>
+                  );
+                })}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

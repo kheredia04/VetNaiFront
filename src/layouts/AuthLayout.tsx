@@ -143,7 +143,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Panel derecho */}
-      <main className="relative flex min-h-svh min-w-0 flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.08),transparent_45%),#F8FBFF] px-6 py-6 sm:px-10">
+      <main className="relative flex min-h-svh min-w-0 flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.08),transparent_45%),#F8FBFF] px-6 py-6 sm:px-10 dark:bg-slate-950">
         <header className="flex w-full items-center justify-between lg:justify-end">
           <div className="lg:hidden">
             <BrandLogo
@@ -153,9 +153,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-slate-500">
+          <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
             <span>v1.4.2</span>
-            <LanguageSwitcher className="border border-slate-200 bg-white text-slate-600 shadow-2xs hover:bg-slate-50" />
+            <LanguageSwitcher className="border border-slate-200 bg-white text-slate-600 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" />
           </div>
         </header>
 
@@ -173,7 +173,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <footer className="text-center text-xs text-slate-500">
+        <footer className="text-center text-xs text-slate-500 dark:text-slate-400">
           {t('auth.footer', { year: new Date().getFullYear(), brand: brand.name })}
         </footer>
       </main>

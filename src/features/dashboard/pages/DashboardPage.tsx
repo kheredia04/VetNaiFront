@@ -15,7 +15,6 @@ import {
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mascot } from '@/components/branding/Mascot';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -277,10 +276,12 @@ function TodayAgenda({ date }: { date: string }) {
         )}
         {!isPending && !isError && appointments.length === 0 && (
           <div className="flex flex-col items-center gap-2 py-2 text-center">
-            <div className="flex items-end justify-center">
-              <Mascot pose="pashu-sleeping" className="size-24" />
-              <Mascot pose="cat-sleeping" className="-ml-3 size-20" />
-            </div>
+            <img
+              src="/assets/images/vetyx-sleeping.png"
+              alt=""
+              aria-hidden="true"
+              className="mx-auto h-28 w-auto rounded-xl object-contain mix-blend-multiply dark:mix-blend-normal"
+            />
             <p className="text-sm font-semibold">No appointments scheduled for today</p>
             <p className="text-xs text-muted-foreground">What a quiet day!</p>
             <Button size="sm" className="mt-1 gap-2" onClick={() => navigate('/appointments/new')}>

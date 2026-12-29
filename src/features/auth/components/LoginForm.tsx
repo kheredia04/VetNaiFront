@@ -88,14 +88,14 @@ export function LoginForm() {
             Correo electrónico
           </Label>
           <div className="relative">
-            <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
+            <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-500" />
             <Input
               id="email"
               type="email"
               autoComplete="email"
               placeholder="ejemplo@pashuvet.com"
               aria-invalid={!!errors.email}
-              className="h-11 rounded-xl border-slate-200 bg-slate-50/60 pr-4 pl-10 transition-colors focus:bg-white focus-visible:border-[#0EA5E9] focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/20"
+              className="h-11 rounded-xl border-slate-200 bg-slate-50/60 pr-4 pl-10 transition-colors focus:bg-white focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               {...register('email')}
             />
           </div>
@@ -109,21 +109,21 @@ export function LoginForm() {
             Contraseña
           </Label>
           <div className="relative">
-            <Lock className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
+            <Lock className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-500" />
             <Input
               id="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               placeholder="••••••••"
               aria-invalid={!!errors.password}
-              className="h-11 rounded-xl border-slate-200 bg-slate-50/60 pr-10 pl-10 transition-colors focus:bg-white focus-visible:border-[#0EA5E9] focus-visible:ring-2 focus-visible:ring-[#0EA5E9]/20"
+              className="h-11 rounded-xl border-slate-200 bg-slate-50/60 pr-10 pl-10 transition-colors focus:bg-white focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/20"
               {...register('password')}
             />
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-              className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+              className="absolute top-1/2 right-2.5 flex size-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700"
             >
               {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
             </button>
@@ -137,7 +137,7 @@ export function LoginForm() {
           <label className="flex cursor-pointer items-center gap-2 whitespace-nowrap text-slate-600 select-none">
             <input
               type="checkbox"
-              className="size-4 rounded border-slate-300 accent-[#0EA5E9]"
+              className="size-4 rounded border-slate-300 accent-primary"
               {...register('remember')}
             />
             <span>Recordarme</span>
@@ -145,7 +145,7 @@ export function LoginForm() {
 
           <a
             href="/forgot-password"
-            className="whitespace-nowrap font-medium text-[#F59E0B] transition-colors hover:text-[#D97706]"
+            className="whitespace-nowrap font-medium text-amber-700 transition-colors hover:text-amber-800"
           >
             Olvidé mi contraseña
           </a>
@@ -154,7 +154,7 @@ export function LoginForm() {
         <Button
           type="submit"
           disabled={isLoading}
-          className="mt-1 h-11 w-full rounded-xl bg-gradient-to-r from-[#0EA5E9] to-[#0284C7] text-sm font-semibold text-white shadow-md shadow-[#0EA5E9]/25 transition-all hover:brightness-105 active:scale-[0.99]"
+          className="mt-1 h-11 w-full rounded-xl bg-primary text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 transition-all hover:bg-primary/90 active:scale-[0.99]"
         >
           {isLoading ? (
             <>
@@ -173,12 +173,12 @@ export function LoginForm() {
       <div className="mt-6 flex items-center justify-center border-t border-slate-100 pt-4">
         <a
           href="/soporte"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-[#0EA5E9]"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-primary"
         >
-          <Headphones className="size-3.5 text-[#F59E0B]" />
+          <Headphones className="size-3.5 text-brand-accent" />
           <span>
             ¿Necesitas ayuda?{' '}
-            <span className="font-semibold text-[#F59E0B]">Soporte Técnico</span>
+            <span className="font-semibold text-amber-700">Soporte Técnico</span>
           </span>
         </a>
       </div>

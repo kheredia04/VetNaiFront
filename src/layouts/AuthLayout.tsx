@@ -80,6 +80,16 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         {/* Patrón de huellas, cruces y ondas */}
         <BrandPatternOverlay />
 
+        {/* Scrims keep the blue-panel copy at AA contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-sky-950/50 via-sky-950/20 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-sky-950/50 via-sky-950/20 to-transparent"
+        />
+
         {/* Cabecera de marca integrada sobre el azul */}
         <div className="relative z-10 flex w-full max-w-md flex-col items-center text-center">
           <div className="[&_.text-foreground]:text-white [&_.text-brand]:text-sky-200">
@@ -90,7 +100,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
           {brand.welcomeText && (
-            <p className="mt-0 text-sm font-medium text-sky-100/95">
+            <p className="mt-0 text-sm font-medium text-sky-50">
               {brand.welcomeText}
             </p>
           )}
@@ -122,7 +132,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               </span>
             ))}
           </div>
-          <p className="text-center text-xs text-sky-100/90">
+          <p className="text-center text-xs text-sky-50">
             Más de 1,200 clínicas confían en PashuVet
           </p>
         </div>
@@ -139,15 +149,15 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-slate-400">
+          <div className="flex items-center gap-2.5 text-xs text-slate-500">
             <span>v1.4.2</span>
             <button
               type="button"
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600 shadow-2xs transition-colors hover:border-slate-300"
             >
-              <Globe className="size-3.5 text-slate-400" />
+              <Globe className="size-3.5 text-slate-500" />
               <span>ES</span>
-              <ChevronDown className="size-3 text-slate-400" />
+              <ChevronDown className="size-3 text-slate-500" />
             </button>
           </div>
         </header>
@@ -166,7 +176,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <footer className="text-center text-xs text-slate-400">
+        <footer className="text-center text-xs text-slate-500">
           © {new Date().getFullYear()} {brand.name} — Gestión Veterinaria Moderna.
           Todos los derechos reservados.
         </footer>

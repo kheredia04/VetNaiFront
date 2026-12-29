@@ -65,7 +65,7 @@ function StatCard({ icon: Icon, label, value }: StatCardConfig) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <Icon className="size-4 text-[var(--primary-color)]" />
+          <Icon className="size-4 text-primary" />
           {label}
         </CardTitle>
       </CardHeader>
@@ -150,7 +150,7 @@ function AppointmentsChart({
               className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
             >
               <div
-                className="w-full max-w-10 rounded-t-sm bg-[var(--primary-color)]"
+                className="w-full max-w-10 rounded-t-sm bg-primary"
                 style={{ height: `${Math.max((entry.count / maxCount) * 100, 3)}%` }}
               />
               <span className="text-[10px] text-muted-foreground">{entry.date.slice(5)}</span>

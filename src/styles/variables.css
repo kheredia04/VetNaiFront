@@ -1,7 +1,7 @@
 /*
- * PashuVet design tokens + white-label brand variables.
+ * Vetyx design tokens + white-label brand variables.
  *
- * Layer 1 — brand tokens: the static official PashuVet identity
+ * Layer 1 — brand tokens: the static official Vetyx identity
  *   (palette §4 and typography §5 of the brand spec).
  * Layer 2 — white-label runtime vars: ThemeProvider overwrites
  *   --primary-color/--secondary-color on document.documentElement from
@@ -11,9 +11,10 @@
  * semantic variables in globals.css) instead of hardcoded colors.
  */
 :root {
-  /* Brand palette (PashuVet) — blue dominates, amber is accent-only. */
+  /* Brand palette (Vetyx) — blue dominates, amber is accent-only. */
   --brand-primary: #0ea5e9; /* sky-500 */
   --brand-primary-deep: #0369a1; /* sky-700 */
+  --brand-primary-strong: #0369a1; /* sky-700: AA contrast with white text */
   --brand-surface: #f0f9ff; /* sky-50 */
   --brand-accent: #f59e0b; /* amber-500: highlights/notifications only */
   --brand-text: #0f172a; /* slate-900 */
@@ -30,5 +31,6 @@
 
   /* White-label layer (overwritten at runtime by ThemeProvider). */
   --primary-color: var(--brand-primary);
+  --primary-color-strong: var(--brand-primary-strong);
   --secondary-color: var(--brand-accent);
 }

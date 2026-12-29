@@ -80,9 +80,19 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         {/* Patrón de huellas, cruces y ondas */}
         <BrandPatternOverlay />
 
+        {/* Scrims keep the blue-panel copy at AA contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-sky-950/50 via-sky-950/20 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-60 bg-gradient-to-t from-sky-950/50 via-sky-950/20 to-transparent"
+        />
+
         {/* Cabecera de marca integrada sobre el azul */}
         <div className="relative z-10 flex w-full max-w-md flex-col items-center text-center">
-          <div className="[&_.text-foreground]:text-white [&_.text-brand]:text-sky-200">
+          <div className="[&_.text-foreground]:text-white [&_.text-brand-accent]:text-amber-300">
             <BrandLogo
               name={brand.name}
               iconClassName="size-30 shrink-0 rounded-2xl bg-white/95 p-1.5 shadow-lg shadow-sky-950/20"
@@ -90,7 +100,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
           {brand.welcomeText && (
-            <p className="mt-0 text-sm font-medium text-sky-100/95">
+            <p className="mt-0 text-sm font-medium text-sky-50">
               {brand.welcomeText}
             </p>
           )}
@@ -103,8 +113,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             className="pointer-events-none absolute h-64 w-80 rounded-full bg-sky-200/25 blur-3xl"
           />
           <img
-            src="/assets/images/pashupets.png"
-            alt="Perro y gato veterinarios PashuVet"
+            src="/assets/images/vetyx-pets.png"
+            alt="Perro y gato veterinarios Vetyx"
             className="relative max-h-[min(340px,42vh)] w-auto max-w-full object-contain [filter:drop-shadow(0_0_30px_rgba(255,255,255,0.65))_drop-shadow(0_14px_24px_rgba(3,105,161,0.35))]"
           />
         </div>
@@ -122,8 +132,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               </span>
             ))}
           </div>
-          <p className="text-center text-xs text-sky-100/90">
-            Más de 1,200 clínicas confían en PashuVet
+          <p className="text-center text-xs text-sky-50">
+            Más de 1,200 clínicas confían en Vetyx
           </p>
         </div>
       </aside>
@@ -139,24 +149,34 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-slate-400">
+          <div className="flex items-center gap-2.5 text-xs text-slate-500">
             <span>v1.4.2</span>
             <button
               type="button"
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600 shadow-2xs transition-colors hover:border-slate-300"
             >
-              <Globe className="size-3.5 text-slate-400" />
+              <Globe className="size-3.5 text-slate-500" />
               <span>ES</span>
-              <ChevronDown className="size-3 text-slate-400" />
+              <ChevronDown className="size-3 text-slate-500" />
             </button>
           </div>
         </header>
 
         <div className="my-auto flex w-full justify-center py-6">
-          <div className="w-full max-w-[440px]">{children}</div>
+          <div className="w-full max-w-[440px]">
+            {/* Mascotas de bienvenida en mobile (el panel de marca está oculto) */}
+            <div className="mb-4 flex justify-center lg:hidden">
+              <img
+                src="/assets/images/vetyx-pets.png"
+                alt="Perro y gato veterinarios Vetyx"
+                className="h-24 w-auto object-contain"
+              />
+            </div>
+            {children}
+          </div>
         </div>
 
-        <footer className="text-center text-xs text-slate-400">
+        <footer className="text-center text-xs text-slate-500">
           © {new Date().getFullYear()} {brand.name} — Gestión Veterinaria Moderna.
           Todos los derechos reservados.
         </footer>

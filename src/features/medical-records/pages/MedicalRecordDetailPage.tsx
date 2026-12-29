@@ -125,6 +125,7 @@ export function MedicalRecordDetailPage() {
     content = (
       <EmptyState
         icon={Stethoscope}
+        mascot="cat-sleeping"
         title="Record not found"
         description="This medical record may have been removed."
       />

@@ -5,7 +5,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* shadcn semantic tokens mapped onto the PashuVet brand tokens
+/* shadcn semantic tokens mapped onto the Vetyx brand tokens
  * (src/styles/variables.css). Component classes consume these. */
 :root {
   --radius: 0.625rem;
@@ -15,7 +15,7 @@
   --card-foreground: var(--brand-text);
   --popover: var(--brand-surface-raised);
   --popover-foreground: var(--brand-text);
-  --primary: var(--brand-primary);
+  --primary: var(--primary-color-strong);
   --primary-foreground: var(--brand-on-primary);
   --secondary: var(--brand-surface);
   --secondary-foreground: var(--brand-primary-deep);
@@ -26,7 +26,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: var(--brand-border);
   --input: var(--brand-border);
-  --ring: var(--brand-primary);
+  --ring: var(--primary-color-strong);
   /* Data-visualization series keep their own functional palette. */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -35,12 +35,12 @@
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: var(--brand-bg-subtle);
   --sidebar-foreground: var(--brand-text);
-  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary: var(--primary-color-strong);
   --sidebar-primary-foreground: var(--brand-on-primary);
   --sidebar-accent: var(--brand-surface);
   --sidebar-accent-foreground: var(--brand-primary-deep);
   --sidebar-border: var(--brand-border);
-  --sidebar-ring: var(--brand-primary);
+  --sidebar-ring: var(--primary-color-strong);
 }
 
 .dark {
@@ -50,7 +50,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: var(--brand-primary);
+  --primary: var(--primary-color-strong);
   --primary-foreground: var(--brand-on-primary);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -61,7 +61,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: var(--brand-primary);
+  --ring: var(--primary-color-strong);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -69,7 +69,7 @@
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary: var(--primary-color-strong);
   --sidebar-primary-foreground: var(--brand-on-primary);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);

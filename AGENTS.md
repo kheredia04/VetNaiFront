@@ -1,4 +1,4 @@
-# Project Development Rules (VetNAI Frontend)
+# Project Development Rules (Vetyx Frontend)
 
 These rules apply to ALL code written in this repository by any agent or human.
 They are mandatory and must be followed on every task. Full guide:

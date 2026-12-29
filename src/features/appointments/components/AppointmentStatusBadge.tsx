@@ -9,7 +9,7 @@ const VARIANT_BY_STATUS: Record<AppointmentStatus, React.ComponentProps<typeof B
   cancelled: 'secondary',
 };
 
-/** Status badge with the semantic PashuVet palette. */
+/** Status badge with the semantic Vetyx palette. */
 export function AppointmentStatusBadge({ status }: { status: AppointmentStatus }) {
   const label = status.charAt(0).toUpperCase() + status.slice(1);
 

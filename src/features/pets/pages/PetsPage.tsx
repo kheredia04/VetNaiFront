@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
@@ -42,6 +43,7 @@ export function PetsPage() {
     content = (
       <EmptyState
         icon={PawPrint}
+        mascot="pashu-thinking"
         title="No pets yet"
         description="Register your first pet to start tracking its medical records."
       >
@@ -92,6 +94,12 @@ export function PetsPage() {
           New pet
         </Button>
       </PageHeader>
+      <MascotNote
+        pose="pashu-happy"
+        companionPose="cat-happy"
+        title="Your patients, in good company"
+        description="Every pet record with its history, vaccines and grooming in one place."
+      />
       {content}
     </div>
   );

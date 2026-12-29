@@ -1,13 +1,18 @@
 import {
+  Bell,
   Briefcase,
   Building2,
+  CalendarClock,
   CalendarDays,
+  Clock,
   LayoutDashboard,
   Menu,
   Moon,
   PawPrint,
+  Scissors,
   Stethoscope,
   Sun,
+  Syringe,
   Users,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
@@ -35,6 +40,11 @@ const NAV_ITEMS = [
   { to: '/owners', label: 'Owners', icon: Briefcase },
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
+  { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
+  { to: '/grooming', label: 'Grooming', icon: Scissors },
+  { to: '/schedules', label: 'Schedules', icon: CalendarClock },
+  { to: '/slots', label: 'Slots', icon: Clock },
+  { to: '/notifications', label: 'Notifications', icon: Bell },
 ] as const;
 
 function getInitials(name: string): string {
@@ -80,7 +90,7 @@ export function DashboardLayout() {
           sidebarOpen && 'translate-x-0',
         )}
       >
-        {/* Product identity: always the PashuVet lockup; the clinic
+        {/* Product identity: always the Vetyx lockup; the clinic
          * context (clinicName) lives in the header. */}
         <div className="px-2">
           <BrandLogo iconClassName="size-8" />

@@ -19,6 +19,19 @@ import { AppointmentsPage } from '@/features/appointments/pages/AppointmentsPage
 import { MedicalRecordCreatePage } from '@/features/medical-records/pages/MedicalRecordCreatePage';
 import { MedicalRecordDetailPage } from '@/features/medical-records/pages/MedicalRecordDetailPage';
 import { MedicalRecordsPage } from '@/features/medical-records/pages/MedicalRecordsPage';
+import { VaccinationCreatePage } from '@/features/vaccinations/pages/VaccinationCreatePage';
+import { VaccinationDetailPage } from '@/features/vaccinations/pages/VaccinationDetailPage';
+import { VaccinationsPage } from '@/features/vaccinations/pages/VaccinationsPage';
+import { GroomingCreatePage } from '@/features/grooming/pages/GroomingCreatePage';
+import { GroomingDetailPage } from '@/features/grooming/pages/GroomingDetailPage';
+import { GroomingPage } from '@/features/grooming/pages/GroomingPage';
+import { ScheduleCreatePage } from '@/features/schedules/pages/ScheduleCreatePage';
+import { ScheduleDetailPage } from '@/features/schedules/pages/ScheduleDetailPage';
+import { SchedulesPage } from '@/features/schedules/pages/SchedulesPage';
+import { SlotCreatePage } from '@/features/slots/pages/SlotCreatePage';
+import { SlotDetailPage } from '@/features/slots/pages/SlotDetailPage';
+import { SlotsPage } from '@/features/slots/pages/SlotsPage';
+import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -59,6 +72,19 @@ export const routes: RouteObject[] = [
           { path: '/medical-records', element: <MedicalRecordsPage /> },
           { path: '/medical-records/new', element: <MedicalRecordCreatePage /> },
           { path: '/medical-records/:id', element: <MedicalRecordDetailPage /> },
+          { path: '/vaccinations', element: <VaccinationsPage /> },
+          { path: '/vaccinations/new', element: <VaccinationCreatePage /> },
+          { path: '/vaccinations/:id', element: <VaccinationDetailPage /> },
+          { path: '/grooming', element: <GroomingPage /> },
+          { path: '/grooming/new', element: <GroomingCreatePage /> },
+          { path: '/grooming/:serviceId/pets/:petId', element: <GroomingDetailPage /> },
+          { path: '/schedules', element: <SchedulesPage /> },
+          { path: '/schedules/new', element: <ScheduleCreatePage /> },
+          { path: '/schedules/:id', element: <ScheduleDetailPage /> },
+          { path: '/slots', element: <SlotsPage /> },
+          { path: '/slots/new', element: <SlotCreatePage /> },
+          { path: '/slots/:id', element: <SlotDetailPage /> },
+          { path: '/notifications', element: <NotificationsPage /> },
         ],
       },
     ],

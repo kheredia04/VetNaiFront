@@ -80,6 +80,7 @@ export function ClientDetailPage() {
     content = (
       <EmptyState
         icon={Users}
+        mascot="pashu-thinking"
         title="Client not found"
         description="This client may have been removed."
       />

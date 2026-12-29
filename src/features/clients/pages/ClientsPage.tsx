@@ -44,6 +44,7 @@ export function ClientsPage() {
     content = (
       <EmptyState
         icon={Users}
+        mascot="cat-happy"
         title={searchTerm ? 'No clients found' : 'No clients yet'}
         description={
           searchTerm

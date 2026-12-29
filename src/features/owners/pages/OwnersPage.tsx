@@ -33,6 +33,7 @@ export function OwnersPage() {
     content = (
       <EmptyState
         icon={Briefcase}
+        mascot="cat-happy"
         title="No owners yet"
         description="Register the first business owner to start creating clinics."
       >

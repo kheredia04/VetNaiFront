@@ -13,7 +13,7 @@ export const useAuthStore = create<AuthState>()(
       setUser: (user) => set({ user }),
       clearSession: () => set({ token: null, user: null, clinic: null }),
     }),
-    { name: 'vetnai-auth' },
+    { name: 'vetyx-auth' },
   ),
 );
 

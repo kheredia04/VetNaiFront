@@ -19,7 +19,7 @@ export interface LoginResponseData {
 }
 
 /**
- * Shape of the persisted auth store (zustand 'vetnai-auth').
+ * Shape of the persisted auth store (zustand 'vetyx-auth').
  */
 export interface AuthState {
   token: string | null;

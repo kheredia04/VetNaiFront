@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { cn } from '@/lib/utils';
 import { getApiError } from '@/services/http/errors';
 import { useDashboardStats } from '../hooks/useDashboardStats';
@@ -64,7 +65,7 @@ function StatCard({ icon: Icon, label, value }: StatCardConfig) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <Icon className="size-4 text-[var(--primary-color)]" />
+          <Icon className="size-4 text-primary" />
           {label}
         </CardTitle>
       </CardHeader>
@@ -149,7 +150,7 @@ function AppointmentsChart({
               className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
             >
               <div
-                className="w-full max-w-10 rounded-t-sm bg-[var(--primary-color)]"
+                className="w-full max-w-10 rounded-t-sm bg-primary"
                 style={{ height: `${Math.max((entry.count / maxCount) * 100, 3)}%` }}
               />
               <span className="text-[10px] text-muted-foreground">{entry.date.slice(5)}</span>
@@ -216,6 +217,11 @@ export function DashboardPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
         <p className="text-sm text-muted-foreground">Overview of your clinic activity.</p>
       </div>
+      <MascotNote
+        pose="pashu-happy"
+        title="Pashu is keeping an eye on your clinic"
+        description="Appointments, patients and vaccinations at a glance."
+      />
       {content}
     </div>
   );

@@ -5,11 +5,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { PetSelect } from '@/components/shared/PetSelect';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordTable } from '../components/MedicalRecordTable';
-import { PetSelect } from '../components/PetSelect';
 import { useDeleteMedicalRecord, usePetMedicalRecords } from '../hooks/useMedicalRecords';
 
 const RECORDS_PER_PAGE = 15;
@@ -48,6 +49,7 @@ export function MedicalRecordsPage() {
     content = (
       <EmptyState
         icon={Stethoscope}
+        mascot="cat-happy"
         title="Select a pet"
         description="Pick a pet to browse its clinical history."
       />
@@ -60,6 +62,7 @@ export function MedicalRecordsPage() {
     content = (
       <EmptyState
         icon={Stethoscope}
+        mascot="cat-sleeping"
         title="No clinical records for this pet"
         description="Register the first medical record of this patient."
       >
@@ -117,6 +120,11 @@ export function MedicalRecordsPage() {
         </Button>
       </PageHeader>
       <PetSelect value={petId} onChange={selectPet} />
+      <MascotNote
+        pose="cat-writing"
+        title="Pashu Cat explains"
+        description="This clinical history keeps every diagnosis, treatment and note of the patient in one place."
+      />
       {content}
     </div>
   );

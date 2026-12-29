@@ -7,15 +7,18 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { PetSelect } from '@/components/shared/PetSelect';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { VaccinationTable } from '../components/VaccinationTable';
 import { useDeleteVaccination, usePetVaccinations } from '../hooks/useVaccinations';
+import '../i18n';
 
 const VACCINATIONS_PER_PAGE = 15;
 
 /** Vaccination history of one pet, selected in-page. */
 export function VaccinationsPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [page, setPage] = useState(1);
@@ -37,7 +40,7 @@ export function VaccinationsPage() {
 
   const handleDelete = (id: number) => {
     deleteVaccination.mutate(id, {
-      onSuccess: () => toast.success('Vaccination deleted'),
+      onSuccess: () => toast.success(t('vaccinations.toast.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -49,8 +52,8 @@ export function VaccinationsPage() {
       <EmptyState
         icon={Syringe}
         mascot="cat-happy"
-        title="Select a pet"
-        description="Pick a pet to browse its vaccination history."
+        title={t('vaccinations.selectPet.title')}
+        description={t('vaccinations.selectPet.description')}
       />
     );
   } else if (isPending) {
@@ -62,12 +65,12 @@ export function VaccinationsPage() {
       <EmptyState
         icon={Syringe}
         mascot="cat-sleeping"
-        title="No vaccinations for this pet"
-        description="Register the first vaccination of this patient."
+        title={t('vaccinations.empty.title')}
+        description={t('vaccinations.empty.description')}
       >
         <Button onClick={() => navigate(`/vaccinations/new?petId=${petId}`)}>
           <Plus />
-          New vaccination
+          {t('vaccinations.newVaccination')}
         </Button>
       </EmptyState>
     );
@@ -77,7 +80,7 @@ export function VaccinationsPage() {
         <VaccinationTable vaccinations={vaccinations} onDelete={handleDelete} />
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {page} of {lastPage}
+            {t('vaccinations.pagination.page', { page, lastPage })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -87,7 +90,7 @@ export function VaccinationsPage() {
               onClick={() => setPage((current) => Math.max(1, current - 1))}
             >
               <ChevronLeft />
-              Previous
+              {t('vaccinations.pagination.previous')}
             </Button>
             <Button
               variant="outline"
@@ -95,7 +98,7 @@ export function VaccinationsPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t('vaccinations.pagination.next')}
               <ChevronRight />
             </Button>
           </div>
@@ -107,15 +110,15 @@ export function VaccinationsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Vaccinations"
-        description="Vaccination history of your patients."
+        title={t('vaccinations.page.title')}
+        description={t('vaccinations.page.description')}
       >
         <Button
           disabled={petId <= 0}
           onClick={() => navigate(`/vaccinations/new?petId=${petId}`)}
         >
           <Plus />
-          New vaccination
+          {t('vaccinations.newVaccination')}
         </Button>
       </PageHeader>
       <PetSelect value={petId} onChange={selectPet} />

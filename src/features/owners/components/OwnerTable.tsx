@@ -20,7 +20,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
 import type { Owner } from '../types/owner.types';
+import '../i18n';
 
 interface DeleteOwnerDialogProps {
   owner: Owner;
@@ -28,6 +30,7 @@ interface DeleteOwnerDialogProps {
 }
 
 function DeleteOwnerDialog({ owner, onDelete }: DeleteOwnerDialogProps) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,22 +40,21 @@ function DeleteOwnerDialog({ owner, onDelete }: DeleteOwnerDialogProps) {
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete ${owner.name}`}
+          aria-label={t('owners.table.deleteAria', { name: owner.name })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete owner</DialogTitle>
+          <DialogTitle>{t('owners.table.deleteTitle')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove {owner.name} ({owner.email}) from the platform. This
-            action cannot be undone.
+            {t('owners.table.deleteDescription', { name: owner.name, email: owner.email })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('owners.table.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -61,7 +63,7 @@ function DeleteOwnerDialog({ owner, onDelete }: DeleteOwnerDialogProps) {
               onDelete?.(owner.id);
             }}
           >
-            Delete
+            {t('owners.table.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -77,16 +79,17 @@ interface OwnerTableProps {
 
 /** Clinic owner list table with contact columns and row actions. */
 export function OwnerTable({ owners, loading, onDelete }: OwnerTableProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Name</TableHead>
-          <TableHead>Email</TableHead>
-          <TableHead>Phone</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('owners.field.name')}</TableHead>
+          <TableHead>{t('owners.field.email')}</TableHead>
+          <TableHead>{t('owners.field.phone')}</TableHead>
+          <TableHead className="text-right">{t('owners.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -108,7 +111,7 @@ export function OwnerTable({ owners, loading, onDelete }: OwnerTableProps) {
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View ${owner.name}`}
+                      aria-label={t('owners.table.viewAria', { name: owner.name })}
                       onClick={() => navigate(`/owners/${owner.id}`)}
                     >
                       <Eye />

@@ -12,6 +12,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import {
   vaccinationFormSchema,
   type VaccinationFormInputValues,
@@ -63,6 +65,7 @@ export function VaccinationForm({
   pending,
   onSubmit,
 }: VaccinationFormProps) {
+  const { t } = useI18n();
   const form = useForm<VaccinationFormInputs>({
     resolver: zodResolver(vaccinationFormSchema) as unknown as Resolver<VaccinationFormInputs>,
     defaultValues: buildDefaultInputs(defaultValues),
@@ -80,11 +83,15 @@ export function VaccinationForm({
           name="vaccine_name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Vaccine name</FormLabel>
+              <FormLabel>{t('vaccinations.form.vaccineName.label')}</FormLabel>
               <FormControl>
-                <Input placeholder="e.g. Rabies" maxLength={255} {...field} />
+                <Input
+                  placeholder={t('vaccinations.form.vaccineName.placeholder')}
+                  maxLength={255}
+                  {...field}
+                />
               </FormControl>
-              <FormDescription>Max 255 characters.</FormDescription>
+              <FormDescription>{t('vaccinations.form.maxLength')}</FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -95,7 +102,7 @@ export function VaccinationForm({
           name="date_administered"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Date administered</FormLabel>
+              <FormLabel>{t('vaccinations.form.dateAdministered.label')}</FormLabel>
               <FormControl>
                 <Input type="date" {...field} />
               </FormControl>
@@ -109,7 +116,7 @@ export function VaccinationForm({
           name="next_due_date"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Next due date (optional)</FormLabel>
+              <FormLabel>{t('vaccinations.form.nextDueDate.label')}</FormLabel>
               <FormControl>
                 <Input type="date" {...field} />
               </FormControl>
@@ -120,7 +127,7 @@ export function VaccinationForm({
 
         <Button type="submit" className="gap-2" disabled={pending}>
           {pending && <LoaderCircle className="animate-spin" />}
-          {mode === 'edit' ? 'Save changes' : 'Create vaccination'}
+          {mode === 'edit' ? t('vaccinations.form.save') : t('vaccinations.form.create')}
         </Button>
       </form>
     </Form>

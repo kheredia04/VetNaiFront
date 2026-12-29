@@ -8,9 +8,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { SPECIES_OPTIONS } from '@/lib/constants';
 import { getApiError } from '@/services/http/errors';
 import { useClient, useClientPets } from '../hooks/useClients';
+import '../i18n';
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
@@ -41,6 +43,7 @@ function ClientDetailSkeleton() {
 
 /** Client profile with their pet list (linked to each pet's detail page). */
 export function ClientDetailPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { id: idParam } = useParams();
   const clientId = Number(idParam);
@@ -60,10 +63,10 @@ export function ClientDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid client id." />
+        <ErrorState message={t('clients.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/clients')}>
           <ArrowLeft />
-          Back to clients
+          {t('clients.detail.backToClients')}
         </Button>
       </div>
     );
@@ -81,8 +84,8 @@ export function ClientDetailPage() {
       <EmptyState
         icon={Users}
         mascot="pashu-thinking"
-        title="Client not found"
-        description="This client may have been removed."
+        title={t('clients.detail.notFoundTitle')}
+        description={t('clients.detail.notFoundDescription')}
       />
     );
   } else {
@@ -93,26 +96,26 @@ export function ClientDetailPage() {
         <Card>
           <CardHeader>
             <CardTitle>{client.name}</CardTitle>
-            <CardDescription>Client #{client.id}</CardDescription>
+            <CardDescription>{t('clients.detail.clientNumber', { id: client.id })}</CardDescription>
           </CardHeader>
           <CardContent>
             <dl className="grid gap-4 sm:grid-cols-2">
-              <DetailRow label="Email" value={client.email ?? '—'} />
-              <DetailRow label="Phone" value={client.phone ?? '—'} />
-              <DetailRow label="Address" value={client.address ?? '—'} />
-              <DetailRow label="Document ID" value={client.document_id ?? '—'} />
+              <DetailRow label={t('clients.field.email')} value={client.email ?? '—'} />
+              <DetailRow label={t('clients.field.phone')} value={client.phone ?? '—'} />
+              <DetailRow label={t('clients.field.address')} value={client.address ?? '—'} />
+              <DetailRow label={t('clients.field.documentId')} value={client.document_id ?? '—'} />
             </dl>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>Pets</CardTitle>
-            <CardDescription>Pets registered to this client.</CardDescription>
+            <CardTitle>{t('clients.detail.petsTitle')}</CardTitle>
+            <CardDescription>{t('clients.detail.petsDescription')}</CardDescription>
           </CardHeader>
           <CardContent>
             {pets.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No pets registered yet.</p>
+              <p className="text-sm text-muted-foreground">{t('clients.detail.petsEmpty')}</p>
             ) : (
               <ul className="flex flex-col">
                 {pets.map((pet, index) => {
@@ -143,10 +146,13 @@ export function ClientDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={client?.name ?? 'Client details'} description="Client information">
+      <PageHeader
+        title={client?.name ?? t('clients.detail.title')}
+        description={t('clients.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate('/clients')}>
           <ArrowLeft />
-          Back
+          {t('clients.back')}
         </Button>
       </PageHeader>
       {content}

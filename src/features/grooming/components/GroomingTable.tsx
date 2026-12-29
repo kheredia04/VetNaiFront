@@ -20,7 +20,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
 import type { GroomingService } from '../types/grooming.types';
+import '../i18n';
 
 /** "2026-03-10" -> "2026-03-10"; null/undefined -> "—". */
 function formatDate(value: string | null | undefined): string {
@@ -43,6 +45,7 @@ function DeleteGroomingDialog({
   service: GroomingService;
   onDelete?: (serviceId: number, petId: number) => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -52,22 +55,21 @@ function DeleteGroomingDialog({
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete grooming service ${service.id}`}
+          aria-label={t('grooming.table.deleteAria', { id: service.id })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete grooming service</DialogTitle>
+          <DialogTitle>{t('grooming.delete.title')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove the grooming service #{service.id} of this pet.
-            This action cannot be undone.
+            {t('grooming.table.deleteDescription', { id: service.id })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('grooming.delete.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -76,7 +78,7 @@ function DeleteGroomingDialog({
               onDelete?.(service.id, service.pet_id);
             }}
           >
-            Delete
+            {t('grooming.delete.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -93,15 +95,16 @@ interface GroomingTableProps {
 /** Grooming service entries of one pet with row actions. */
 export function GroomingTable({ services, loading, onDelete }: GroomingTableProps) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Date</TableHead>
-          <TableHead>Type</TableHead>
-          <TableHead>Price</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('grooming.field.date')}</TableHead>
+          <TableHead>{t('grooming.field.type')}</TableHead>
+          <TableHead>{t('grooming.field.price')}</TableHead>
+          <TableHead className="text-right">{t('grooming.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -123,7 +126,7 @@ export function GroomingTable({ services, loading, onDelete }: GroomingTableProp
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View grooming service ${service.id}`}
+                      aria-label={t('grooming.table.viewAria', { id: service.id })}
                       onClick={() => navigate(`/grooming/${service.id}/pets/${service.pet_id}`)}
                     >
                       <Eye />

@@ -8,11 +8,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { ClinicForm } from '../components/ClinicForm';
 import { useClinic, useUpdateClinic } from '../hooks/useClinics';
 import type { Clinic } from '../types/clinic.types';
+import '../i18n';
 
 function formatDate(value: string | null): string {
   return value ? value.slice(0, 10) : '—';
@@ -30,34 +32,35 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 function ClinicInfoCard({ clinic }: { clinic: Clinic }) {
+  const { t } = useI18n();
   return (
     <Card>
       <CardHeader>
         <CardTitle>{clinic.name}</CardTitle>
-        <CardDescription>Clinic #{clinic.id}</CardDescription>
+        <CardDescription>{t('clinics.detail.clinicNumber', { id: clinic.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Domain" value={clinic.domain} />
+          <DetailRow label={t('clinics.field.domain')} value={clinic.domain} />
           <div className="flex flex-col gap-1">
             <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Status
+              {t('clinics.field.status')}
             </dt>
             <dd>
               <Badge variant={clinic.status ? 'default' : 'secondary'}>
-                {clinic.status ? 'Active' : 'Inactive'}
+                {clinic.status ? t('clinics.status.active') : t('clinics.status.inactive')}
               </Badge>
             </dd>
           </div>
-          <DetailRow label="Description" value={clinic.description} />
-          <DetailRow label="URL" value={clinic.url ?? '—'} />
-          <DetailRow label="Business owner id" value={String(clinic.owner_id)} />
+          <DetailRow label={t('clinics.field.description')} value={clinic.description} />
+          <DetailRow label={t('clinics.field.url')} value={clinic.url ?? '—'} />
+          <DetailRow label={t('clinics.field.ownerId')} value={String(clinic.owner_id)} />
           <DetailRow
-            label="Specialty slots"
-            value={clinic.use_specialty_slots ? 'Yes' : 'No'}
+            label={t('clinics.field.specialtySlots')}
+            value={clinic.use_specialty_slots ? t('clinics.yes') : t('clinics.no')}
           />
-          <DetailRow label="Created" value={formatDate(clinic.created_at)} />
-          <DetailRow label="Updated" value={formatDate(clinic.updated_at)} />
+          <DetailRow label={t('clinics.field.created')} value={formatDate(clinic.created_at)} />
+          <DetailRow label={t('clinics.field.updated')} value={formatDate(clinic.updated_at)} />
         </dl>
       </CardContent>
     </Card>
@@ -82,6 +85,7 @@ function ClinicDetailSkeleton() {
 
 /** Single clinic profile with info and the edit form. */
 export function ClinicDetailPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { id: idParam } = useParams();
   const clinicId = Number(idParam);
@@ -93,7 +97,7 @@ export function ClinicDetailPage() {
   const handleUpdate = async (values: { name: string; description: string; domain: string }) => {
     try {
       await updateClinic.mutateAsync({ id: clinicId, payload: values });
-      toast.success('Clinic updated');
+      toast.success(t('clinics.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -104,10 +108,10 @@ export function ClinicDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid clinic id." />
+        <ErrorState message={t('clinics.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/clinics')}>
           <ArrowLeft />
-          Back to clinics
+          {t('clinics.detail.backToClinics')}
         </Button>
       </div>
     );
@@ -120,8 +124,8 @@ export function ClinicDetailPage() {
       <EmptyState
         icon={Building2}
         mascot="pashu-thinking"
-        title="Clinic not found"
-        description="This clinic may have been removed."
+        title={t('clinics.detail.notFoundTitle')}
+        description={t('clinics.detail.notFoundDescription')}
       />
     );
   } else {
@@ -130,8 +134,8 @@ export function ClinicDetailPage() {
         <ClinicInfoCard clinic={clinic} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit clinic</CardTitle>
-            <CardDescription>Update the name, description or domain.</CardDescription>
+            <CardTitle>{t('clinics.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('clinics.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <ClinicForm
@@ -148,10 +152,13 @@ export function ClinicDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={clinic?.name ?? 'Clinic details'} description="Clinic information">
+      <PageHeader
+        title={clinic?.name ?? t('clinics.detail.title')}
+        description={t('clinics.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate('/clinics')}>
           <ArrowLeft />
-          Back
+          {t('clinics.back')}
         </Button>
       </PageHeader>
       {content}

@@ -14,14 +14,17 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { useClinicSpecialties } from '@/features/appointments/hooks/useAppointments';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { ScheduleTable } from '../components/ScheduleTable';
 import { useDeleteSchedule, useSchedules } from '../hooks/useSchedules';
+import '../i18n';
 
 /** Weekly availability windows of the clinic, filterable by specialty. */
 export function SchedulesPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [specialtyFilter, setSpecialtyFilter] = useState(0);
 
   const { data: specialties } = useClinicSpecialties();
@@ -35,7 +38,7 @@ export function SchedulesPage() {
 
   const handleDelete = (id: number) => {
     deleteSchedule.mutate(id, {
-      onSuccess: () => toast.success('Schedule deleted'),
+      onSuccess: () => toast.success(t('schedules.toast.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -51,12 +54,12 @@ export function SchedulesPage() {
       <EmptyState
         icon={CalendarClock}
         mascot="pashu-thinking"
-        title="No schedules yet"
-        description="Create the first weekly availability window for a specialty."
+        title={t('schedules.empty.title')}
+        description={t('schedules.empty.description')}
       >
         <Button onClick={() => navigate('/schedules/new')}>
           <Plus />
-          New schedule
+          {t('schedules.new')}
         </Button>
       </EmptyState>
     );
@@ -72,21 +75,21 @@ export function SchedulesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Schedules" description="Weekly availability windows per specialty.">
+      <PageHeader title={t('schedules.title')} description={t('schedules.description')}>
         <Button onClick={() => navigate('/schedules/new')}>
           <Plus />
-          New schedule
+          {t('schedules.new')}
         </Button>
       </PageHeader>
       <Select
         value={specialtyFilter > 0 ? String(specialtyFilter) : 'all'}
         onValueChange={(value) => setSpecialtyFilter(value === 'all' ? 0 : Number(value))}
       >
-        <SelectTrigger className="w-64" aria-label="Filter by specialty">
-          <SelectValue placeholder="All specialties" />
+        <SelectTrigger className="w-64" aria-label={t('schedules.filter.bySpecialty')}>
+          <SelectValue placeholder={t('schedules.filter.allSpecialties')} />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All specialties</SelectItem>
+          <SelectItem value="all">{t('schedules.filter.allSpecialties')}</SelectItem>
           {(specialties ?? []).map((specialty) => (
             <SelectItem key={specialty.id} value={String(specialty.id)}>
               {specialty.name}

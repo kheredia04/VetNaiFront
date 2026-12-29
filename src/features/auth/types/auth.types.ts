@@ -25,7 +25,11 @@ export interface AuthState {
   token: string | null;
   user: AuthUser | null;
   clinic: Clinic | null;
+  /** Clinics the authenticated user may access (for the clinic selector). */
+  clinics: Clinic[];
   setSession: (data: LoginResponseData) => void;
+  setClinics: (clinics: Clinic[]) => void;
+  setActiveClinic: (clinic: Clinic) => void;
   setUser: (user: AuthUser) => void;
   clearSession: () => void;
 }

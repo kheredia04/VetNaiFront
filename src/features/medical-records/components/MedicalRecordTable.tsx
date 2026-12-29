@@ -21,9 +21,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import type { MedicalRecord } from '../types/medical-record.types';
 
 function DeleteRecordDialog({ record, onDelete }: { record: MedicalRecord; onDelete?: (id: number) => void }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -33,22 +36,21 @@ function DeleteRecordDialog({ record, onDelete }: { record: MedicalRecord; onDel
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete record ${record.id}`}
+          aria-label={t('medicalRecords.table.deleteAria', { id: record.id })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete medical record</DialogTitle>
+          <DialogTitle>{t('medicalRecords.table.delete.title')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove the clinical record #{record.id} of this pet. This
-            action cannot be undone.
+            {t('medicalRecords.table.delete.description', { id: record.id })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('medicalRecords.common.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -57,7 +59,7 @@ function DeleteRecordDialog({ record, onDelete }: { record: MedicalRecord; onDel
               onDelete?.(record.id);
             }}
           >
-            Delete
+            {t('medicalRecords.common.delete')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -73,17 +75,18 @@ interface MedicalRecordTableProps {
 
 /** Clinical history entries of one pet with row actions. */
 export function MedicalRecordTable({ records, loading, onDelete }: MedicalRecordTableProps) {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Date</TableHead>
-          <TableHead>Diagnosis</TableHead>
-          <TableHead>Treatment</TableHead>
-          <TableHead>Notes</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('medicalRecords.table.date')}</TableHead>
+          <TableHead>{t('medicalRecords.table.diagnosis')}</TableHead>
+          <TableHead>{t('medicalRecords.table.treatment')}</TableHead>
+          <TableHead>{t('medicalRecords.table.notes')}</TableHead>
+          <TableHead className="text-right">{t('medicalRecords.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -108,7 +111,7 @@ export function MedicalRecordTable({ records, loading, onDelete }: MedicalRecord
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View record ${record.id}`}
+                      aria-label={t('medicalRecords.table.viewAria', { id: record.id })}
                       onClick={() => navigate(`/medical-records/${record.id}`)}
                     >
                       <Eye />

@@ -1,0 +1,151 @@
+import { registerMessages } from '@/i18n';
+
+registerMessages('en', {
+  'medicalRecords.page.title': 'Medical records',
+  'medicalRecords.page.description': 'Clinical history of your patients.',
+  'medicalRecords.newRecord': 'New record',
+  'medicalRecords.selectPet.title': 'Select a pet',
+  'medicalRecords.selectPet.description': 'Pick a pet to browse its clinical history.',
+  'medicalRecords.empty.title': 'No clinical records for this pet',
+  'medicalRecords.empty.description': 'Register the first medical record of this patient.',
+  'medicalRecords.pagination.page': 'Page {page} of {lastPage}',
+  'medicalRecords.pagination.previous': 'Previous',
+  'medicalRecords.pagination.next': 'Next',
+  'medicalRecords.mascot.title': 'Pashu Cat explains',
+  'medicalRecords.mascot.description':
+    'This clinical history keeps every diagnosis, treatment and note of the patient in one place.',
+
+  'medicalRecords.detail.title': 'Medical record details',
+  'medicalRecords.detail.description': 'Clinical history entry',
+  'medicalRecords.detail.back': 'Back',
+  'medicalRecords.detail.backToList': 'Back to medical records',
+  'medicalRecords.detail.invalidId': 'Invalid record id.',
+  'medicalRecords.detail.notFound.title': 'Record not found',
+  'medicalRecords.detail.notFound.description': 'This medical record may have been removed.',
+  'medicalRecords.detail.info.title': 'Record #{id}',
+  'medicalRecords.detail.info.description': 'Clinical history entry',
+  'medicalRecords.detail.edit.title': 'Edit record',
+  'medicalRecords.detail.edit.description': 'Update the diagnosis, treatment or notes.',
+  'medicalRecords.detail.delete.button': 'Delete record',
+  'medicalRecords.detail.delete.title': 'Delete medical record',
+  'medicalRecords.detail.delete.description':
+    'This will permanently remove this clinical history entry. This action cannot be undone.',
+
+  'medicalRecords.field.petId': 'Pet id',
+  'medicalRecords.field.clinicId': 'Clinic id',
+  'medicalRecords.field.diagnosis': 'Diagnosis',
+  'medicalRecords.field.treatment': 'Treatment',
+  'medicalRecords.field.notes': 'Notes',
+  'medicalRecords.field.created': 'Created',
+
+  'medicalRecords.table.date': 'Date',
+  'medicalRecords.table.diagnosis': 'Diagnosis',
+  'medicalRecords.table.treatment': 'Treatment',
+  'medicalRecords.table.notes': 'Notes',
+  'medicalRecords.table.actions': 'Actions',
+  'medicalRecords.table.deleteAria': 'Delete record {id}',
+  'medicalRecords.table.viewAria': 'View record {id}',
+  'medicalRecords.table.delete.title': 'Delete medical record',
+  'medicalRecords.table.delete.description':
+    'This will permanently remove the clinical record #{id} of this pet. This action cannot be undone.',
+
+  'medicalRecords.form.diagnosis.label': 'Diagnosis (optional)',
+  'medicalRecords.form.diagnosis.placeholder': 'e.g. Otitis media',
+  'medicalRecords.form.maxLength': 'Max 255 characters.',
+  'medicalRecords.form.treatment.label': 'Treatment (optional)',
+  'medicalRecords.form.treatment.placeholder': 'Prescribed treatment…',
+  'medicalRecords.form.notes.label': 'Notes (optional)',
+  'medicalRecords.form.notes.placeholder': 'Observations, symptoms, next steps…',
+  'medicalRecords.form.save': 'Save changes',
+  'medicalRecords.form.create': 'Create record',
+
+  'medicalRecords.create.title': 'New medical record',
+  'medicalRecords.create.description': 'Register a clinical history entry for a pet.',
+
+  'medicalRecords.common.back': 'Back',
+  'medicalRecords.common.cancel': 'Cancel',
+  'medicalRecords.common.delete': 'Delete',
+
+  'medicalRecords.toast.created': 'Medical record created',
+  'medicalRecords.toast.updated': 'Medical record updated',
+  'medicalRecords.toast.deleted': 'Medical record deleted',
+  'medicalRecords.toast.selectPet': 'Select a pet first',
+  'medicalRecords.toast.noClinic': 'No active clinic in the session. Log in again.',
+  'medicalRecords.toast.invalid': 'Invalid record data',
+});
+
+registerMessages('es', {
+  'medicalRecords.page.title': 'Historial clínico',
+  'medicalRecords.page.description': 'Historial clínico de tus pacientes.',
+  'medicalRecords.newRecord': 'Nuevo registro',
+  'medicalRecords.selectPet.title': 'Selecciona una mascota',
+  'medicalRecords.selectPet.description': 'Elige una mascota para ver su historial clínico.',
+  'medicalRecords.empty.title': 'No hay registros clínicos para esta mascota',
+  'medicalRecords.empty.description': 'Registra el primer registro médico de este paciente.',
+  'medicalRecords.pagination.page': 'Página {page} de {lastPage}',
+  'medicalRecords.pagination.previous': 'Anterior',
+  'medicalRecords.pagination.next': 'Siguiente',
+  'medicalRecords.mascot.title': 'Pashu Cat explica',
+  'medicalRecords.mascot.description':
+    'Este historial clínico reúne en un solo lugar cada diagnóstico, tratamiento y nota del paciente.',
+
+  'medicalRecords.detail.title': 'Detalles del registro médico',
+  'medicalRecords.detail.description': 'Entrada de historial clínico',
+  'medicalRecords.detail.back': 'Volver',
+  'medicalRecords.detail.backToList': 'Volver al historial clínico',
+  'medicalRecords.detail.invalidId': 'Id de registro no válido.',
+  'medicalRecords.detail.notFound.title': 'Registro no encontrado',
+  'medicalRecords.detail.notFound.description':
+    'Es posible que este registro médico haya sido eliminado.',
+  'medicalRecords.detail.info.title': 'Registro #{id}',
+  'medicalRecords.detail.info.description': 'Entrada de historial clínico',
+  'medicalRecords.detail.edit.title': 'Editar registro',
+  'medicalRecords.detail.edit.description': 'Actualiza el diagnóstico, tratamiento o notas.',
+  'medicalRecords.detail.delete.button': 'Eliminar registro',
+  'medicalRecords.detail.delete.title': 'Eliminar registro médico',
+  'medicalRecords.detail.delete.description':
+    'Esto eliminará permanentemente esta entrada del historial clínico. Esta acción no se puede deshacer.',
+
+  'medicalRecords.field.petId': 'Id de mascota',
+  'medicalRecords.field.clinicId': 'Id de clínica',
+  'medicalRecords.field.diagnosis': 'Diagnóstico',
+  'medicalRecords.field.treatment': 'Tratamiento',
+  'medicalRecords.field.notes': 'Notas',
+  'medicalRecords.field.created': 'Creado',
+
+  'medicalRecords.table.date': 'Fecha',
+  'medicalRecords.table.diagnosis': 'Diagnóstico',
+  'medicalRecords.table.treatment': 'Tratamiento',
+  'medicalRecords.table.notes': 'Notas',
+  'medicalRecords.table.actions': 'Acciones',
+  'medicalRecords.table.deleteAria': 'Eliminar registro {id}',
+  'medicalRecords.table.viewAria': 'Ver registro {id}',
+  'medicalRecords.table.delete.title': 'Eliminar registro médico',
+  'medicalRecords.table.delete.description':
+    'Esto eliminará permanentemente el registro clínico #{id} de esta mascota. Esta acción no se puede deshacer.',
+
+  'medicalRecords.form.diagnosis.label': 'Diagnóstico (opcional)',
+  'medicalRecords.form.diagnosis.placeholder': 'p. ej., Otitis media',
+  'medicalRecords.form.maxLength': 'Máximo 255 caracteres.',
+  'medicalRecords.form.treatment.label': 'Tratamiento (opcional)',
+  'medicalRecords.form.treatment.placeholder': 'Tratamiento indicado…',
+  'medicalRecords.form.notes.label': 'Notas (opcional)',
+  'medicalRecords.form.notes.placeholder': 'Observaciones, síntomas, próximos pasos…',
+  'medicalRecords.form.save': 'Guardar cambios',
+  'medicalRecords.form.create': 'Crear registro',
+
+  'medicalRecords.create.title': 'Nuevo registro médico',
+  'medicalRecords.create.description':
+    'Registra una entrada de historial clínico para una mascota.',
+
+  'medicalRecords.common.back': 'Volver',
+  'medicalRecords.common.cancel': 'Cancelar',
+  'medicalRecords.common.delete': 'Eliminar',
+
+  'medicalRecords.toast.created': 'Registro médico creado',
+  'medicalRecords.toast.updated': 'Registro médico actualizado',
+  'medicalRecords.toast.deleted': 'Registro médico eliminado',
+  'medicalRecords.toast.selectPet': 'Selecciona primero una mascota',
+  'medicalRecords.toast.noClinic': 'No hay una clínica activa en la sesión. Inicia sesión de nuevo.',
+  'medicalRecords.toast.invalid': 'Datos del registro no válidos',
+});

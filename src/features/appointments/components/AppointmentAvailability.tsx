@@ -1,5 +1,7 @@
 import { CalendarCheck } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useI18n } from '@/i18n';
+import '../i18n';
 import { useSpecialtyAvailability } from '../hooks/useAppointments';
 
 const MAX_ENTRIES = 7;
@@ -15,6 +17,7 @@ interface AppointmentAvailabilityProps {
  * slots, shown while scheduling to guide the date input.
  */
 export function AppointmentAvailability({ clinicSpecialtyId }: AppointmentAvailabilityProps) {
+  const { t } = useI18n();
   const { data, isPending } = useSpecialtyAvailability(clinicSpecialtyId);
 
   if (clinicSpecialtyId <= 0) {
@@ -29,7 +32,7 @@ export function AppointmentAvailability({ clinicSpecialtyId }: AppointmentAvaila
     <div className="rounded-lg border bg-muted/40 p-3">
       <p className="flex items-center gap-2 text-sm font-medium">
         <CalendarCheck className="size-4 text-brand" aria-hidden="true" />
-        Availability (next 30 days)
+        {t('appointments.availability.title')}
       </p>
       {isPending ? (
         <div className="mt-2 flex flex-col gap-2">
@@ -39,7 +42,7 @@ export function AppointmentAvailability({ clinicSpecialtyId }: AppointmentAvaila
         </div>
       ) : entries.length === 0 ? (
         <p className="mt-1 text-sm text-muted-foreground">
-          No free slots for this specialty in the window.
+          {t('appointments.availability.empty')}
         </p>
       ) : (
         <ul className="mt-2 flex flex-col gap-1 text-sm text-muted-foreground">
@@ -49,7 +52,9 @@ export function AppointmentAvailability({ clinicSpecialtyId }: AppointmentAvaila
                 {entry.weekday} {entry.date.slice(0, 10)} · {entry.start_time.slice(0, 5)}–
                 {entry.end_time.slice(0, 5)}
               </span>
-              <span className="font-medium text-foreground">{entry.available} free</span>
+              <span className="font-medium text-foreground">
+                {t('appointments.availability.free', { count: entry.available })}
+              </span>
             </li>
           ))}
         </ul>

@@ -18,9 +18,11 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { GroomingForm } from '../components/GroomingForm';
+import '../i18n';
 import {
   useDeleteGroomingService,
   useGroomingService,
@@ -60,18 +62,20 @@ function GroomingInfoCard({
   service: GroomingService;
   petName?: string;
 }) {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>{service.type}</CardTitle>
-        <CardDescription>Grooming service #{service.id}</CardDescription>
+        <CardDescription>{t('grooming.detail.serviceId', { id: service.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Pet" value={petName ?? `#${service.pet_id}`} />
-          <DetailRow label="Date" value={formatDate(service.date)} />
-          <DetailRow label="Price" value={formatPrice(service.price)} />
-          <DetailRow label="Created" value={formatDateTime(service.created_at)} />
+          <DetailRow label={t('grooming.field.pet')} value={petName ?? `#${service.pet_id}`} />
+          <DetailRow label={t('grooming.field.date')} value={formatDate(service.date)} />
+          <DetailRow label={t('grooming.field.price')} value={formatPrice(service.price)} />
+          <DetailRow label={t('grooming.field.created')} value={formatDateTime(service.created_at)} />
         </dl>
       </CardContent>
     </Card>
@@ -97,6 +101,7 @@ function GroomingDetailSkeleton() {
 /** Single grooming service with the edit form and delete action. */
 export function GroomingDetailPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const { serviceId: serviceIdParam, petId: petIdParam } = useParams();
   const serviceId = Number(serviceIdParam);
   const petId = Number(petIdParam);
@@ -118,13 +123,13 @@ export function GroomingDetailPage() {
   const handleUpdate = async (values: GroomingFormValues) => {
     const parsed = groomingSchema.safeParse(values);
     if (!parsed.success) {
-      toast.error('Invalid grooming data');
+      toast.error(t('grooming.toast.invalid'));
       return;
     }
 
     try {
       await updateService.mutateAsync({ serviceId, petId, payload: parsed.data });
-      toast.success('Grooming service updated');
+      toast.success(t('grooming.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -135,7 +140,7 @@ export function GroomingDetailPage() {
       { serviceId, petId },
       {
         onSuccess: () => {
-          toast.success('Grooming service deleted');
+          toast.success(t('grooming.toast.deleted'));
           navigate(`/grooming?petId=${petId}`);
         },
         onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -148,10 +153,10 @@ export function GroomingDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid grooming service id." />
+        <ErrorState message={t('grooming.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/grooming')}>
           <ArrowLeft />
-          Back to grooming
+          {t('grooming.detail.backToGrooming')}
         </Button>
       </div>
     );
@@ -164,8 +169,8 @@ export function GroomingDetailPage() {
       <EmptyState
         icon={Scissors}
         mascot="pashu-thinking"
-        title="Grooming service not found"
-        description="This grooming service may have been removed."
+        title={t('grooming.detail.notFoundTitle')}
+        description={t('grooming.detail.notFoundDescription')}
       />
     );
   } else {
@@ -174,8 +179,8 @@ export function GroomingDetailPage() {
         <GroomingInfoCard service={service} petName={pet?.name} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit grooming service</CardTitle>
-            <CardDescription>Update the type, date or price.</CardDescription>
+            <CardTitle>{t('grooming.detail.editTitle')}</CardTitle>
+            <CardDescription>{t('grooming.detail.editDescription')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <GroomingForm
@@ -190,20 +195,17 @@ export function GroomingDetailPage() {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-destructive">
-                Delete service
+                {t('grooming.delete.button')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Delete grooming service</DialogTitle>
-                <DialogDescription>
-                  This will permanently remove this grooming service of the pet. This
-                  action cannot be undone.
-                </DialogDescription>
+                <DialogTitle>{t('grooming.delete.title')}</DialogTitle>
+                <DialogDescription>{t('grooming.delete.description')}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-                  Cancel
+                  {t('grooming.delete.cancel')}
                 </Button>
                 <Button
                   variant="destructive"
@@ -213,7 +215,7 @@ export function GroomingDetailPage() {
                     handleDelete();
                   }}
                 >
-                  Delete
+                  {t('grooming.delete.confirm')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -225,10 +227,10 @@ export function GroomingDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Grooming service details" description="Grooming service record">
+      <PageHeader title={t('grooming.detail.title')} description={t('grooming.detail.description')}>
         <Button variant="outline" onClick={() => navigate(`/grooming?petId=${petId}`)}>
           <ArrowLeft />
-          Back
+          {t('grooming.back')}
         </Button>
       </PageHeader>
       {content}

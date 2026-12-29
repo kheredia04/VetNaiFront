@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
-import { CheckCircle2, ChevronDown, Globe } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { useBrand } from '@/app/providers/ThemeProvider';
 import { BrandLogo } from '@/components/branding/BrandLogo';
+import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
+import { useI18n } from '@/i18n';
+import type { TranslationKey } from '@/i18n/translations';
 
-const HIGHLIGHTS = [
-  'Gestión veterinaria fácil',
-  'Historial clínico seguro',
-  'Agenda y recordatorios',
+const HIGHLIGHT_KEYS: TranslationKey[] = [
+  'auth.highlights.1',
+  'auth.highlights.2',
+  'auth.highlights.3',
 ];
 
 function BrandPatternOverlay() {
@@ -62,6 +65,7 @@ function BrandPatternOverlay() {
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   const brand = useBrand();
+  const { t } = useI18n();
 
   return (
     <div className="grid min-h-svh w-full grid-cols-1 bg-white lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
@@ -114,7 +118,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           />
           <img
             src="/assets/images/vetyx-pets.png"
-            alt="Perro y gato veterinarios Vetyx"
+            alt={t('auth.mascotsAlt')}
             className="relative max-h-[min(340px,42vh)] w-auto max-w-full object-contain [filter:drop-shadow(0_0_30px_rgba(255,255,255,0.65))_drop-shadow(0_14px_24px_rgba(3,105,161,0.35))]"
           />
         </div>
@@ -122,24 +126,24 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         {/* Pills de beneficios */}
         <div className="relative z-10 flex w-full max-w-xl flex-col items-center gap-3">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {HIGHLIGHTS.map((item) => (
+            {HIGHLIGHT_KEYS.map((key) => (
               <span
-                key={item}
+                key={key}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap text-white shadow-sm backdrop-blur-sm"
               >
                 <CheckCircle2 className="size-3.5 shrink-0 text-sky-200" />
-                {item}
+                {t(key)}
               </span>
             ))}
           </div>
           <p className="text-center text-xs text-sky-50">
-            Más de 1,200 clínicas confían en Vetyx
+            {t('auth.trusted', { brand: brand.name })}
           </p>
         </div>
       </aside>
 
       {/* Panel derecho */}
-      <main className="relative flex min-h-svh min-w-0 flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.08),transparent_45%),#F8FBFF] px-6 py-6 sm:px-10">
+      <main className="relative flex min-h-svh min-w-0 flex-col justify-between bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.08),transparent_45%),#F8FBFF] px-6 py-6 sm:px-10 dark:bg-slate-950">
         <header className="flex w-full items-center justify-between lg:justify-end">
           <div className="lg:hidden">
             <BrandLogo
@@ -149,16 +153,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             />
           </div>
 
-          <div className="flex items-center gap-2.5 text-xs text-slate-500">
+          <div className="flex items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
             <span>v1.4.2</span>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-medium text-slate-600 shadow-2xs transition-colors hover:border-slate-300"
-            >
-              <Globe className="size-3.5 text-slate-500" />
-              <span>ES</span>
-              <ChevronDown className="size-3 text-slate-500" />
-            </button>
+            <LanguageSwitcher className="border border-slate-200 bg-white text-slate-600 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" />
           </div>
         </header>
 
@@ -168,7 +165,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             <div className="mb-4 flex justify-center lg:hidden">
               <img
                 src="/assets/images/vetyx-pets.png"
-                alt="Perro y gato veterinarios Vetyx"
+                alt={t('auth.mascotsAlt')}
                 className="h-24 w-auto object-contain"
               />
             </div>
@@ -176,9 +173,8 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <footer className="text-center text-xs text-slate-500">
-          © {new Date().getFullYear()} {brand.name} — Gestión Veterinaria Moderna.
-          Todos los derechos reservados.
+        <footer className="text-center text-xs text-slate-500 dark:text-slate-400">
+          {t('auth.footer', { year: new Date().getFullYear(), brand: brand.name })}
         </footer>
       </main>
     </div>

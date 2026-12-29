@@ -8,15 +8,18 @@ import { ErrorState } from '@/components/shared/ErrorState';
 import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { PetSelect } from '@/components/shared/PetSelect';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordTable } from '../components/MedicalRecordTable';
 import { useDeleteMedicalRecord, usePetMedicalRecords } from '../hooks/useMedicalRecords';
+import '../i18n';
 
 const RECORDS_PER_PAGE = 15;
 
 /** Clinical history of one pet, selected in-page. */
 export function MedicalRecordsPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [page, setPage] = useState(1);
@@ -38,7 +41,7 @@ export function MedicalRecordsPage() {
 
   const handleDelete = (id: number) => {
     deleteRecord.mutate(id, {
-      onSuccess: () => toast.success('Medical record deleted'),
+      onSuccess: () => toast.success(t('medicalRecords.toast.deleted')),
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
     });
   };
@@ -50,8 +53,8 @@ export function MedicalRecordsPage() {
       <EmptyState
         icon={Stethoscope}
         mascot="cat-happy"
-        title="Select a pet"
-        description="Pick a pet to browse its clinical history."
+        title={t('medicalRecords.selectPet.title')}
+        description={t('medicalRecords.selectPet.description')}
       />
     );
   } else if (isPending) {
@@ -63,12 +66,12 @@ export function MedicalRecordsPage() {
       <EmptyState
         icon={Stethoscope}
         mascot="cat-sleeping"
-        title="No clinical records for this pet"
-        description="Register the first medical record of this patient."
+        title={t('medicalRecords.empty.title')}
+        description={t('medicalRecords.empty.description')}
       >
         <Button onClick={() => navigate(`/medical-records/new?petId=${petId}`)}>
           <Plus />
-          New record
+          {t('medicalRecords.newRecord')}
         </Button>
       </EmptyState>
     );
@@ -78,7 +81,7 @@ export function MedicalRecordsPage() {
         <MedicalRecordTable records={records} onDelete={handleDelete} />
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">
-            Page {page} of {lastPage}
+            {t('medicalRecords.pagination.page', { page, lastPage })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -88,7 +91,7 @@ export function MedicalRecordsPage() {
               onClick={() => setPage((current) => Math.max(1, current - 1))}
             >
               <ChevronLeft />
-              Previous
+              {t('medicalRecords.pagination.previous')}
             </Button>
             <Button
               variant="outline"
@@ -96,7 +99,7 @@ export function MedicalRecordsPage() {
               disabled={page >= lastPage}
               onClick={() => setPage((current) => current + 1)}
             >
-              Next
+              {t('medicalRecords.pagination.next')}
               <ChevronRight />
             </Button>
           </div>
@@ -108,22 +111,22 @@ export function MedicalRecordsPage() {
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        title="Medical records"
-        description="Clinical history of your patients."
+        title={t('medicalRecords.page.title')}
+        description={t('medicalRecords.page.description')}
       >
         <Button
           disabled={petId <= 0}
           onClick={() => navigate(`/medical-records/new?petId=${petId}`)}
         >
           <Plus />
-          New record
+          {t('medicalRecords.newRecord')}
         </Button>
       </PageHeader>
       <PetSelect value={petId} onChange={selectPet} />
       <MascotNote
         pose="cat-writing"
-        title="Pashu Cat explains"
-        description="This clinical history keeps every diagnosis, treatment and note of the patient in one place."
+        title={t('medicalRecords.mascot.title')}
+        description={t('medicalRecords.mascot.description')}
       />
       {content}
     </div>

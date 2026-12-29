@@ -21,16 +21,19 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { WEEKDAY_LABELS } from '../schemas/schedule.schema';
+import { useI18n } from '@/i18n';
 import type { Schedule } from '../types/schedule.types';
+import '../i18n';
 
 /** "09:00:00" or "09:00" -> "09:00"; missing -> "—". */
 function formatTime(value: string | null | undefined): string {
   return value ? value.slice(0, 5) : '—';
 }
 
-function weekdayLabel(weekday: number): string {
-  return WEEKDAY_LABELS[weekday] ?? `Day ${weekday}`;
+function weekdayLabel(weekday: number, t: ReturnType<typeof useI18n>['t']): string {
+  return weekday >= 0 && weekday <= 6
+    ? t(`schedules.weekday.${weekday}`)
+    : t('schedules.weekday.fallback', { day: weekday });
 }
 
 function DeleteScheduleDialog({
@@ -40,6 +43,7 @@ function DeleteScheduleDialog({
   schedule: Schedule;
   onDelete?: (id: number) => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -49,22 +53,19 @@ function DeleteScheduleDialog({
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete schedule ${schedule.id}`}
+          aria-label={t('schedules.table.deleteAria', { id: schedule.id })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete schedule</DialogTitle>
-          <DialogDescription>
-            This will permanently remove this weekly schedule window. Existing appointments
-            are not affected.
-          </DialogDescription>
+          <DialogTitle>{t('schedules.delete.title')}</DialogTitle>
+          <DialogDescription>{t('schedules.delete.description')}</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('schedules.delete.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -73,7 +74,7 @@ function DeleteScheduleDialog({
               onDelete?.(schedule.id);
             }}
           >
-            Delete
+            {t('schedules.delete.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -96,17 +97,18 @@ export function ScheduleTable({
   onDelete,
 }: ScheduleTableProps) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Specialty</TableHead>
-          <TableHead>Weekday</TableHead>
-          <TableHead>Start</TableHead>
-          <TableHead>End</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('schedules.field.specialty')}</TableHead>
+          <TableHead>{t('schedules.field.weekday')}</TableHead>
+          <TableHead>{t('schedules.field.start')}</TableHead>
+          <TableHead>{t('schedules.field.end')}</TableHead>
+          <TableHead>{t('schedules.field.status')}</TableHead>
+          <TableHead className="text-right">{t('schedules.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -122,14 +124,16 @@ export function ScheduleTable({
               <TableRow key={schedule.id}>
                 <TableCell className="max-w-56 truncate font-medium">
                   {specialtyNames.get(schedule.clinic_specialty_id) ??
-                    `Specialty #${schedule.clinic_specialty_id}`}
+                    t('schedules.specialtyFallback', { id: schedule.clinic_specialty_id })}
                 </TableCell>
-                <TableCell>{weekdayLabel(schedule.weekday)}</TableCell>
+                <TableCell>{weekdayLabel(schedule.weekday, t)}</TableCell>
                 <TableCell className="whitespace-nowrap">{formatTime(schedule.start_time)}</TableCell>
                 <TableCell className="whitespace-nowrap">{formatTime(schedule.end_time)}</TableCell>
                 <TableCell>
                   <Badge variant={schedule.enabled ? 'success' : 'secondary'}>
-                    {schedule.enabled ? 'Enabled' : 'Disabled'}
+                    {schedule.enabled
+                      ? t('schedules.status.enabled')
+                      : t('schedules.status.disabled')}
                   </Badge>
                 </TableCell>
                 <TableCell className="text-right">
@@ -137,7 +141,7 @@ export function ScheduleTable({
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      aria-label={`View schedule ${schedule.id}`}
+                      aria-label={t('schedules.table.viewAria', { id: schedule.id })}
                       onClick={() => navigate(`/schedules/${schedule.id}`)}
                     >
                       <Eye />

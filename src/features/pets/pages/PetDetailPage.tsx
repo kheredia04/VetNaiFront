@@ -8,15 +8,17 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useI18n } from '@/i18n';
 import { SPECIES_OPTIONS } from '@/lib/constants';
 import { getApiError } from '@/services/http/errors';
+import '../i18n';
 import { usePet } from '../hooks/usePets';
 import type { Pet, PetSex } from '../types/pet.types';
 
 const SEX_LABELS: Record<PetSex, string> = {
-  male: 'Male',
-  female: 'Female',
-  unknown: 'Unknown',
+  male: 'pets.sex.male',
+  female: 'pets.sex.female',
+  unknown: 'pets.sex.unknown',
 };
 
 function formatDate(value: string | null): string {
@@ -34,36 +36,51 @@ function DetailRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+function speciesName(speciesId: number, t: (key: string) => string): string {
+  const species = SPECIES_OPTIONS.find((option) => option.id === speciesId);
+  if (!species) {
+    return '—';
+  }
+  const key = `species.${species.code}`;
+  const label = t(key);
+  return label === key ? species.name : label;
+}
+
 function PetDetailCard({ pet }: { pet: Pet }) {
-  const species = SPECIES_OPTIONS.find((option) => option.id === pet.species_id);
+  const { t } = useI18n();
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>{pet.name}</CardTitle>
-        <CardDescription>Pet #{pet.id}</CardDescription>
+        <CardDescription>{t('pets.detail.petId', { id: pet.id })}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Species" value={species?.name ?? '—'} />
+          <DetailRow label={t('pets.field.species')} value={speciesName(pet.species_id, t)} />
           <div className="flex flex-col gap-1">
             <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-              Sex
+              {t('pets.field.sex')}
             </dt>
             <dd>
-              <Badge variant="outline">{SEX_LABELS[pet.sex]}</Badge>
+              <Badge variant="outline">{t(SEX_LABELS[pet.sex])}</Badge>
             </dd>
           </div>
-          <DetailRow label="Birth date" value={formatDate(pet.birth_date)} />
-          <DetailRow label="Weight (kg)" value={pet.weight != null ? String(pet.weight) : '—'} />
-          <DetailRow label="Breed" value={pet.breed ?? '—'} />
-          <DetailRow label="Color" value={pet.color ?? '—'} />
-          <DetailRow label="Health status" value={pet.health_status ?? '—'} />
+          <DetailRow label={t('pets.field.birthDate')} value={formatDate(pet.birth_date)} />
           <DetailRow
-            label="Sterilized"
-            value={pet.sterilized == null ? '—' : pet.sterilized ? 'Yes' : 'No'}
+            label={t('pets.field.weight')}
+            value={pet.weight != null ? String(pet.weight) : '—'}
           />
-          <DetailRow label="Microchip code" value={pet.microchip_code ?? '—'} />
+          <DetailRow label={t('pets.field.breed')} value={pet.breed ?? '—'} />
+          <DetailRow label={t('pets.field.color')} value={pet.color ?? '—'} />
+          <DetailRow label={t('pets.field.healthStatus')} value={pet.health_status ?? '—'} />
+          <DetailRow
+            label={t('pets.field.sterilized')}
+            value={
+              pet.sterilized == null ? '—' : pet.sterilized ? t('pets.yes') : t('pets.no')
+            }
+          />
+          <DetailRow label={t('pets.field.microchip')} value={pet.microchip_code ?? '—'} />
         </dl>
       </CardContent>
     </Card>
@@ -90,6 +107,7 @@ function PetDetailSkeleton() {
 export function PetDetailPage() {
   const navigate = useNavigate();
   const { id: idParam } = useParams();
+  const { t } = useI18n();
   const petId = Number(idParam);
   const { data: pet, isPending, error, refetch } = usePet(petId);
 
@@ -100,10 +118,10 @@ export function PetDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid pet id." />
+        <ErrorState message={t('pets.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/pets')}>
           <ArrowLeft />
-          Back to pets
+          {t('pets.detail.backToPets')}
         </Button>
       </div>
     );
@@ -116,8 +134,8 @@ export function PetDetailPage() {
       <EmptyState
         icon={PawPrint}
         mascot="pashu-thinking"
-        title="Pet not found"
-        description="This pet may have been removed."
+        title={t('pets.detail.notFoundTitle')}
+        description={t('pets.detail.notFoundDescription')}
       />
     );
   } else {
@@ -126,10 +144,13 @@ export function PetDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title={pet?.name ?? 'Pet details'} description="Pet information">
+      <PageHeader
+        title={pet?.name ?? t('pets.detail.title')}
+        description={t('pets.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate('/pets')}>
           <ArrowLeft />
-          Back
+          {t('pets.back')}
         </Button>
       </PageHeader>
       {content}

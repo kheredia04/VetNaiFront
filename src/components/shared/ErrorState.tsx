@@ -1,5 +1,6 @@
 import { CircleAlert, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 
 interface ErrorStateProps {
   message: string;
@@ -11,6 +12,7 @@ interface ErrorStateProps {
  * retry action.
  */
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
+  const { t } = useI18n();
   return (
     <div className="flex flex-col items-center gap-4 rounded-xl border border-destructive/30 bg-destructive/5 p-10 text-center">
       <CircleAlert className="size-10 text-destructive" />
@@ -18,7 +20,7 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
       {onRetry && (
         <Button variant="outline" size="sm" className="gap-2" onClick={onRetry}>
           <RefreshCw className="size-4" />
-          Retry
+          {t('common.retry')}
         </Button>
       )}
     </div>

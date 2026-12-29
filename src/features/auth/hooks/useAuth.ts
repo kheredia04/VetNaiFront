@@ -2,7 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { LOGIN_PATH } from '@/config/app.config';
 import { useTenantStore } from '@/stores/tenantStore';
 import type { ApiEnvelope } from '@/types/api.types';
-import { login, logout } from '../api/authApi';
+import { clinics, login, logout } from '../api/authApi';
 import { selectIsAuthenticated, useAuthStore } from '../store/authStore';
 import type { LoginRequest, LoginResponseData } from '../types/auth.types';
 
@@ -24,16 +24,23 @@ export function useAuth() {
  */
 export function useLogin() {
   const setSession = useAuthStore((state) => state.setSession);
+  const setClinics = useAuthStore((state) => state.setClinics);
   const setCurrentClinic = useTenantStore((state) => state.setCurrentClinic);
 
   return useMutation<ApiEnvelope<LoginResponseData>, unknown, LoginRequest>({
     mutationFn: login,
-    onSuccess: (loginResponse) => {
+    onSuccess: async (loginResponse) => {
       if (!loginResponse.data) {
         return;
       }
       setSession(loginResponse.data);
       setCurrentClinic(loginResponse.data.clinic);
+      try {
+        const clinicsResponse = await clinics();
+        setClinics(clinicsResponse.data ?? []);
+      } catch {
+        // The header query in DashboardLayout retries the accessible clinics list.
+      }
     },
   });
 }

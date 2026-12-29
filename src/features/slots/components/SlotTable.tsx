@@ -21,7 +21,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useI18n } from '@/i18n';
 import type { Slot } from '../types/slot.types';
+import '../i18n';
 
 function formatDate(value: string | null | undefined): string {
   return value ? value.slice(0, 10) : '—';
@@ -34,6 +36,7 @@ function DeleteSlotDialog({
   slot: Slot;
   onDelete?: (id: number) => void;
 }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,22 +46,21 @@ function DeleteSlotDialog({
           variant="ghost"
           size="icon-sm"
           className="text-destructive"
-          aria-label={`Delete slot ${slot.id}`}
+          aria-label={t('slots.table.deleteAria', { id: slot.id })}
         >
           <Trash2 />
         </Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Delete slot</DialogTitle>
+          <DialogTitle>{t('slots.delete.title')}</DialogTitle>
           <DialogDescription>
-            This will permanently remove the capacity slot of {formatDate(slot.date)}.
-            Slots with bookings cannot be deleted.
+            {t('slots.table.deleteDescription', { date: formatDate(slot.date) })}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Cancel
+            {t('slots.delete.cancel')}
           </Button>
           <Button
             variant="destructive"
@@ -67,7 +69,7 @@ function DeleteSlotDialog({
               onDelete?.(slot.id);
             }}
           >
-            Delete
+            {t('slots.delete.confirm')}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -85,18 +87,19 @@ interface SlotTableProps {
 /** Capacity slots of the clinic with row actions. */
 export function SlotTable({ slots, specialtyNames, loading, onDelete }: SlotTableProps) {
   const navigate = useNavigate();
+  const { t } = useI18n();
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Specialty</TableHead>
-          <TableHead>Date</TableHead>
-          <TableHead>Max</TableHead>
-          <TableHead>Booked</TableHead>
-          <TableHead>Available</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>{t('slots.field.specialty')}</TableHead>
+          <TableHead>{t('slots.field.date')}</TableHead>
+          <TableHead>{t('slots.field.max')}</TableHead>
+          <TableHead>{t('slots.field.booked')}</TableHead>
+          <TableHead>{t('slots.field.available')}</TableHead>
+          <TableHead>{t('slots.field.status')}</TableHead>
+          <TableHead className="text-right">{t('slots.table.actions')}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -114,7 +117,7 @@ export function SlotTable({ slots, specialtyNames, loading, onDelete }: SlotTabl
                 <TableRow key={slot.id}>
                   <TableCell className="max-w-56 truncate font-medium">
                     {specialtyNames.get(slot.clinic_specialty_id) ??
-                      `Specialty #${slot.clinic_specialty_id}`}
+                      t('slots.specialtyFallback', { id: slot.clinic_specialty_id })}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">{formatDate(slot.date)}</TableCell>
                   <TableCell>{slot.max_appointments}</TableCell>
@@ -122,7 +125,7 @@ export function SlotTable({ slots, specialtyNames, loading, onDelete }: SlotTabl
                   <TableCell>{slot.available}</TableCell>
                   <TableCell>
                     <Badge variant={isAvailable ? 'success' : 'warning'}>
-                      {isAvailable ? 'Available' : 'Full'}
+                      {isAvailable ? t('slots.status.available') : t('slots.status.full')}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
@@ -130,7 +133,7 @@ export function SlotTable({ slots, specialtyNames, loading, onDelete }: SlotTabl
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        aria-label={`View slot ${slot.id}`}
+                        aria-label={t('slots.table.viewAria', { id: slot.id })}
                         onClick={() => navigate(`/slots/${slot.id}`)}
                       >
                         <Eye />

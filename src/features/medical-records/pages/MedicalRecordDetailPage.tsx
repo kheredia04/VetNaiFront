@@ -18,10 +18,12 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { formatDateTime } from '@/features/appointments/utils/format';
+import { useI18n } from '@/i18n';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { MedicalRecordForm } from '../components/MedicalRecordForm';
 import { useDeleteMedicalRecord, useMedicalRecord, useUpdateMedicalRecord } from '../hooks/useMedicalRecords';
+import '../i18n';
 import type { MedicalRecordUpdateFormValues } from '../schemas/medical-record.schema';
 import type { MedicalRecord } from '../types/medical-record.types';
 
@@ -37,20 +39,25 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 }
 
 function RecordInfoCard({ record }: { record: MedicalRecord }) {
+  const { t } = useI18n();
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Record #{record.id}</CardTitle>
-        <CardDescription>Clinical history entry</CardDescription>
+        <CardTitle>{t('medicalRecords.detail.info.title', { id: record.id })}</CardTitle>
+        <CardDescription>{t('medicalRecords.detail.info.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
-          <DetailRow label="Pet id" value={`#${record.pet_id}`} />
-          <DetailRow label="Clinic id" value={`#${record.clinic_id}`} />
-          <DetailRow label="Diagnosis" value={record.diagnosis ?? '—'} />
-          <DetailRow label="Treatment" value={record.treatment ?? '—'} />
-          <DetailRow label="Notes" value={record.notes ?? '—'} />
-          <DetailRow label="Created" value={formatDateTime(record.created_at)} />
+          <DetailRow label={t('medicalRecords.field.petId')} value={`#${record.pet_id}`} />
+          <DetailRow label={t('medicalRecords.field.clinicId')} value={`#${record.clinic_id}`} />
+          <DetailRow label={t('medicalRecords.field.diagnosis')} value={record.diagnosis ?? '—'} />
+          <DetailRow label={t('medicalRecords.field.treatment')} value={record.treatment ?? '—'} />
+          <DetailRow label={t('medicalRecords.field.notes')} value={record.notes ?? '—'} />
+          <DetailRow
+            label={t('medicalRecords.field.created')}
+            value={formatDateTime(record.created_at)}
+          />
         </dl>
       </CardContent>
     </Card>
@@ -75,6 +82,7 @@ function RecordDetailSkeleton() {
 
 /** Single medical record with the edit form and delete action. */
 export function MedicalRecordDetailPage() {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const { id: idParam } = useParams();
   const recordId = Number(idParam);
@@ -89,7 +97,7 @@ export function MedicalRecordDetailPage() {
   const handleUpdate = async (values: MedicalRecordUpdateFormValues) => {
     try {
       await updateRecord.mutateAsync({ id: recordId, payload: values });
-      toast.success('Medical record updated');
+      toast.success(t('medicalRecords.toast.updated'));
     } catch (updateError) {
       toast.error(getApiError(updateError).message);
     }
@@ -98,7 +106,7 @@ export function MedicalRecordDetailPage() {
   const handleDelete = () => {
     deleteRecord.mutate(recordId, {
       onSuccess: () => {
-        toast.success('Medical record deleted');
+        toast.success(t('medicalRecords.toast.deleted'));
         navigate(`/medical-records?petId=${record?.pet_id ?? ''}`);
       },
       onError: (deleteError) => toast.error(getApiError(deleteError).message),
@@ -110,10 +118,10 @@ export function MedicalRecordDetailPage() {
   if (invalidId) {
     content = (
       <div className="flex flex-col items-center gap-4">
-        <ErrorState message="Invalid record id." />
+        <ErrorState message={t('medicalRecords.detail.invalidId')} />
         <Button variant="outline" onClick={() => navigate('/medical-records')}>
           <ArrowLeft />
-          Back to medical records
+          {t('medicalRecords.detail.backToList')}
         </Button>
       </div>
     );
@@ -126,8 +134,8 @@ export function MedicalRecordDetailPage() {
       <EmptyState
         icon={Stethoscope}
         mascot="cat-sleeping"
-        title="Record not found"
-        description="This medical record may have been removed."
+        title={t('medicalRecords.detail.notFound.title')}
+        description={t('medicalRecords.detail.notFound.description')}
       />
     );
   } else {
@@ -136,8 +144,8 @@ export function MedicalRecordDetailPage() {
         <RecordInfoCard record={record} />
         <Card>
           <CardHeader>
-            <CardTitle>Edit record</CardTitle>
-            <CardDescription>Update the diagnosis, treatment or notes.</CardDescription>
+            <CardTitle>{t('medicalRecords.detail.edit.title')}</CardTitle>
+            <CardDescription>{t('medicalRecords.detail.edit.description')}</CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
             <MedicalRecordForm
@@ -152,20 +160,17 @@ export function MedicalRecordDetailPage() {
           <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-destructive">
-                Delete record
+                {t('medicalRecords.detail.delete.button')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Delete medical record</DialogTitle>
-                <DialogDescription>
-                  This will permanently remove this clinical history entry. This action cannot
-                  be undone.
-                </DialogDescription>
+                <DialogTitle>{t('medicalRecords.detail.delete.title')}</DialogTitle>
+                <DialogDescription>{t('medicalRecords.detail.delete.description')}</DialogDescription>
               </DialogHeader>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-                  Cancel
+                  {t('medicalRecords.common.cancel')}
                 </Button>
                 <Button
                   variant="destructive"
@@ -175,7 +180,7 @@ export function MedicalRecordDetailPage() {
                     handleDelete();
                   }}
                 >
-                  Delete
+                  {t('medicalRecords.common.delete')}
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -187,10 +192,13 @@ export function MedicalRecordDetailPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Medical record details" description="Clinical history entry">
+      <PageHeader
+        title={t('medicalRecords.detail.title')}
+        description={t('medicalRecords.detail.description')}
+      >
         <Button variant="outline" onClick={() => navigate(`/medical-records?petId=${record?.pet_id ?? ''}`)}>
           <ArrowLeft />
-          Back
+          {t('medicalRecords.common.back')}
         </Button>
       </PageHeader>
       {content}

@@ -1,5 +1,6 @@
 import { LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useI18n } from '@/i18n';
 import { useLogout } from '../hooks/useAuth';
 
 /**
@@ -8,6 +9,7 @@ import { useLogout } from '../hooks/useAuth';
  */
 export function LogoutButton() {
   const logoutMutation = useLogout();
+  const { t } = useI18n();
 
   return (
     <Button
@@ -17,7 +19,7 @@ export function LogoutButton() {
       disabled={logoutMutation.isPending}
     >
       <LogOut />
-      Logout
+      {t('common.logout')}
     </Button>
   );
 }

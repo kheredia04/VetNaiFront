@@ -8,10 +8,14 @@ import type { Pet, PetsQueryParams } from '../types/pet.types';
  * callers pick the `data` payload.
  */
 export const petsApi = {
-  /** GET /pet?page=&per_page= -> { data: { data: Pet[], meta } }. */
-  list: ({ page, perPage }: PetsQueryParams) =>
+  /** GET /pet?page=&per_page=&search= -> { data: PaginatedData<Pet> }. */
+  list: ({ page, perPage, search }: PetsQueryParams) =>
     httpClient.get<ApiEnvelope<PaginatedData<Pet>>>('/pet', {
-      params: { page, per_page: perPage },
+      params: {
+        page,
+        per_page: perPage,
+        ...(search ? { search } : {}),
+      },
     }),
   /** GET /pet/{id} -> { data: Pet }. */
   find: (id: number) => httpClient.get<ApiEnvelope<Pet>>(`/pet/${id}`),

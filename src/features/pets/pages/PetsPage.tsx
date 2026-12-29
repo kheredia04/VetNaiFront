@@ -3,10 +3,12 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { MascotNote } from '@/components/shared/MascotNote';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { useDebounce } from '@/hooks/useDebounce';
 import { getApiError } from '@/services/http/errors';
 import { toast } from 'sonner';
 import { useDeletePet, usePets } from '../hooks/usePets';
@@ -18,7 +20,14 @@ const PETS_PER_PAGE = 15;
 export function PetsPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
-  const { data, isPending, error, refetch } = usePets({ page, perPage: PETS_PER_PAGE });
+  const [searchTerm, setSearchTerm] = useState('');
+  const debouncedSearch = useDebounce(searchTerm, 300);
+  const search = debouncedSearch.trim();
+  const { data, isPending, error, refetch } = usePets({
+    page,
+    perPage: PETS_PER_PAGE,
+    search: search || undefined,
+  });
   const deletePet = useDeletePet();
 
   const pets = data?.data ?? [];
@@ -44,13 +53,19 @@ export function PetsPage() {
       <EmptyState
         icon={PawPrint}
         mascot="pashu-thinking"
-        title="No pets yet"
-        description="Register your first pet to start tracking its medical records."
+        title={search ? 'No pets found' : 'No pets yet'}
+        description={
+          search
+            ? 'No patient matches your search.'
+            : 'Register your first pet to start tracking its medical records.'
+        }
       >
-        <Button onClick={() => navigate('/pets/new')}>
-          <Plus />
-          New pet
-        </Button>
+        {!search && (
+          <Button onClick={() => navigate('/pets/new')}>
+            <Plus />
+            New pet
+          </Button>
+        )}
       </EmptyState>
     );
   } else {
@@ -99,6 +114,17 @@ export function PetsPage() {
         companionPose="cat-happy"
         title="Your patients, in good company"
         description="Every pet record with its history, vaccines and grooming in one place."
+      />
+      <Input
+        type="search"
+        value={searchTerm}
+        onChange={(event) => {
+          setSearchTerm(event.target.value);
+          setPage(1);
+        }}
+        placeholder="Search by name, breed, microchip or owner…"
+        className="w-full sm:max-w-sm"
+        aria-label="Search pets"
       />
       {content}
     </div>

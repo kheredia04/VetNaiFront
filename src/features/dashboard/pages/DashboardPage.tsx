@@ -2,6 +2,7 @@ import {
   Building2,
   CalendarClock,
   CalendarDays,
+  CheckCircle2,
   CircleAlert,
   DollarSign,
   PawPrint,
@@ -28,7 +29,7 @@ import { usePets } from '@/features/pets/hooks/usePets';
 import { cn } from '@/lib/utils';
 import { getApiError } from '@/services/http/errors';
 import { useDashboardStats } from '../hooks/useDashboardStats';
-import type { DashboardStats } from '../types/dashboard.types';
+import type { DashboardStats, RecentPatient } from '../types/dashboard.types';
 
 const currencyFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -368,53 +369,96 @@ function NewPatientsCard({ stats }: { stats: DashboardStats }) {
   );
 }
 
-function RecentPatientsCard() {
+function TreatmentsCompletedCard({
+  byStatus,
+}: {
+  byStatus: DashboardStats['appointments_by_status'];
+}) {
+  const completed = byStatus.completed ?? 0;
+  const total =
+    (byStatus.scheduled ?? 0) +
+    (byStatus.waiting ?? 0) +
+    completed +
+    (byStatus.cancelled ?? 0);
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (percent / 100) * circumference;
+
+  return (
+    <Card className="flex flex-col">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <CheckCircle2 className="size-4 text-primary" />
+          Treatments completed
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="flex flex-1 flex-col items-center justify-center gap-2">
+        <div className="relative size-28">
+          <svg
+            viewBox="0 0 100 100"
+            className="size-full -rotate-90"
+            role="img"
+            aria-label={`${percent}% of appointments completed`}
+          >
+            <circle cx="50" cy="50" r={radius} fill="none" strokeWidth="10" className="stroke-muted" />
+            <circle
+              cx="50"
+              cy="50"
+              r={radius}
+              fill="none"
+              strokeWidth="10"
+              strokeLinecap="round"
+              className="stroke-primary transition-all"
+              strokeDasharray={circumference}
+              strokeDashoffset={offset}
+            />
+          </svg>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="font-heading text-xl font-bold">{percent}%</span>
+          </div>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          {completed} of {total} appointments completed
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+function RecentPatientsCard({ patients }: { patients: RecentPatient[] }) {
   const navigate = useNavigate();
-  const { data, isPending, isError } = usePets({ page: 1, perPage: 5 });
-  const pets = data?.data ?? [];
 
   return (
     <Card className="flex flex-col">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <Users className="size-4 text-primary" />
-          Patients
+          Recent patients
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
-        {isPending && (
-          <div className="flex flex-col gap-2">
-            {Array.from({ length: 4 }, (_, index) => (
-              <Skeleton key={index} className="h-9 w-full" />
-            ))}
-          </div>
-        )}
-        {!isPending && isError && (
-          <p className="text-sm text-muted-foreground">Could not load patients.</p>
-        )}
-        {!isPending && !isError && pets.length === 0 && (
+        {patients.length === 0 && (
           <p className="text-sm text-muted-foreground">No patients registered yet.</p>
         )}
-        {!isPending &&
-          !isError &&
-          pets.map((pet) => (
-            <button
-              key={pet.id}
-              type="button"
-              onClick={() => navigate(`/pets/${pet.id}`)}
-              className="flex w-full items-center gap-2 rounded-lg px-1 py-1.5 text-left transition-colors hover:bg-muted/60"
-            >
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <PawPrint className="size-4" />
+        {patients.map((pet) => (
+          <button
+            key={pet.id}
+            type="button"
+            onClick={() => navigate(`/pets/${pet.id}`)}
+            className="flex w-full items-center gap-2 rounded-lg px-1 py-1.5 text-left transition-colors hover:bg-muted/60"
+          >
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <PawPrint className="size-4" />
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate text-sm font-medium">{pet.name}</span>
+              <span className="truncate text-xs text-muted-foreground">
+                {pet.breed ?? 'No breed'}
               </span>
-              <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-medium">{pet.name}</span>
-                <span className="truncate text-xs text-muted-foreground">
-                  {pet.breed ?? 'No breed'}
-                </span>
-              </span>
-            </button>
-          ))}
+            </span>
+          </button>
+        ))}
         <Button variant="ghost" size="sm" className="mt-1 w-fit" onClick={() => navigate('/pets')}>
           View all patients
         </Button>
@@ -432,7 +476,7 @@ export function DashboardPage() {
   const clinic = useAuthStore((state) => state.clinic);
   const date = toISODate(new Date());
   const { data: stats, isPending, isFetching, error, refetch } = useDashboardStats();
-  const { data: petsPage, isPending: petsPending } = usePets({ page: 1, perPage: 5 });
+  const { data: petsPage, isPending: petsPending } = usePets({ page: 1, perPage: 1 });
 
   let content: ReactNode;
 
@@ -479,10 +523,11 @@ export function DashboardPage() {
           <TodayAgenda date={date} />
           <AppointmentsChart appointmentsPerDay={stats.appointments_per_day} />
         </div>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <TreatmentsCompletedCard byStatus={stats.appointments_by_status} />
           <UpcomingCard stats={stats} />
           <NewPatientsCard stats={stats} />
-          <RecentPatientsCard />
+          <RecentPatientsCard patients={stats.recent_patients} />
         </div>
       </>
     );

@@ -8,6 +8,7 @@ import {
   PawPrint,
   Stethoscope,
   Sun,
+  Syringe,
   Users,
 } from 'lucide-react';
 import { NavLink, Outlet } from 'react-router-dom';
@@ -35,6 +36,7 @@ const NAV_ITEMS = [
   { to: '/owners', label: 'Owners', icon: Briefcase },
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
   { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
+  { to: '/vaccinations', label: 'Vaccinations', icon: Syringe },
 ] as const;
 
 function getInitials(name: string): string {

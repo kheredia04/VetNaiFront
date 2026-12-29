@@ -123,11 +123,24 @@ function StatsError({ message, isRetrying, onRetry }: StatsErrorProps) {
   );
 }
 
+/** Decorative paw print for the hero background. */
+function PawDecor({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className={className} fill="currentColor">
+      <ellipse cx="32" cy="42" rx="15" ry="12" />
+      <circle cx="13" cy="27" r="7" />
+      <circle cx="26" cy="15" r="7" />
+      <circle cx="40" cy="15" r="7" />
+      <circle cx="52" cy="27" r="7" />
+    </svg>
+  );
+}
+
 function Hero({ name }: { name: string }) {
   const navigate = useNavigate();
 
   return (
-    <section className="relative h-[112px] sm:h-[124px]">
+    <section className="relative h-[124px] sm:h-[136px]">
       {/* Banner surface (clipped) so the mascots can poke above it. */}
       <div
         aria-hidden="true"
@@ -135,15 +148,25 @@ function Hero({ name }: { name: string }) {
       >
         <div className="absolute -top-10 right-24 size-40 rounded-full bg-sky-200/40 blur-2xl" />
         <div className="absolute right-2 -bottom-12 size-40 rounded-full bg-sky-200/50 blur-2xl" />
+        <PawDecor className="absolute top-5 left-[38%] hidden size-7 rotate-[-18deg] text-sky-400/35 sm:block" />
+        <PawDecor className="absolute top-8 right-10 size-8 rotate-[16deg] text-sky-400/35" />
+        <PawDecor className="absolute bottom-3 left-1/2 hidden size-6 rotate-[10deg] text-sky-400/25 md:block" />
       </div>
 
-      {/* Mascots poking above the banner, bottom aligned. */}
-      <img
-        src="/assets/images/vetyx-pets.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[150px] bottom-0 hidden h-[calc(100%+30px)] w-auto object-contain object-bottom select-none drop-shadow-md lg:block"
-      />
+      {/* Mascots: larger, bottom aligned, wrapped by a banner-colored
+       * rounded shape behind their bodies while their heads poke above. */}
+      <div className="pointer-events-none absolute right-[170px] bottom-0 hidden h-[calc(100%+58px)] items-end lg:flex">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-[-22px] top-[34px] bottom-[-2px] rounded-t-[999px] rounded-b-2xl bg-sky-200/50"
+        />
+        <img
+          src="/assets/images/vetyx-pets.png"
+          alt=""
+          aria-hidden="true"
+          className="relative h-full w-auto max-w-none object-contain object-bottom select-none drop-shadow-md"
+        />
+      </div>
 
       <div className="relative z-10 flex h-full items-center justify-between gap-4 px-4 sm:px-7">
         <div className="flex min-w-0 items-center gap-3 sm:gap-5">

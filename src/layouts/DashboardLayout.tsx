@@ -6,6 +6,7 @@ import {
   Menu,
   Moon,
   PawPrint,
+  Stethoscope,
   Sun,
   Users,
 } from 'lucide-react';
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
   { to: '/clinics', label: 'Clinics', icon: Building2 },
   { to: '/owners', label: 'Owners', icon: Briefcase },
   { to: '/appointments', label: 'Appointments', icon: CalendarDays },
+  { to: '/medical-records', label: 'Medical records', icon: Stethoscope },
 ] as const;
 
 function getInitials(name: string): string {

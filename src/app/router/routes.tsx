@@ -16,6 +16,9 @@ import { OwnersPage } from '@/features/owners/pages/OwnersPage';
 import { AppointmentCreatePage } from '@/features/appointments/pages/AppointmentCreatePage';
 import { AppointmentDetailPage } from '@/features/appointments/pages/AppointmentDetailPage';
 import { AppointmentsPage } from '@/features/appointments/pages/AppointmentsPage';
+import { MedicalRecordCreatePage } from '@/features/medical-records/pages/MedicalRecordCreatePage';
+import { MedicalRecordDetailPage } from '@/features/medical-records/pages/MedicalRecordDetailPage';
+import { MedicalRecordsPage } from '@/features/medical-records/pages/MedicalRecordsPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
@@ -53,6 +56,9 @@ export const routes: RouteObject[] = [
           { path: '/appointments', element: <AppointmentsPage /> },
           { path: '/appointments/new', element: <AppointmentCreatePage /> },
           { path: '/appointments/:id', element: <AppointmentDetailPage /> },
+          { path: '/medical-records', element: <MedicalRecordsPage /> },
+          { path: '/medical-records/new', element: <MedicalRecordCreatePage /> },
+          { path: '/medical-records/:id', element: <MedicalRecordDetailPage /> },
         ],
       },
     ],

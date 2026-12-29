@@ -10,7 +10,7 @@ describe('PashuVet brand defaults', () => {
   it('uses the PashuVet product name', () => {
     expect(APP_NAME).toBe('PashuVet');
     expect(whitelabelConfig.default.name).toBe('PashuVet');
-    expect(whitelabelConfig.default.welcomeText).toBe('Welcome to PashuVet');
+    expect(whitelabelConfig.default.welcomeText).toBe('Tu aliado en el cuidado veterinario');
   });
 
   it('uses the official palette: sky-500 primary, amber-500 secondary', () => {
@@ -19,6 +19,6 @@ describe('PashuVet brand defaults', () => {
   });
 
   it('points at the PashuVet brand mark asset', () => {
-    expect(whitelabelConfig.default.logo).toBe('/assets/images/pashuvet-icon.svg');
+    expect(whitelabelConfig.default.logo).toBe('/assets/images/pashuvet-icon.png');
   });
 });

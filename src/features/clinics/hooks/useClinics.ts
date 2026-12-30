@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TableListParams } from '@/lib/tableParams';
 import { clinicsApi } from '../api/clinicsApi';
 import type { ClinicFormValues, ClinicUpdateFormValues } from '../schemas/clinic.schema';
 
@@ -9,6 +10,17 @@ export function useClinics() {
     queryFn: async () => {
       const response = await clinicsApi.list();
       return response.data ?? [];
+    },
+  });
+}
+
+/** Paginated clinics table query (server search/sort/filters). */
+export function useClinicsTable(params: TableListParams) {
+  return useQuery({
+    queryKey: ['clinics', 'table', JSON.stringify(params)],
+    queryFn: async () => {
+      const response = await clinicsApi.listTable(params);
+      return response.data;
     },
   });
 }

@@ -37,6 +37,7 @@ export const translations = {
     'nav.schedules': 'Schedules',
     'nav.slots': 'Slots',
     'nav.notifications': 'Notifications',
+  'nav.access': 'Access',
 
     'shell.search.placeholder': 'Search patients…',
     'shell.search.aria': 'Search patients',
@@ -175,6 +176,7 @@ export const translations = {
     'nav.schedules': 'Horarios',
     'nav.slots': 'Cupos',
     'nav.notifications': 'Recordatorios',
+  'nav.access': 'Accesos',
 
     'shell.search.placeholder': 'Buscar pacientes…',
     'shell.search.aria': 'Buscar pacientes',

@@ -7,11 +7,11 @@ import type {
 import type { MedicalRecordsQueryParams } from '../types/medical-record.types';
 
 /** Paginated medical records of one pet. Disabled for invalid ids. */
-export function usePetMedicalRecords(petId: number, { page, perPage }: MedicalRecordsQueryParams) {
+export function usePetMedicalRecords(petId: number, params: MedicalRecordsQueryParams) {
   return useQuery({
-    queryKey: ['medical-records', petId, page, perPage],
+    queryKey: ['medical-records', petId, JSON.stringify(params)],
     queryFn: async () => {
-      const response = await medicalRecordsApi.listByPet(petId, { page, perPage });
+      const response = await medicalRecordsApi.listByPet(petId, params);
       return response.data;
     },
     enabled: petId > 0,

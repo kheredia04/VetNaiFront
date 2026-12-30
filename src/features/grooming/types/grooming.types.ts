@@ -18,4 +18,8 @@ export interface GroomingService {
 export interface GroomingServicesQueryParams {
   page: number;
   perPage: number;
+  search?: string;
+  sortBy?: string;
+  sortDirection?: 'asc' | 'desc';
+  filters?: Record<string, string>;
 }

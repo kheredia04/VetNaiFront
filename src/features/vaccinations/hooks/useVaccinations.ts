@@ -4,14 +4,11 @@ import type { VaccinationFormValues } from '../schemas/vaccination.schema';
 import type { VaccinationsQueryParams } from '../types/vaccination.types';
 
 /** Paginated vaccinations of one pet. Disabled for invalid ids. */
-export function usePetVaccinations(
-  petId: number,
-  { page, perPage }: VaccinationsQueryParams,
-) {
+export function usePetVaccinations(petId: number, params: VaccinationsQueryParams) {
   return useQuery({
-    queryKey: ['vaccinations', petId, page, perPage],
+    queryKey: ['vaccinations', petId, JSON.stringify(params)],
     queryFn: async () => {
-      const response = await vaccinationsApi.listByPet(petId, { page, perPage });
+      const response = await vaccinationsApi.listByPet(petId, params);
       return response.data;
     },
     enabled: petId > 0,

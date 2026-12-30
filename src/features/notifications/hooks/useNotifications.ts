@@ -4,11 +4,11 @@ import { notificationsApi } from '../api/notificationsApi';
 import type { NotificationsQueryParams } from '../types/notification.types';
 
 /** Paginated notifications of the authenticated user, newest first. */
-export function useNotifications({ page, perPage }: NotificationsQueryParams) {
+export function useNotifications(params: NotificationsQueryParams) {
   return useQuery({
-    queryKey: ['notifications', page, perPage],
+    queryKey: ['notifications', 'list', JSON.stringify(params)],
     queryFn: async () => {
-      const response = await notificationsApi.list({ page, perPage });
+      const response = await notificationsApi.list(params);
       return response.data;
     },
   });

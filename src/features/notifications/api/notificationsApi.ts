@@ -1,4 +1,5 @@
 import { httpClient } from '@/services/http/client';
+import { toTableQueryParams } from '@/lib/tableParams';
 import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type {
   AppNotification,
@@ -11,9 +12,9 @@ import type {
  */
 export const notificationsApi = {
   /** GET /notifications -> { data: PaginatedData<AppNotification> }. */
-  list: ({ page, perPage }: NotificationsQueryParams) =>
+  list: ({ page, perPage, search, sortBy, sortDirection, filters }: NotificationsQueryParams) =>
     httpClient.get<ApiEnvelope<PaginatedData<AppNotification>>>('/notifications', {
-      params: { page, per_page: perPage },
+      params: toTableQueryParams({ page, perPage, search, sortBy, sortDirection, filters }),
     }),
   /** PATCH /notifications/{id}/read -> { data: AppNotification }. */
   markAsRead: (id: string) =>

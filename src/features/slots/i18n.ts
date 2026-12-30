@@ -10,6 +10,11 @@ registerMessages('en', {
   'slots.filter.allSpecialties': 'All specialties',
   'slots.filter.byDate': 'Filter by date',
   'slots.filter.clearDate': 'Clear date',
+  'slots.filter.dateFrom': 'From date',
+  'slots.filter.dateTo': 'To date',
+  'slots.filter.specialtyChip': 'Specialty: {value}',
+  'slots.filter.dateFromChip': 'From: {value}',
+  'slots.filter.dateToChip': 'To: {value}',
 
   'slots.empty.title': 'No slots',
   'slots.empty.description': 'Create a daily capacity slot for a specialty.',
@@ -77,6 +82,11 @@ registerMessages('es', {
   'slots.filter.allSpecialties': 'Todas las especialidades',
   'slots.filter.byDate': 'Filtrar por fecha',
   'slots.filter.clearDate': 'Limpiar fecha',
+  'slots.filter.dateFrom': 'Desde',
+  'slots.filter.dateTo': 'Hasta',
+  'slots.filter.specialtyChip': 'Especialidad: {value}',
+  'slots.filter.dateFromChip': 'Desde: {value}',
+  'slots.filter.dateToChip': 'Hasta: {value}',
 
   'slots.empty.title': 'No hay cupos',
   'slots.empty.description': 'Crea un cupo de capacidad diaria para una especialidad.',

@@ -21,4 +21,8 @@ export interface AppNotification {
 export interface NotificationsQueryParams {
   page: number;
   perPage: number;
+  search?: string;
+  sortBy?: string;
+  sortDirection?: 'asc' | 'desc';
+  filters?: Record<string, string>;
 }

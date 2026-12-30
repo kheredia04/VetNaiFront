@@ -4,14 +4,11 @@ import type { GroomingFormValues } from '../schemas/grooming.schema';
 import type { GroomingServicesQueryParams } from '../types/grooming.types';
 
 /** Paginated grooming services of one pet. Disabled for invalid ids. */
-export function usePetGroomingServices(
-  petId: number,
-  { page, perPage }: GroomingServicesQueryParams,
-) {
+export function usePetGroomingServices(petId: number, params: GroomingServicesQueryParams) {
   return useQuery({
-    queryKey: ['grooming-services', petId, page, perPage],
+    queryKey: ['grooming-services', petId, JSON.stringify(params)],
     queryFn: async () => {
-      const response = await groomingApi.listByPet(petId, { page, perPage });
+      const response = await groomingApi.listByPet(petId, params);
       return response.data;
     },
     enabled: petId > 0,

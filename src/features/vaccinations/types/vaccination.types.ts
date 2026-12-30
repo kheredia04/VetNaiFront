@@ -22,4 +22,8 @@ export interface Vaccination {
 export interface VaccinationsQueryParams {
   page: number;
   perPage: number;
+  search?: string;
+  sortBy?: string;
+  sortDirection?: 'asc' | 'desc';
+  filters?: Record<string, string>;
 }

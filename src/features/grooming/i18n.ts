@@ -24,6 +24,15 @@ registerMessages('en', {
 
   'grooming.table.actions': 'Actions',
   'grooming.table.viewAria': 'View grooming service {id}',
+  'grooming.filter.dateFrom': 'From date',
+  'grooming.filter.dateTo': 'To date',
+  'grooming.filter.dateFromChip': 'From: {value}',
+  'grooming.filter.dateToChip': 'To: {value}',
+  'grooming.filter.priceMin': 'Min price',
+  'grooming.filter.priceMax': 'Max price',
+  'grooming.filter.priceMinChip': 'Min price: {value}',
+  'grooming.filter.priceMaxChip': 'Max price: {value}',
+  'grooming.searchPlaceholder': 'Search by service type…',
   'grooming.table.deleteAria': 'Delete grooming service {id}',
   'grooming.table.deleteDescription':
     'This will permanently remove the grooming service #{id} of this pet. This action cannot be undone.',
@@ -84,6 +93,15 @@ registerMessages('es', {
   'grooming.field.created': 'Creado',
 
   'grooming.table.actions': 'Acciones',
+  'grooming.filter.dateFrom': 'Desde',
+  'grooming.filter.dateTo': 'Hasta',
+  'grooming.filter.dateFromChip': 'Desde: {value}',
+  'grooming.filter.dateToChip': 'Hasta: {value}',
+  'grooming.filter.priceMin': 'Precio mínimo',
+  'grooming.filter.priceMax': 'Precio máximo',
+  'grooming.filter.priceMinChip': 'Precio mín: {value}',
+  'grooming.filter.priceMaxChip': 'Precio máx: {value}',
+  'grooming.searchPlaceholder': 'Buscar por tipo de servicio…',
   'grooming.table.viewAria': 'Ver servicio de estética {id}',
   'grooming.table.deleteAria': 'Eliminar servicio de estética {id}',
   'grooming.table.deleteDescription':

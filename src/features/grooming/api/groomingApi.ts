@@ -1,4 +1,5 @@
 import { httpClient } from '@/services/http/client';
+import { toTableQueryParams } from '@/lib/tableParams';
 import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type { Pet } from '@/features/pets/types/pet.types';
 import type { GroomingFormValues } from '../schemas/grooming.schema';
@@ -12,10 +13,10 @@ import type { GroomingService, GroomingServicesQueryParams } from '../types/groo
  */
 export const groomingApi = {
   /** GET /grooming-service/pets/{petId} -> { data: PaginatedData<GroomingService> }. */
-  listByPet: (petId: number, { page, perPage }: GroomingServicesQueryParams) =>
+  listByPet: (petId: number, params: GroomingServicesQueryParams) =>
     httpClient.get<ApiEnvelope<PaginatedData<GroomingService>>>(
       `/grooming-service/pets/${petId}`,
-      { params: { page, per_page: perPage } },
+      { params: toTableQueryParams(params) },
     ),
   /** POST /grooming-service/pets/{petId} -> { data: GroomingService, message } (201). */
   create: (petId: number, payload: GroomingFormValues) =>

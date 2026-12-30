@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Navigate, type RouteObject } from 'react-router-dom';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
@@ -32,9 +33,17 @@ import { SlotCreatePage } from '@/features/slots/pages/SlotCreatePage';
 import { SlotDetailPage } from '@/features/slots/pages/SlotDetailPage';
 import { SlotsPage } from '@/features/slots/pages/SlotsPage';
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
+import { AccessPage } from '@/features/access/pages/AccessPage';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
 import { GuestRoute } from './guards/GuestRoute';
+import { PermissionRoute } from './guards/PermissionRoute';
 import { ProtectedRoute } from './guards/ProtectedRoute';
+import { RoleRoute } from './guards/RoleRoute';
+
+/** Wraps an element with the menu-permission guard of its module. */
+const guard = (permission: string, element: ReactNode) => (
+  <PermissionRoute permission={permission}>{element}</PermissionRoute>
+);
 
 export const routes: RouteObject[] = [
   {
@@ -54,37 +63,87 @@ export const routes: RouteObject[] = [
             element: <Navigate to="/dashboard" replace />,
           },
           { path: '/dashboard', element: <DashboardPage /> },
-          { path: '/clients', element: <ClientsPage /> },
-          { path: '/clients/new', element: <ClientCreatePage /> },
-          { path: '/clients/:id', element: <ClientDetailPage /> },
-          { path: '/pets', element: <PetsPage /> },
-          { path: '/pets/new', element: <PetCreatePage /> },
-          { path: '/pets/:id', element: <PetDetailPage /> },
-          { path: '/clinics', element: <ClinicsPage /> },
-          { path: '/clinics/new', element: <ClinicCreatePage /> },
-          { path: '/clinics/:id', element: <ClinicDetailPage /> },
-          { path: '/owners', element: <OwnersPage /> },
-          { path: '/owners/new', element: <OwnerCreatePage /> },
-          { path: '/owners/:id', element: <OwnerDetailPage /> },
-          { path: '/appointments', element: <AppointmentsPage /> },
-          { path: '/appointments/new', element: <AppointmentCreatePage /> },
-          { path: '/appointments/:id', element: <AppointmentDetailPage /> },
-          { path: '/medical-records', element: <MedicalRecordsPage /> },
-          { path: '/medical-records/new', element: <MedicalRecordCreatePage /> },
-          { path: '/medical-records/:id', element: <MedicalRecordDetailPage /> },
-          { path: '/vaccinations', element: <VaccinationsPage /> },
-          { path: '/vaccinations/new', element: <VaccinationCreatePage /> },
-          { path: '/vaccinations/:id', element: <VaccinationDetailPage /> },
-          { path: '/grooming', element: <GroomingPage /> },
-          { path: '/grooming/new', element: <GroomingCreatePage /> },
-          { path: '/grooming/:serviceId/pets/:petId', element: <GroomingDetailPage /> },
-          { path: '/schedules', element: <SchedulesPage /> },
-          { path: '/schedules/new', element: <ScheduleCreatePage /> },
-          { path: '/schedules/:id', element: <ScheduleDetailPage /> },
-          { path: '/slots', element: <SlotsPage /> },
-          { path: '/slots/new', element: <SlotCreatePage /> },
-          { path: '/slots/:id', element: <SlotDetailPage /> },
-          { path: '/notifications', element: <NotificationsPage /> },
+          { path: '/clients', element: guard('menu.clients', <ClientsPage />) },
+          { path: '/clients/new', element: guard('menu.clients', <ClientCreatePage />) },
+          { path: '/clients/:id', element: guard('menu.clients', <ClientDetailPage />) },
+          { path: '/pets', element: guard('menu.pets', <PetsPage />) },
+          { path: '/pets/new', element: guard('menu.pets', <PetCreatePage />) },
+          { path: '/pets/:id', element: guard('menu.pets', <PetDetailPage />) },
+          { path: '/clinics', element: guard('menu.clinics', <ClinicsPage />) },
+          { path: '/clinics/new', element: guard('menu.clinics', <ClinicCreatePage />) },
+          { path: '/clinics/:id', element: guard('menu.clinics', <ClinicDetailPage />) },
+          { path: '/owners', element: guard('menu.owners', <OwnersPage />) },
+          { path: '/owners/new', element: guard('menu.owners', <OwnerCreatePage />) },
+          { path: '/owners/:id', element: guard('menu.owners', <OwnerDetailPage />) },
+          {
+            path: '/appointments',
+            element: guard('menu.appointments', <AppointmentsPage />),
+          },
+          {
+            path: '/appointments/new',
+            element: guard('menu.appointments', <AppointmentCreatePage />),
+          },
+          {
+            path: '/appointments/:id',
+            element: guard('menu.appointments', <AppointmentDetailPage />),
+          },
+          {
+            path: '/medical-records',
+            element: guard('menu.medical-records', <MedicalRecordsPage />),
+          },
+          {
+            path: '/medical-records/new',
+            element: guard('menu.medical-records', <MedicalRecordCreatePage />),
+          },
+          {
+            path: '/medical-records/:id',
+            element: guard('menu.medical-records', <MedicalRecordDetailPage />),
+          },
+          {
+            path: '/vaccinations',
+            element: guard('menu.vaccinations', <VaccinationsPage />),
+          },
+          {
+            path: '/vaccinations/new',
+            element: guard('menu.vaccinations', <VaccinationCreatePage />),
+          },
+          {
+            path: '/vaccinations/:id',
+            element: guard('menu.vaccinations', <VaccinationDetailPage />),
+          },
+          { path: '/grooming', element: guard('menu.grooming', <GroomingPage />) },
+          {
+            path: '/grooming/new',
+            element: guard('menu.grooming', <GroomingCreatePage />),
+          },
+          {
+            path: '/grooming/:serviceId/pets/:petId',
+            element: guard('menu.grooming', <GroomingDetailPage />),
+          },
+          { path: '/schedules', element: guard('menu.schedules', <SchedulesPage />) },
+          {
+            path: '/schedules/new',
+            element: guard('menu.schedules', <ScheduleCreatePage />),
+          },
+          {
+            path: '/schedules/:id',
+            element: guard('menu.schedules', <ScheduleDetailPage />),
+          },
+          { path: '/slots', element: guard('menu.slots', <SlotsPage />) },
+          { path: '/slots/new', element: guard('menu.slots', <SlotCreatePage />) },
+          { path: '/slots/:id', element: guard('menu.slots', <SlotDetailPage />) },
+          {
+            path: '/notifications',
+            element: guard('menu.notifications', <NotificationsPage />),
+          },
+          {
+            path: '/access',
+            element: (
+              <RoleRoute roles={['super_admin', 'owner']}>
+                <AccessPage />
+              </RoleRoute>
+            ),
+          },
         ],
       },
     ],

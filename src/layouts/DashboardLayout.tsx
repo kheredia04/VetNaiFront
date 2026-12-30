@@ -15,6 +15,7 @@ import {
   PawPrint,
   Scissors,
   Search,
+  ShieldCheck,
   Stethoscope,
   Sun,
   Syringe,
@@ -44,29 +45,60 @@ import {
 } from '@/components/ui/select';
 import { LanguageSwitcher } from '@/components/shared/LanguageSwitcher';
 import { BRAND_TAGLINE } from '@/config/app.config';
-import { clinics as fetchClinics } from '@/features/auth/api/authApi';
+import { clinics as fetchClinics, profile as fetchProfile } from '@/features/auth/api/authApi';
 import { LogoutButton } from '@/features/auth/components/LogoutButton';
 import { useAuthStore } from '@/features/auth/store/authStore';
 import { useUnreadNotificationsCount } from '@/features/notifications/hooks/useNotifications';
+import { usePermissions } from '@/hooks/usePermissions';
 import { useI18n } from '@/i18n';
 import type { TranslationKey } from '@/i18n/translations';
 import { cn } from '@/lib/utils';
 import { useTenantStore } from '@/stores/tenantStore';
 import { useUiStore } from '@/stores/uiStore';
 
-const NAV_ITEMS: { to: string; key: TranslationKey; icon: typeof LayoutDashboard }[] = [
-  { to: '/dashboard', key: 'nav.dashboard', icon: LayoutDashboard },
-  { to: '/clients', key: 'nav.clients', icon: Users },
-  { to: '/pets', key: 'nav.pets', icon: PawPrint },
-  { to: '/clinics', key: 'nav.clinics', icon: Building2 },
-  { to: '/owners', key: 'nav.owners', icon: Briefcase },
-  { to: '/appointments', key: 'nav.appointments', icon: CalendarDays },
-  { to: '/medical-records', key: 'nav.medical-records', icon: Stethoscope },
-  { to: '/vaccinations', key: 'nav.vaccinations', icon: Syringe },
-  { to: '/grooming', key: 'nav.grooming', icon: Scissors },
-  { to: '/schedules', key: 'nav.schedules', icon: CalendarClock },
-  { to: '/slots', key: 'nav.slots', icon: Clock },
-  { to: '/notifications', key: 'nav.notifications', icon: Bell },
+const NAV_ITEMS: {
+  to: string;
+  key: TranslationKey;
+  icon: typeof LayoutDashboard;
+  permission: string;
+}[] = [
+  { to: '/dashboard', key: 'nav.dashboard', icon: LayoutDashboard, permission: 'menu.dashboard' },
+  { to: '/clients', key: 'nav.clients', icon: Users, permission: 'menu.clients' },
+  { to: '/pets', key: 'nav.pets', icon: PawPrint, permission: 'menu.pets' },
+  { to: '/clinics', key: 'nav.clinics', icon: Building2, permission: 'menu.clinics' },
+  { to: '/owners', key: 'nav.owners', icon: Briefcase, permission: 'menu.owners' },
+  {
+    to: '/appointments',
+    key: 'nav.appointments',
+    icon: CalendarDays,
+    permission: 'menu.appointments',
+  },
+  {
+    to: '/medical-records',
+    key: 'nav.medical-records',
+    icon: Stethoscope,
+    permission: 'menu.medical-records',
+  },
+  {
+    to: '/vaccinations',
+    key: 'nav.vaccinations',
+    icon: Syringe,
+    permission: 'menu.vaccinations',
+  },
+  { to: '/grooming', key: 'nav.grooming', icon: Scissors, permission: 'menu.grooming' },
+  {
+    to: '/schedules',
+    key: 'nav.schedules',
+    icon: CalendarClock,
+    permission: 'menu.schedules',
+  },
+  { to: '/slots', key: 'nav.slots', icon: Clock, permission: 'menu.slots' },
+  {
+    to: '/notifications',
+    key: 'nav.notifications',
+    icon: Bell,
+    permission: 'menu.notifications',
+  },
 ];
 
 /** Decorative cat paw print for the sidebar background. */
@@ -121,7 +153,9 @@ export function DashboardLayout() {
   const setClinics = useAuthStore((state) => state.setClinics);
   const setActiveClinic = useAuthStore((state) => state.setActiveClinic);
   const user = useAuthStore((state) => state.user);
+  const setUser = useAuthStore((state) => state.setUser);
   const token = useAuthStore((state) => state.token);
+  const { can, hasAnyRole } = usePermissions();
   const setCurrentClinic = useTenantStore((state) => state.setCurrentClinic);
   const theme = useUiStore((state) => state.theme);
   const setTheme = useUiStore((state) => state.setTheme);
@@ -147,6 +181,28 @@ export function DashboardLayout() {
       setClinics(clinicsQuery.data);
     }
   }, [clinicsQuery.data, setClinics]);
+
+  // Refresh the session user (roles + effective menu permissions) so
+  // access changes take effect without logging out.
+  const profileQuery = useQuery({
+    queryKey: ['auth', 'profile'],
+    queryFn: async () => (await fetchProfile()).data,
+    enabled: Boolean(token),
+    staleTime: 30_000,
+  });
+
+  useEffect(() => {
+    if (profileQuery.data) {
+      setUser(profileQuery.data);
+    }
+  }, [profileQuery.data, setUser]);
+
+  const navItems: { to: string; key: TranslationKey; icon: typeof LayoutDashboard }[] = [
+    ...NAV_ITEMS.filter((item) => can(item.permission)),
+    ...(hasAnyRole(['super_admin', 'owner'])
+      ? [{ to: '/access', key: 'nav.access' as TranslationKey, icon: ShieldCheck }]
+      : []),
+  ];
 
   // Keep the white-label brand in sync with the persisted active clinic.
   useEffect(() => {
@@ -235,7 +291,7 @@ export function DashboardLayout() {
         </div>
 
         <nav className="relative z-10 flex flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const Icon = item.icon;
             const label = t(item.key);
             return (

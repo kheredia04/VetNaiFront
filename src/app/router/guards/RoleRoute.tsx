@@ -1,22 +1,24 @@
+import type { ReactNode } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { HOME_PATH } from '@/config/app.config';
-import { useAuthStore } from '@/features/auth/store/authStore';
+import { usePermissions } from '@/hooks/usePermissions';
 
 interface RoleRouteProps {
   roles: string[];
+  /** Optional element to render; when omitted behaves as a layout route. */
+  children?: ReactNode;
 }
 
 /**
- * Restricts a route subtree to authenticated users that hold at least one
- * of the allowed roles.
+ * Restricts a route (or route subtree) to authenticated users that hold at
+ * least one of the allowed roles.
  */
-export function RoleRoute({ roles }: RoleRouteProps) {
-  const user = useAuthStore((state) => state.user);
-  const hasRole = user?.roles.some((role) => roles.includes(role.name)) ?? false;
+export function RoleRoute({ roles, children }: RoleRouteProps) {
+  const { hasAnyRole } = usePermissions();
 
-  if (!hasRole) {
+  if (!hasAnyRole(roles)) {
     return <Navigate to={HOME_PATH} replace />;
   }
 
-  return <Outlet />;
+  return children ? <>{children}</> : <Outlet />;
 }

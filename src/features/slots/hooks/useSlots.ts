@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TableListParams } from '@/lib/tableParams';
 import { slotsApi } from '../api/slotsApi';
 import type { SlotFormValues } from '../schemas/slot.schema';
 import type { SlotsFilters } from '../types/slot.types';
@@ -9,6 +10,17 @@ export function useSlots({ clinicSpecialtyId, date }: SlotsFilters = {}) {
     queryKey: ['slots', clinicSpecialtyId ?? 'all', date ?? 'all'],
     queryFn: async () => {
       const response = await slotsApi.list({ clinicSpecialtyId, date });
+      return response.data;
+    },
+  });
+}
+
+/** Paginated slots table query (server sort/filters/pagination). */
+export function useSlotsTable(params: TableListParams) {
+  return useQuery({
+    queryKey: ['slots', 'table', JSON.stringify(params)],
+    queryFn: async () => {
+      const response = await slotsApi.listTable(params);
       return response.data;
     },
   });

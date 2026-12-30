@@ -16,6 +16,14 @@ registerMessages('en', {
   'notifications.action.markAsRead': 'Mark as read',
   'notifications.toast.markedAsRead': 'Notification marked as read',
   'notifications.type.appointmentReminder': 'Appointment reminder',
+  'notifications.field.type': 'Type',
+  'notifications.field.message': 'Message',
+  'notifications.field.status': 'Status',
+  'notifications.field.createdAt': 'Date',
+  'notifications.table.actions': 'Actions',
+  'notifications.filter.allStatuses': 'All',
+  'notifications.filter.statusChip': 'Status: {value}',
+  'notifications.action.markAsReadAria': 'Mark {label} as read',
   'notifications.type.vaccinationReminder': 'Vaccination reminder',
 });
 
@@ -35,5 +43,13 @@ registerMessages('es', {
   'notifications.action.markAsRead': 'Marcar como leída',
   'notifications.toast.markedAsRead': 'Notificación marcada como leída',
   'notifications.type.appointmentReminder': 'Recordatorio de cita',
+  'notifications.field.type': 'Tipo',
+  'notifications.field.message': 'Mensaje',
+  'notifications.field.status': 'Estado',
+  'notifications.field.createdAt': 'Fecha',
+  'notifications.table.actions': 'Acciones',
+  'notifications.filter.allStatuses': 'Todas',
+  'notifications.filter.statusChip': 'Estado: {value}',
+  'notifications.action.markAsReadAria': 'Marcar {label} como leída',
   'notifications.type.vaccinationReminder': 'Recordatorio de vacuna',
 });

@@ -4,11 +4,26 @@ import type { PetFormValues } from '../schemas/pet.schema';
 import type { PetsQueryParams } from '../types/pet.types';
 
 /** Paginated pet list. */
-export function usePets({ page, perPage, search }: PetsQueryParams) {
+export function usePets({ page, perPage, search, sortBy, sortDirection, filters }: PetsQueryParams) {
   return useQuery({
-    queryKey: ['pets', page, perPage, search ?? ''],
+    queryKey: [
+      'pets',
+      page,
+      perPage,
+      search ?? '',
+      sortBy ?? '',
+      sortDirection ?? '',
+      JSON.stringify(filters ?? {}),
+    ],
     queryFn: async () => {
-      const response = await petsApi.list({ page, perPage, search });
+      const response = await petsApi.list({
+        page,
+        perPage,
+        search,
+        sortBy,
+        sortDirection,
+        filters,
+      });
       return response.data;
     },
   });

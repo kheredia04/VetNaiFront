@@ -98,7 +98,7 @@ function RolesPanel({ overview }: { overview: AccessOverview }) {
       (matrix[role.name] ?? []).includes(permission),
     );
     updateRole.mutate(
-      { role: role.name, permissions },
+      { role: role.name, permissions, clinicId: overview.clinic?.id ?? null },
       {
         onSuccess: () => toast.success(t('access.roles.saved')),
         onError: (error) => toast.error(getApiError(error).message),
@@ -111,6 +111,11 @@ function RolesPanel({ overview }: { overview: AccessOverview }) {
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-semibold">{t('access.roles.title')}</h2>
         <p className="text-xs text-muted-foreground">{t('access.roles.hint')}</p>
+        {overview.clinic && (
+          <p className="text-xs text-muted-foreground">
+            {t('access.roles.clinicHint', { clinic: overview.clinic.name })}
+          </p>
+        )}
         {!overview.can_manage_roles && (
           <p className="text-xs text-muted-foreground">{t('access.roles.readOnly')}</p>
         )}
@@ -124,10 +129,13 @@ function RolesPanel({ overview }: { overview: AccessOverview }) {
           return (
             <section key={role.name} className="rounded-xl border bg-card p-4 shadow-xs">
               <header className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-sm font-semibold">{roleLabel(role.name, t)}</h3>
                   {role.full_access && (
                     <Badge variant="secondary">{t('access.roles.locked')}</Badge>
+                  )}
+                  {role.customized && (
+                    <Badge variant="outline">{t('access.roles.customized')}</Badge>
                   )}
                 </div>
                 {editable && (
@@ -475,7 +483,8 @@ function UsersPanel({ overview }: { overview: AccessOverview }) {
 /** Access screen: role menu permissions matrix and user access management. */
 export function AccessPage() {
   const { t } = useI18n();
-  const { data: overview, isPending, error, refetch } = useAccessOverview();
+  const [selectedClinicId, setSelectedClinicId] = useState<number | null | undefined>(undefined);
+  const { data: overview, isPending, error, refetch } = useAccessOverview(selectedClinicId);
   const [tab, setTab] = useState<Tab | null>(null);
 
   const canManageRoles = overview?.can_manage_roles ?? false;
@@ -516,6 +525,32 @@ export function AccessPage() {
               </Button>
             ))}
           </div>
+
+          {activeTab === 'roles' && (
+            <div className="flex flex-col gap-1.5 sm:max-w-xs">
+              <Label htmlFor="access-clinic-scope">{t('access.roles.clinic')}</Label>
+              <Select
+                value={overview.clinic ? String(overview.clinic.id) : 'global'}
+                onValueChange={(value) =>
+                  setSelectedClinicId(value === 'global' ? null : Number(value))
+                }
+              >
+                <SelectTrigger id="access-clinic-scope" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {overview.can_edit_global_roles && (
+                    <SelectItem value="global">{t('access.roles.globalScope')}</SelectItem>
+                  )}
+                  {overview.clinics.map((clinic) => (
+                    <SelectItem key={clinic.id} value={String(clinic.id)}>
+                      {clinic.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
 
           {activeTab === 'roles' ? (
             <RolesPanel overview={overview} />

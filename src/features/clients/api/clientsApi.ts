@@ -1,5 +1,6 @@
 import { httpClient } from '@/services/http/client';
-import type { ApiEnvelope } from '@/types/api.types';
+import { toTableQueryParams, type TableListParams } from '@/lib/tableParams';
+import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type {
   ClientWithPets,
   CreatePetOwnerPayload,
@@ -16,6 +17,11 @@ import type {
 export const clientsApi = {
   /** GET /pet-owner -> { data: PetOwner[] } (not paginated). */
   list: () => httpClient.get<ApiEnvelope<PetOwner[]>>('/pet-owner'),
+  /** GET /pet-owner?page=&per_page=&search=&sort_by=&filters -> paginated table payload. */
+  listTable: (params: TableListParams) =>
+    httpClient.get<ApiEnvelope<PaginatedData<PetOwner>>>('/pet-owner', {
+      params: toTableQueryParams(params),
+    }),
   /** GET /pet-owner/{id} -> { data: PetOwner }. */
   find: (id: number) => httpClient.get<ApiEnvelope<PetOwner>>(`/pet-owner/${id}`),
   /** GET /pet-owner/{id}/pets -> { data: { owner, pets } }. */

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TableListParams } from '@/lib/tableParams';
 import { ownersApi } from '../api/ownersApi';
 import type { OwnerFormValues } from '../schemas/owner.schema';
 
@@ -9,6 +10,17 @@ export function useOwners() {
     queryFn: async () => {
       const response = await ownersApi.list();
       return response.data ?? [];
+    },
+  });
+}
+
+/** Paginated clinic owners table query (server search/sort/filters). */
+export function useOwnersTable(params: TableListParams) {
+  return useQuery({
+    queryKey: ['owners', 'table', JSON.stringify(params)],
+    queryFn: async () => {
+      const response = await ownersApi.listTable(params);
+      return response.data;
     },
   });
 }

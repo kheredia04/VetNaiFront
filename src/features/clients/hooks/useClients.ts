@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TableListParams } from '@/lib/tableParams';
 import { clientsApi } from '../api/clientsApi';
 import type {
   CreatePetOwnerPayload,
@@ -13,6 +14,17 @@ export function useClients() {
     queryFn: async () => {
       const response = await clientsApi.list();
       return response.data ?? [];
+    },
+  });
+}
+
+/** Paginated clients table query (server search/sort/filters). */
+export function useClientsTable(params: TableListParams) {
+  return useQuery({
+    queryKey: ['clients', 'table', JSON.stringify(params)],
+    queryFn: async () => {
+      const response = await clientsApi.listTable(params);
+      return response.data;
     },
   });
 }

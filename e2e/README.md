@@ -25,8 +25,10 @@ automatically.
 
 ## How it authenticates
 
-`e2e/global-setup.ts` ensures a dedicated E2E user exists (`e2e@vetyx.test`,
-role `super_admin` by default) using the public auth API, then writes:
+`e2e/global-setup.ts` logs in with the dedicated E2E account (`e2e@vetyx.test`)
+or, on first run, registers a clinic + responsible user through the public
+`POST /auth/register-clinic` endpoint (the responsible gets the owner + admin
+roles). It then writes:
 
 - `e2e/.auth/state.json`: browser storage state (the app's persisted zustand
   stores: auth session, English locale, light theme).
@@ -43,18 +45,19 @@ Both files are gitignored.
 | `E2E_API_BASE`  | `http://localhost/api/v1`      | API base for setup and helpers   |
 | `E2E_EMAIL`     | `e2e@vetyx.test`               | E2E user email                   |
 | `E2E_PASSWORD`  | `E2ePass123!`                  | E2E user password                |
-| `E2E_ROLE`      | `super_admin`                  | Role used when registering       |
+| `E2E_CLINIC_NAME` | `E2E Clinic`                 | Clinic name on first-run signup  |
 | `E2E_CHANNEL`   | `chrome`                       | Playwright browser channel       |
 
 ## Specs
 
-- `auth.spec.ts`: redirect to login, invalid credentials alert, successful
-  login to the dashboard.
+- `auth.spec.ts`: redirect to login, public clinic signup page, invalid
+  credentials alert, successful login to the dashboard.
 - `pets.spec.ts`: creates a pet through the API, finds it with the DataTable
   search, deletes it with the row action + confirmation dialog and checks the
   no-results state.
 - `appointments.spec.ts`: quick view (`Upcoming`) and status filter map to
   active filter chips; chips can be removed individually.
-- `access.spec.ts`: super admin role matrix loads (global scope), toggling a
-  permission marks the role dirty without saving, and the Users tab finds the
-  E2E user through the DataTable search.
+- `access.spec.ts`: role matrix loads (global scope for super admin, clinic
+  scope for owner), toggling a permission marks the role dirty without saving,
+  and the Users tab behaves accordingly (super admin finds the E2E user through
+  the DataTable search; owner sees no editable users).

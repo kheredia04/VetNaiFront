@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -181,6 +181,15 @@ export function LoginForm() {
           )}
         </Button>
       </form>
+
+      <div className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        <Link
+          to="/registro"
+          className="font-semibold text-amber-700 underline-offset-2 hover:text-amber-800 hover:underline dark:text-amber-400 dark:hover:text-amber-300"
+        >
+          {t('auth.registerClinic.link')}
+        </Link>
+      </div>
 
       <div className="mt-6 flex items-center justify-center border-t border-slate-100 pt-4 dark:border-slate-800">
         <a

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Navigate, type RouteObject } from 'react-router-dom';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
+import { RegisterClinicPage } from '@/features/auth/pages/RegisterClinicPage';
 import { DashboardPage } from '@/features/dashboard/pages/DashboardPage';
 import { ClientCreatePage } from '@/features/clients/pages/ClientCreatePage';
 import { ClientDetailPage } from '@/features/clients/pages/ClientDetailPage';
@@ -50,6 +51,11 @@ export const routes: RouteObject[] = [
     path: '/login',
     element: <GuestRoute />,
     children: [{ index: true, element: <LoginPage /> }],
+  },
+  {
+    path: '/registro',
+    element: <GuestRoute />,
+    children: [{ index: true, element: <RegisterClinicPage /> }],
   },
   {
     element: <ProtectedRoute />,

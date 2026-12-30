@@ -11,6 +11,16 @@ test.describe('Authentication', () => {
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
   });
 
+  test('public clinic signup page renders', async ({ page }) => {
+    await page.goto('/registro');
+
+    await expect(page.getByRole('heading', { name: 'Register your clinic' })).toBeVisible();
+    await expect(page.locator('#clinic_name')).toBeVisible();
+    await expect(page.locator('#responsible_email')).toBeVisible();
+    await expect(page.locator('#primary_color')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Create clinic' })).toBeVisible();
+  });
+
   test('invalid credentials show an error alert', async ({ page }) => {
     const session = loadSession();
 

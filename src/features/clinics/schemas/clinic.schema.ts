@@ -1,12 +1,41 @@
 import { z } from 'zod';
 
+const hexColor = z
+  .string()
+  .regex(/^#[0-9a-fA-F]{6}$/, 'Use a hex color like #0EA5E9');
+
 /**
- * POST /clinics validation, matching the backend ClinicRequest rules:
- * name and description required (max 255), domain required (min 6,
- * unique) and owner_id required (exists:owners,id). The owner select
- * sends a raw string, so it is coerced to a positive integer here.
+ * POST /clinics validation. The clinic is created together with its
+ * responsible user (ClinicOwner + owner/admin user) and its brand colors.
  */
-export const clinicSchema = z.object({
+export const clinicSchema = z
+  .object({
+    name: z.string().min(1, 'Name is required').max(255, 'Name must be at most 255 characters'),
+    description: z
+      .string()
+      .min(1, 'Description is required')
+      .max(255, 'Description must be at most 255 characters'),
+    domain: z
+      .string()
+      .min(6, 'Domain must be at least 6 characters')
+      .max(255, 'Domain must be at most 255 characters'),
+    responsible_name: z
+      .string()
+      .min(1, 'Responsible name is required')
+      .max(255, 'Name must be at most 255 characters'),
+    responsible_email: z.string().email('Enter a valid email address'),
+    responsible_password: z.string().min(8, 'Password must be at least 8 characters'),
+    responsible_password_confirmation: z.string(),
+    primary_color: hexColor.optional(),
+    secondary_color: hexColor.optional(),
+  })
+  .refine(
+    (values) => values.responsible_password === values.responsible_password_confirmation,
+    { message: 'Passwords do not match', path: ['responsible_password_confirmation'] },
+  );
+
+/** PUT /clinics/{id} accepts name, description, domain and brand colors. */
+export const clinicUpdateSchema = z.object({
   name: z.string().min(1, 'Name is required').max(255, 'Name must be at most 255 characters'),
   description: z
     .string()
@@ -16,11 +45,9 @@ export const clinicSchema = z.object({
     .string()
     .min(6, 'Domain must be at least 6 characters')
     .max(255, 'Domain must be at most 255 characters'),
-  owner_id: z.coerce.number().int().positive('Owner is required'),
+  primary_color: hexColor.optional(),
+  secondary_color: hexColor.optional(),
 });
-
-/** PUT /clinics/{id} only accepts name, description and domain. */
-export const clinicUpdateSchema = clinicSchema.omit({ owner_id: true });
 
 /** Transformed values consumed by clinicsApi.create. */
 export type ClinicFormValues = z.infer<typeof clinicSchema>;

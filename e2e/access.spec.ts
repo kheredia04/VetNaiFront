@@ -2,15 +2,18 @@ import { expect, test } from '@playwright/test';
 import { loadSession } from './support/api';
 
 test.describe('Access control page', () => {
-  test('super admin sees the role matrix and can list users', async ({ page }) => {
+  test('shows the role matrix and lists manageable users', async ({ page }) => {
     const session = loadSession();
+    const isSuperAdmin = session.roles.includes('super_admin');
 
     await page.goto('/access');
     await expect(page.getByRole('heading', { name: 'Access control' })).toBeVisible();
 
-    // Roles tab is the default for super admins: global scope selector + matrix.
+    // Roles tab: global scope for super admins, clinic scope for owners.
     await expect(page.getByText('Menu permissions per role')).toBeVisible();
-    await expect(page.locator('#access-clinic-scope')).toContainText('Global defaults');
+    await expect(page.locator('#access-clinic-scope')).toContainText(
+      isSuperAdmin ? 'Global defaults' : (session.clinicName ?? ''),
+    );
 
     const staffCard = page.locator('section', {
       has: page.getByRole('heading', { name: 'Staff' }),
@@ -32,7 +35,12 @@ test.describe('Access control page', () => {
     await expect(search).toBeVisible();
 
     await search.fill(session.email);
-    await expect(page.getByRole('table').getByText(session.email)).toBeVisible();
-    await expect(page.getByText('Showing 1-1 of 1 records').first()).toBeVisible();
+    if (isSuperAdmin) {
+      await expect(page.getByRole('table').getByText(session.email)).toBeVisible();
+      await expect(page.getByText('Showing 1-1 of 1 records').first()).toBeVisible();
+    } else {
+      // Owners cannot manage themselves and are excluded from the listing.
+      await expect(page.getByText('No results', { exact: true }).first()).toBeVisible();
+    }
   });
 });

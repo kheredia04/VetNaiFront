@@ -12,7 +12,9 @@ export interface E2eSession {
   token: string;
   apiBase: string;
   clinicId: number | null;
+  clinicName: string | null;
   userId: number | null;
+  roles: string[];
 }
 
 export function loadSession(): E2eSession {

@@ -1,7 +1,11 @@
 import { httpClient } from '@/services/http/client';
 import type { ApiEnvelope } from '@/types/api.types';
 import type { AuthUser, Clinic } from '@/types/common.types';
-import type { LoginRequest, LoginResponseData } from '../types/auth.types';
+import type {
+  LoginRequest,
+  LoginResponseData,
+  RegisterClinicRequest,
+} from '../types/auth.types';
 
 const AUTH_BASE_URL = '/auth';
 
@@ -10,6 +14,13 @@ const AUTH_BASE_URL = '/auth';
  */
 export const login = (data: LoginRequest) =>
   httpClient.post<ApiEnvelope<LoginResponseData>>(`${AUTH_BASE_URL}/login`, data);
+
+/**
+ * POST /auth/register-clinic -> creates the clinic, its business owner and the
+ * responsible user (owner + admin roles), returning a ready session.
+ */
+export const registerClinic = (data: RegisterClinicRequest) =>
+  httpClient.post<ApiEnvelope<LoginResponseData>>('/auth/register-clinic', data);
 
 /**
  * POST /auth/logout -> { message, status, code } (201). Revokes the

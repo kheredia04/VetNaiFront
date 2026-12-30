@@ -13,11 +13,34 @@ export interface ClinicSpecialtyOption {
 }
 
 /** Paginated appointment list (GET /appointments). */
-export function useAppointments({ page, perPage }: AppointmentsQueryParams) {
+export function useAppointments({
+  page,
+  perPage,
+  search,
+  sortBy,
+  sortDirection,
+  filters,
+}: AppointmentsQueryParams) {
   return useQuery({
-    queryKey: ['appointments', 'list', page, perPage],
+    queryKey: [
+      'appointments',
+      'list',
+      page,
+      perPage,
+      search ?? '',
+      sortBy ?? '',
+      sortDirection ?? '',
+      JSON.stringify(filters ?? {}),
+    ],
     queryFn: async () => {
-      const response = await appointmentsApi.list({ page, perPage });
+      const response = await appointmentsApi.list({
+        page,
+        perPage,
+        search,
+        sortBy,
+        sortDirection,
+        filters,
+      });
       return response.data;
     },
   });

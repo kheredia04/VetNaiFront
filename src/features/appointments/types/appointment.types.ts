@@ -93,4 +93,8 @@ export interface AvailabilityPayload {
 export interface AppointmentsQueryParams {
   page: number;
   perPage: number;
+  search?: string;
+  sortBy?: string;
+  sortDirection?: 'asc' | 'desc';
+  filters?: Record<string, string>;
 }

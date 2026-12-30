@@ -23,4 +23,6 @@ export interface AuthUser {
   clinic_id: Id | null;
   roles: Role[];
   clinic?: Clinic;
+  /** Effective menu permissions resolved by the backend. */
+  menu_permissions?: string[];
 }

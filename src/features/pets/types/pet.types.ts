@@ -56,4 +56,8 @@ export interface PetsQueryParams {
   perPage: number;
   /** Optional server-side filter (name, breed, microchip or owner name). */
   search?: string;
+  sortBy?: string;
+  sortDirection?: 'asc' | 'desc';
+  /** Extra server-side filters (species_id, sex, sterilized, created_from, created_to). */
+  filters?: Record<string, string>;
 }

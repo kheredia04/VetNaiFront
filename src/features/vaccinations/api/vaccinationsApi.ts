@@ -1,4 +1,5 @@
 import { httpClient } from '@/services/http/client';
+import { toTableQueryParams } from '@/lib/tableParams';
 import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type { VaccinationFormValues } from '../schemas/vaccination.schema';
 import type { Vaccination, VaccinationsQueryParams } from '../types/vaccination.types';
@@ -10,10 +11,10 @@ import type { Vaccination, VaccinationsQueryParams } from '../types/vaccination.
  */
 export const vaccinationsApi = {
   /** GET /vaccination/{petId}/pet -> { data: PaginatedData<Vaccination> }. */
-  listByPet: (petId: number, { page, perPage }: VaccinationsQueryParams) =>
+  listByPet: (petId: number, params: VaccinationsQueryParams) =>
     httpClient.get<ApiEnvelope<PaginatedData<Vaccination>>>(
       `/vaccination/${petId}/pet`,
-      { params: { page, per_page: perPage } },
+      { params: toTableQueryParams(params) },
     ),
   /** POST /vaccination/{petId}/pet -> { data: Vaccination, message } (201). */
   create: (petId: number, payload: VaccinationFormValues) =>

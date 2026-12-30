@@ -10,6 +10,11 @@ registerMessages('en', {
   'owners.field.phone': 'Phone',
   'owners.field.documentId': 'Document id',
   'owners.field.created': 'Created',
+  'owners.filter.createdFrom': 'Created from',
+  'owners.filter.createdTo': 'Created to',
+  'owners.filter.createdFromChip': 'From: {value}',
+  'owners.filter.createdToChip': 'To: {value}',
+  'owners.searchPlaceholder': 'Search by name, email, phone or document…',
   'owners.field.updated': 'Updated',
   'owners.empty.title': 'No owners yet',
   'owners.empty.description':
@@ -53,6 +58,11 @@ registerMessages('es', {
   'owners.field.phone': 'Teléfono',
   'owners.field.documentId': 'Documento de identidad',
   'owners.field.created': 'Creado',
+  'owners.filter.createdFrom': 'Creado desde',
+  'owners.filter.createdTo': 'Creado hasta',
+  'owners.filter.createdFromChip': 'Desde: {value}',
+  'owners.filter.createdToChip': 'Hasta: {value}',
+  'owners.searchPlaceholder': 'Buscar por nombre, correo, teléfono o documento…',
   'owners.field.updated': 'Actualizado',
   'owners.empty.title': 'Aún no hay dueños',
   'owners.empty.description':

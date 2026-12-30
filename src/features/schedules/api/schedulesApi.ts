@@ -1,5 +1,6 @@
 import { httpClient } from '@/services/http/client';
-import type { ApiEnvelope } from '@/types/api.types';
+import { toTableQueryParams, type TableListParams } from '@/lib/tableParams';
+import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type { ScheduleFormValues } from '../schemas/schedule.schema';
 import type { Schedule } from '../types/schedule.types';
 
@@ -12,6 +13,11 @@ export const schedulesApi = {
   list: (clinicSpecialtyId?: number) =>
     httpClient.get<ApiEnvelope<Schedule[]>>('/schedules', {
       params: clinicSpecialtyId ? { clinic_specialty_id: clinicSpecialtyId } : undefined,
+    }),
+  /** GET /schedules?page=&per_page=&sort_by=&filters -> paginated table payload. */
+  listTable: (params: TableListParams) =>
+    httpClient.get<ApiEnvelope<PaginatedData<Schedule>>>('/schedules', {
+      params: toTableQueryParams(params),
     }),
   /** GET /schedules/{id} -> { data: Schedule }. */
   find: (id: number) => httpClient.get<ApiEnvelope<Schedule>>(`/schedules/${id}`),

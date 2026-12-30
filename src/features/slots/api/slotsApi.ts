@@ -1,5 +1,6 @@
 import { httpClient } from '@/services/http/client';
-import type { ApiEnvelope } from '@/types/api.types';
+import { toTableQueryParams, type TableListParams } from '@/lib/tableParams';
+import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type { SlotFormValues } from '../schemas/slot.schema';
 import type { Slot, SlotsFilters } from '../types/slot.types';
 
@@ -15,6 +16,11 @@ export const slotsApi = {
         ...(clinicSpecialtyId ? { clinic_specialty_id: clinicSpecialtyId } : {}),
         ...(date ? { date } : {}),
       },
+    }),
+  /** GET /slots?page=&per_page=&sort_by=&filters -> paginated table payload. */
+  listTable: (params: TableListParams) =>
+    httpClient.get<ApiEnvelope<PaginatedData<Slot>>>('/slots', {
+      params: toTableQueryParams(params),
     }),
   /** GET /slots/{id} -> { data: Slot }. */
   find: (id: number) => httpClient.get<ApiEnvelope<Slot>>(`/slots/${id}`),

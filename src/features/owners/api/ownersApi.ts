@@ -1,5 +1,6 @@
 import { httpClient } from '@/services/http/client';
-import type { ApiEnvelope } from '@/types/api.types';
+import { toTableQueryParams, type TableListParams } from '@/lib/tableParams';
+import type { ApiEnvelope, PaginatedData } from '@/types/api.types';
 import type { OwnerFormValues } from '../schemas/owner.schema';
 import type { Owner } from '../types/owner.types';
 
@@ -10,6 +11,11 @@ import type { Owner } from '../types/owner.types';
 export const ownersApi = {
   /** GET /owner -> { data: Owner[] } (showAll, no pagination). */
   list: () => httpClient.get<ApiEnvelope<Owner[]>>('/owner'),
+  /** GET /owner?page=&per_page=&search=&sort_by=&filters -> paginated table payload. */
+  listTable: (params: TableListParams) =>
+    httpClient.get<ApiEnvelope<PaginatedData<Owner>>>('/owner', {
+      params: toTableQueryParams(params),
+    }),
   /** GET /owner/{id} -> { data: Owner }. */
   find: (id: number) => httpClient.get<ApiEnvelope<Owner>>(`/owner/${id}`),
   /** POST /owner -> { data: Owner, message } (201). */

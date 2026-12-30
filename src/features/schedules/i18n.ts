@@ -8,6 +8,11 @@ registerMessages('en', {
 
   'schedules.filter.bySpecialty': 'Filter by specialty',
   'schedules.filter.allSpecialties': 'All specialties',
+  'schedules.filter.allStatuses': 'All statuses',
+  'schedules.filter.allWeekdays': 'All weekdays',
+  'schedules.filter.specialtyChip': 'Specialty: {value}',
+  'schedules.filter.weekdayChip': 'Weekday: {value}',
+  'schedules.filter.statusChip': 'Status: {value}',
 
   'schedules.empty.title': 'No schedules yet',
   'schedules.empty.description': 'Create the first weekly availability window for a specialty.',
@@ -80,6 +85,11 @@ registerMessages('es', {
 
   'schedules.filter.bySpecialty': 'Filtrar por especialidad',
   'schedules.filter.allSpecialties': 'Todas las especialidades',
+  'schedules.filter.allStatuses': 'Todos los estados',
+  'schedules.filter.allWeekdays': 'Todos los días',
+  'schedules.filter.specialtyChip': 'Especialidad: {value}',
+  'schedules.filter.weekdayChip': 'Día: {value}',
+  'schedules.filter.statusChip': 'Estado: {value}',
 
   'schedules.empty.title': 'Aún no hay horarios',
   'schedules.empty.description':

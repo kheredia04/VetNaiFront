@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { TableListParams } from '@/lib/tableParams';
 import { schedulesApi } from '../api/schedulesApi';
 import type { ScheduleFormValues } from '../schemas/schedule.schema';
 
@@ -8,6 +9,17 @@ export function useSchedules(clinicSpecialtyId?: number) {
     queryKey: ['schedules', clinicSpecialtyId ?? 'all'],
     queryFn: async () => {
       const response = await schedulesApi.list(clinicSpecialtyId);
+      return response.data;
+    },
+  });
+}
+
+/** Paginated schedules table query (server sort/filters/pagination). */
+export function useSchedulesTable(params: TableListParams) {
+  return useQuery({
+    queryKey: ['schedules', 'table', JSON.stringify(params)],
+    queryFn: async () => {
+      const response = await schedulesApi.listTable(params);
       return response.data;
     },
   });

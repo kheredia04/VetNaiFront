@@ -15,9 +15,15 @@ import type {
  */
 export const appointmentsApi = {
   /** GET /appointments -> { data: PaginatedData<Appointment> }. */
-  list: ({ page, perPage }: AppointmentsQueryParams) =>
+  list: ({ page, perPage, search, sortBy, sortDirection, filters }: AppointmentsQueryParams) =>
     httpClient.get<ApiEnvelope<PaginatedData<Appointment>>>('/appointments', {
-      params: { page, per_page: perPage },
+      params: {
+        page,
+        per_page: perPage,
+        ...(search ? { search } : {}),
+        ...(sortBy ? { sort_by: sortBy, sort_direction: sortDirection ?? 'asc' } : {}),
+        ...(filters ?? {}),
+      },
     }),
   /**
    * GET /appointments/upcoming -> { data: PaginatedData<Appointment> }

@@ -12,6 +12,11 @@ registerMessages('en', {
   'access.roles.readOnly': 'Only a super admin can change role permissions.',
   'access.roles.save': 'Save changes',
   'access.roles.saved': 'Role permissions updated',
+  'access.roles.clinic': 'Clinic scope',
+  'access.roles.globalScope': 'Global defaults',
+  'access.roles.clinicHint':
+    'Editing {clinic}: these permissions replace the global role defaults for that clinic only.',
+  'access.roles.customized': 'Customized for this clinic',
 
   'access.users.searchPlaceholder': 'Search by name or email…',
   'access.users.field.user': 'User',
@@ -46,6 +51,11 @@ registerMessages('es', {
   'access.roles.readOnly': 'Solo un super administrador puede cambiar los permisos de los roles.',
   'access.roles.save': 'Guardar cambios',
   'access.roles.saved': 'Permisos del rol actualizados',
+  'access.roles.clinic': 'Clínica',
+  'access.roles.globalScope': 'Valores globales',
+  'access.roles.clinicHint':
+    'Editando {clinic}: estos permisos reemplazan los valores globales del rol solo para esa clínica.',
+  'access.roles.customized': 'Personalizado para esta clínica',
 
   'access.users.searchPlaceholder': 'Buscar por nombre o correo…',
   'access.users.field.user': 'Usuario',

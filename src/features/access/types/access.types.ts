@@ -1,3 +1,9 @@
+/** Minimal clinic reference used by the access screen. */
+export interface AccessClinicRef {
+  id: number;
+  name: string;
+}
+
 /** Role entry of the access matrix. */
 export interface AccessRole {
   name: string;
@@ -5,14 +11,20 @@ export interface AccessRole {
   full_access: boolean;
   editable: boolean;
   permissions: string[];
+  /** True when the selected clinic overrides the global role permissions. */
+  customized?: boolean;
 }
 
 /** Access screen overview: permission catalog + role matrix. */
 export interface AccessOverview {
   catalog: string[];
   roles: AccessRole[];
+  clinics: AccessClinicRef[];
+  /** Selected clinic context; null means global role defaults. */
+  clinic: AccessClinicRef | null;
   assignable_roles: string[];
   can_manage_roles: boolean;
+  can_edit_global_roles: boolean;
   can_manage_users: boolean;
 }
 

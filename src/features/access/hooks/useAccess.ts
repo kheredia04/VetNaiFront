@@ -1,16 +1,17 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { TableListParams } from '@/lib/tableParams';
 import { accessApi } from '../api/accessApi';
 import type { UpdateUserAccessPayload } from '../types/access.types';
 
-/** Access overview: menu catalog and role matrix. */
-export function useAccessOverview() {
+/** Access overview: menu catalog and role matrix (optionally scoped to a clinic). */
+export function useAccessOverview(clinicId?: number | null) {
   return useQuery({
-    queryKey: ['access', 'overview'],
+    queryKey: ['access', 'overview', clinicId ?? 'default'],
     queryFn: async () => {
-      const response = await accessApi.overview();
+      const response = await accessApi.overview(clinicId);
       return response.data;
     },
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -29,10 +30,17 @@ export function useUpdateRolePermissions() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ role, permissions }: { role: string; permissions: string[] }) =>
-      accessApi.updateRole(role, permissions),
+    mutationFn: ({
+      role,
+      permissions,
+      clinicId,
+    }: {
+      role: string;
+      permissions: string[];
+      clinicId?: number | null;
+    }) => accessApi.updateRole(role, permissions, clinicId),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['access', 'overview'] });
+      void queryClient.invalidateQueries({ queryKey: ['access'] });
       void queryClient.invalidateQueries({ queryKey: ['auth', 'profile'] });
     },
   });

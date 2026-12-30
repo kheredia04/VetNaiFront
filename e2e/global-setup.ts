@@ -13,7 +13,7 @@ const apiBase = process.env.E2E_API_BASE ?? 'http://localhost/api/v1';
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:5173';
 const email = process.env.E2E_EMAIL ?? 'e2e@vetyx.test';
 const password = process.env.E2E_PASSWORD ?? 'E2ePass123!';
-const role = process.env.E2E_ROLE ?? 'super_admin';
+
 
 const jsonHeaders = { Accept: 'application/json', 'Content-Type': 'application/json' };
 
@@ -51,25 +51,28 @@ async function authenticate(context: APIRequestContext): Promise<AuthPayload> {
     return loggedIn;
   }
 
-  // First run: register the dedicated E2E user.
-  const register = await context.post(`${apiBase}/auth/register`, {
+  // First run: register a dedicated E2E clinic + responsible user.
+  // Without an explicit role the signup creates the owner/admin responsible
+  // account (E2E_ROLE=super_admin is only used for legacy pre-seeded users).
+  const register = await context.post(`${apiBase}/auth/register-clinic`, {
     headers: jsonHeaders,
     data: {
-      name: 'E2E User',
-      email,
+      clinic_name: process.env.E2E_CLINIC_NAME ?? 'E2E Clinic',
+      responsible_name: 'E2E User',
+      responsible_email: email,
       password,
       password_confirmation: password,
-      role,
-      device_name: 'e2e',
+      primary_color: '#0EA5E9',
+      secondary_color: '#F59E0B',
     },
   });
-  const created = await readAuthData(register, 'register');
+  const created = await readAuthData(register, 'register-clinic');
   if (created) {
     return created;
   }
 
   throw new Error(
-    `E2E auth setup failed: could not login or register ${email} (${register.status()}).`,
+    `E2E auth setup failed: could not login or register clinic for ${email} (${register.status()}).`,
   );
 }
 
@@ -136,7 +139,11 @@ export default async function globalSetup(): Promise<void> {
         token: session.access_token,
         apiBase,
         clinicId: session.clinic?.id ?? null,
+        clinicName: session.clinic?.name ?? null,
         userId: session.user?.id ?? null,
+        roles: ((session.user?.roles as Array<{ name: string }> | undefined) ?? []).map(
+          (role) => role.name,
+        ),
       },
       null,
       2,

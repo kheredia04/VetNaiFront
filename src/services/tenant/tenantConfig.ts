@@ -20,5 +20,7 @@ export function getCurrentBrand(clinic?: Clinic | null): TenantBrand {
     ...base,
     name: clinic.name,
     welcomeText: `Welcome to ${clinic.name}`,
+    ...(clinic.primary_color ? { primaryColor: clinic.primary_color } : {}),
+    ...(clinic.secondary_color ? { secondaryColor: clinic.secondary_color } : {}),
   };
 }

@@ -7,6 +7,8 @@ export interface Clinic {
   status: boolean;
   url: string | null;
   use_specialty_slots: boolean;
+  primary_color: string | null;
+  secondary_color: string | null;
   owner_id: number;
   created_at: string | null;
   updated_at: string | null;

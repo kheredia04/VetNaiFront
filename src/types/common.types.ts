@@ -14,6 +14,8 @@ export interface Clinic {
   status: string;
   url: string | null;
   use_specialty_slots: boolean;
+  primary_color?: string | null;
+  secondary_color?: string | null;
 }
 
 export interface AuthUser {

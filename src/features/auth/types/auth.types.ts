@@ -18,6 +18,18 @@ export interface LoginResponseData {
   clinic: Clinic;
 }
 
+/** Payload of POST /auth/register-clinic (public clinic signup). */
+export interface RegisterClinicRequest {
+  clinic_name: string;
+  responsible_name: string;
+  responsible_email: string;
+  password: string;
+  password_confirmation: string;
+  primary_color?: string;
+  secondary_color?: string;
+  domain?: string;
+}
+
 /**
  * Shape of the persisted auth store (zustand 'vetyx-auth').
  */
